@@ -14,9 +14,9 @@ The demonstration follows a 28-turn discussion in which four speakers choose bet
 - **Interactive graphs:** the [competency question graphs](answer-graphs.html) let you pick a question and a worked answer, advance through the query step by step, and see which recorded, inferred, and SHACL-derived RDF links each pattern matches.
 - **Queries and answers:** the sections below give each question's steps, its full query with a **Copy query** button, and every recorded answer row.
 
-<iframe src="https://view.officeapps.live.com/op/embed.aspx?src=https%3A%2F%2Ftetherless-world.github.io%2Fontology-engineering%2Fbranch%2Ftracking-cjf%2Foe2026%2Ftracking-cjf%2Ffiles%2Fdemo%2FCJF-OE12-CQ-demo-walkthrough.pptx" title="Competency question demonstration walkthrough slides" style="width:100%;aspect-ratio:16/10;border:0;" loading="lazy" allowfullscreen></iframe>
+<iframe src="https://docs.google.com/presentation/d/e/2PACX-1vQt6Bh5d3BTqL94X3f17WGjribANkfissNVmDpyIwsbVfSf38Ju7vyUNM75g0Nyjw/embed?start=false&amp;loop=false&amp;delayms=3000" title="Competency question demonstration walkthrough slides" style="width:100%;aspect-ratio:16/10;border:0;" loading="lazy" allowfullscreen></iframe>
 
-[Download the walkthrough slides (.pptx)](files/demo/CJF-OE12-CQ-demo-walkthrough.pptx)
+[Open the walkthrough slides in a new tab](https://docs.google.com/presentation/d/e/2PACX-1vQt6Bh5d3BTqL94X3f17WGjribANkfissNVmDpyIwsbVfSf38Ju7vyUNM75g0Nyjw/pub?start=false&loop=false&delayms=3000)
 
 ## Sample Conversation
 
