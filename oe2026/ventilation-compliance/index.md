@@ -71,7 +71,7 @@ Each nanopublication carries an assertion, provenance, and publication informati
 
 ## List of Resources
 
-List resources you think a reader would benefit from to use your project. We list some examples you could make available below.
+The table lists the current version of each project artifact. Every entry links to the page that also lists its earlier versions.
 
 <table>
   <tr>
@@ -80,7 +80,7 @@ List resources you think a reader would benefit from to use your project. We lis
   </tr>
   <tr>
     <td>1. Ontology</td>
-    <td><a href="ventilation-compliance.rdf" target="_blank">Your Ontology</a> / <a href="ontology.html">Ontology documentation</a></td>
+    <td><a href="ventilation-compliance.rdf" target="_blank">Ontology</a> / <a href="ontology.html">Ontology documentation</a></td>
   </tr>
   <tr>
     <td>1b. Test data</td>
@@ -88,27 +88,27 @@ List resources you think a reader would benefit from to use your project. We lis
   </tr>
   <tr>
     <td>2. Term List</td>
-    <td><a href="https://drive.google.com/file/d/1Fl8wCAKgV6xX7qDYwbD8ncWez0ojHLa0/view?usp=sharing" target="_blank" rel="noopener noreferrer">Mapped Vocabularies</a> </td>
+    <td><a href="https://docs.google.com/spreadsheets/d/1cqGJ_pctM9xDklNZvdcFCQPkcCrBHHsr7ywXy-X5H90/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Curated term list</a></td>
   </tr>
   <tr>
-    <td>2. Competency Questions</td>
-    <td><a href="https://docs.google.com/document/d/17PMngIgp1zkGrxAJy3VSjCbdqSPk6pXczj8IaPUhMn4/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Google drive file</a> / <a href="OE 9 Team HVCC SPARQL Queries.txt" target="_blank" rel="noopener noreferrer">local file</a> </td>
+    <td>3. Competency Questions</td>
+    <td><a href="https://docs.google.com/document/d/1jUZ7I_VsS8xj_mnExqoEjuUeEZPUoAA6U0lJxgkLau4/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Competency questions</a></td>
   </tr>
   <tr>
-    <td>2b. Demo and run instructions</td>
+    <td>3b. Demo and run instructions</td>
     <td><a href="demo.html">Queries, expected results, and SHACL assessment</a></td>
   </tr>
   <tr>
-    <td>3. Presentations:</td>
+    <td>4. Presentations:</td>
     <td><a href="https://docs.google.com/presentation/d/1BhKsSRUMwoeoC1V4MKj-9SNpAQwNX3oEzHhuefthHwA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Most recent project presentations during class</a> </td>
   </tr>
   <tr>
-    <td>4. Conceptual Diagram:</td>
-    <td><a href="https://docs.google.com/presentation/d/1Jslrjg4Fa2leQd6L-PwvgwmYcpPFwSQnfC6ZbXWKu54/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Conceptual model presentation</a> </td>
+    <td>5. Conceptual Model:</td>
+    <td><a href="https://docs.google.com/presentation/d/1aFtkpuaNHJms7Hj7jzdfAcJIX_yqlv3c0d4m10Ueupc/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Conceptual model</a></td>
   </tr>
   <tr>
-    <td>5. Use Case:</td>
-    <td><a href="https://docs.google.com/document/d/1DeBBBGoyuk_xgo3N-Q5CYHGyMtCRLmeJjyhD0nF5zj8/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Use case document</a> </td>
+    <td>6. Use Case:</td>
+    <td><a href="https://docs.google.com/document/d/1TMW42LUt8OuQNuzrHae1K_prWP-kirj8MO8gHXA7ZUM/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Use case document</a></td>
   </tr>
 </table>
 
