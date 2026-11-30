@@ -18,7 +18,7 @@ Team AgenticCapabilities:
     <td>Gia Oriana Santos</td>
     <td><a href="mailto:santog@rpi.edu">santog@rpi.edu</a></td>
     <td><a href="https://github.com/haimgia">haimgia</a></td>
-    <td><!-- TODO: profile page URL --></td>
+    <td><a href="https://tw.rpi.edu/person/gia-oriana-santos">Tetherless World Constellation</a></td>
   </tr>
   <tr>
     <td>Barbara Kotlan</td>
@@ -102,11 +102,7 @@ contains the complete version 5.0 documentation.
     <td><a href="presentations.html">Project presentations during class</a></td>
   </tr>
   <tr>
-    <td>6. Reports</td>
-    <td><a href="files/reports/OE_6_TeamAgenticCapabilities_Report.pdf">Assignment 6 report</a>: ontology development, what was difficult and what worked, controversial decisions, GenAI use</td>
-  </tr>
-  <tr>
-    <td>7. Maintenance</td>
+    <td>6. Maintenance</td>
     <td><a href="gettinginvolved.html#maintenance-policy">Maintenance and evolution policy</a> for version identifiers, testing and archived releases</td>
   </tr>
 </table>
