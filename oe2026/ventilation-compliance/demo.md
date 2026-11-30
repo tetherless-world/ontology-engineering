@@ -13,7 +13,7 @@ The queries are deliberately short. They return individuals rather than their la
 
 **Most answers are never asserted in the data.** Which system serves a room, which readings were recorded in it, whether a policy was satisfied, how a room's assessment is classed and which components are implicated are all worked out by the reasoner, as described on the [ontology page](ontology#how-the-ontology-works). Without a reasoner, every query below except CQ 2.4 returns no rows.
 
-**How the results were checked.** The rows below were produced by running each query with rdflib over the test data with its inferences materialised: an OWL-RL reasoner supplied the property chains, sub-properties, inverses and transitive closures, and a Python implementation of the SWRL rules (not part of this repository) supplied the SWRL rules S1 to S11 and the outcome classes that need the closure axioms. The earlier, longer versions of the ICU queries were validated in Protégé with Pellet; the shortened queries on the expanded data still need that confirmation.
+**How the results were checked.** The rows below were produced by running each query with rdflib over the test data with its inferences materialised: an OWL-RL reasoner supplied the property chains, sub-properties, inverses and transitive closures, and a Python implementation of the SWRL rules (not part of this repository) supplied the SWRL rules S1 to S11 and the outcome classes that need the closure axioms. The OE 13 query document reports that CQ 1.2, CQ 2.1 and CQ 2.2 were tested in Protégé with Pellet; CQ 1.1 documents its expected rows and the required reasoner setup. The other shortened queries still need that confirmation.
 
 ## How to run the queries
 
@@ -148,6 +148,8 @@ The two unknown cases differ in where the evidence went missing. In PE-01 the ro
 
 ### CQ 1.1 – Which building service systems serve room 4E-12, and through which connected components?
 
+**Output fields.** Serving building service system, connected building service component.
+
 ```sparql
 SELECT ?system ?component WHERE {
   ?system v:servesRoom test:ICU_01 ;
@@ -158,6 +160,8 @@ ORDER BY ?component
 ```
 
 **Reasoning.** `servesRoom` is asserted nowhere; the property chain `hasServiceComponent ∘ connectsTo ⊑ servesRoom` derives it. The second and third triples return the components that support the conclusion.
+
+**Run in.** Snap SPARQL Query tab with Pellet started. In the built-in SPARQL Query tab this returns 0 rows, which is the intended demonstration rather than a fault.
 
 **Result (4 rows).** HVAC-4 is correctly absent because it serves ICU-02 and ICU-03. The filter FL-3 also connects to the room, but it is part of AHU-3 rather than a direct service component, so the chain does not use it.
 
@@ -171,20 +175,26 @@ ORDER BY ?component
 ### CQ 1.2 – Which sensor readings have been recorded in room 4E-12, and which sensors produced them?
 
 ```sparql
-SELECT ?sensor ?measurement ?value ?unit ?time WHERE {
-  ?sensor v:measures ?measurement .
+SELECT DISTINCT ?sensor ?measurement ?value ?unit ?time
+WHERE {
   ?measurement v:recordedIn test:ICU_01 ;
                qu:hasQuantityValue ?q ;
                prov:generatedAtTime ?time .
   ?q qu:hasNumericValue ?value ;
      qu:hasMeasurementUnit ?unit .
+  ?sensor v:measures ?measurement .
+  FILTER (CONTAINS(STR(?time), "2026-10-09"))
 }
 ORDER BY ?time
 ```
 
-**Reasoning.** The readings are asserted with `measuredIn`; `measuredIn` is a sub-property of `recordedIn`, so the reasoner returns them for the more general relation. This question follows the use case document (version 10). The compliance history of a room, which an earlier version asked here, is now CQ 2.3.
+**Output fields.** Sensor, measurement, value, unit and time.
 
-**Result (2 rows).** Only logged readings with a value are returned; the gap between 14:10 and 14:20 means nobody requested a reading in between. The supply airflow reading M-0411 has no value recorded and is not listed.
+**Reasoning.** Pellet infers `recordedIn` relationships through the `measuredIn` sub-property. The query requires each measurement to have a recorded value and an associated sensor.
+
+**Validation.** Tested in Protégé using Snap SPARQL with Pellet. The updated query returned two rows. Run it in the Snap SPARQL Query tab with Pellet started.
+
+**Result (2 rows).** The readings are from AF-412 on 9 October 2026. Only logged readings with values are returned; the supply airflow reading M-0411 has no value recorded and is not listed.
 
 | sensor | measurement | value | unit | time |
 |---|---|---|---|---|
