@@ -4,6 +4,7 @@ title: Demo
 ---
 
 ## Queries -- Assignment 12
+<!-- Change to the final ver -->
 
 The following SPARQL queries address the team's six competency questions (CQ1–CQ6). Results are **expected or team-reported results documented in the supplied OE12 query source**, not newly executed results in this Markdown conversion. This includes the two supplemental checks, Q2.5 and Q4.2.
 
@@ -12,6 +13,7 @@ The following SPARQL queries address the team's six competency questions (CQ1–
 **OE12 notes:** Q2.5 computes an independent SPARQL-side cross-check rather than retrieving an inferred judgment. Q4.2 is a supplemental reasoner-dependent check, not independently re-executed in the source notes. CQ3 knife/scissors judgment, requirement-satisfaction, and scissors class assertions are cached in the Individuals file, so their presence in the standard tab is not proof of fresh reasoning.
 
 ### Earlier Queries
+- [Assignment 12 queries](files/OE_12_TeamAffordance_Queries.txt)
 - [Assignment 11 queries](files/OE_11_TeamAffordance_Queries.txt)
 - [Assignment 10 queries](files/OE_10_TeamAffordance_Queries.txt)
 - [Assignment 9 queries](files/OE_9_TeamAffordance_Queries.txt)
