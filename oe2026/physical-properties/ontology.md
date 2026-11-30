@@ -85,17 +85,13 @@ Versions are listed with the most recent team ontology first. The Assignment 9 f
 
 | Assignment 8 — ready to use verison | [Ontology RDF](files/OE_8_TeamAffordance.rdf) · [CQ individuals RDF](files/OE_8_TeamAffordance_Individuals.rdf) |
 
-| Assignment 8 — full team merge from Google Drive | [Download RDF](files/OE_8_TeamAffordance_HP_XF_Alex_LZ_merged_full.rdf) · [Google Drive source](https://drive.google.com/file/d/1A-YQYQOtGq6J_Y9icRkcCUrtyH1LkfKi/view) |
+| Assignment 8 — supportive individuals ontology | [Download RDF](files/OE_8_TeamAffordance_Individuals_LiangliangZhang.rdf) |
+
+| Assignment 8 — full team merged | [Download RDF](files/OE_8_TeamAffordance_HP_XF_Alex_LZ_merged_full.rdf) |
 
 | Assignment 6 | [Download RDF](files/OE_6_TeamAffordance.rdf) |
 
 | Preliminary repository ontology | [Download RDF](physical-properties.rdf) |
-
-### Assignment 8 Individuals
-
-[Download the individuals ontology contributed by Liangliang Zhang](files/OE_8_TeamAffordance_Individuals_LiangliangZhang.rdf) · [Google Drive source](https://drive.google.com/file/d/1ji1mAx1tn-IUDPdaAC4gw_Z-Xs1-SSYC/view)
-
-This is the separately supplied individuals file; its contributor label is retained rather than implying that it is a combined team individuals ontology.
 
 ### Intermediate Assignment 8 Merges
 
