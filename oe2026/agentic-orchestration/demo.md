@@ -585,57 +585,53 @@ WHERE {
 
 The personalized supplement recommendation skill depends on no other skill; the dosage calculator skill does not appear, because no task it performs consumes an artifact another skill's task produces.
 
-#### CQ 9. Are all the prerequisites satisfied before executing the Evidence Verification skill, given the agent's current phase in Jessica's orchestration?
+#### CQ 9. Which skills must run to satisfy the missing prerequisites of the Evidence Verification skill at the agent's current phase in Jessica's orchestration?
 
-**Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. The reasoner classifies Jessica's plan as the SelectedOrchestrationPlan (its PlanEvaluation has rank 1) and classifies the inputs as RequiredInput (an Input that fills a Parameter whose isRequired value is true). Without a reasoner the query returns no rows. The query finds the step of the selected plan whose task (agento:hasAssociatedTask) is performed by the evidence verification skill. The agent's current phase is the ExecutionTrace jessicaTrace, which records the invocations run so far. One UNION branch checks the skill's preconditions (hasPrecondition) against invocations the trace records that confirm them (confirmsPrecondition); the other checks the required inputs the task consumes against invocations the trace records that generated them (prov:wasGeneratedBy). A required input with no generation record is traced back to the plan step whose task produces it and the skill that performs that task. Snap SPARQL returns only the prerequisites that are not yet satisfied: the confirmed precondition and the generated search query do not appear.
+**Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. The reasoner classifies Jessica's plan as the SelectedOrchestrationPlan (its PlanEvaluation has rank 1) and classifies the inputs as RequiredInput (an Input that fills a Parameter whose isRequired value is true). Without a reasoner the query returns no rows.
+
+**What the result means:** the query returns the skills that still have to run before the evidence verification skill can run, each with the missing prerequisite it would produce. An empty result means no prerequisite is missing, so no other skill has to run first.
+
+**How it works:** the agent's current phase is the ExecutionTrace jessicaTrace, which records the invocations run so far.
+
+1. The query finds the step of the selected plan whose task (agento:hasAssociatedTask) is performed by the evidence verification skill, and takes the required inputs that task consumes.
+2. MINUS removes the inputs that an invocation recorded in the trace has already generated (prov:wasGeneratedBy). What is left are the missing prerequisites.
+3. For each missing input, the query finds the step of the same plan whose task produces it, and the skill that performs that task.
+
+The skill's preconditions (hasPrecondition) are not part of this query. A precondition such as "PubMed MCP server is reachable" is confirmed by a check (confirmsPrecondition), not produced by a skill, so no skill answers for it. In Jessica's trace the precondition is already confirmed by jessicaPubmedCheckInvocation.
 
 ```sparql
 PREFIX rdfs:           <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX skos:           <http://www.w3.org/2004/02/skos/core#>
 PREFIX prov:           <http://www.w3.org/ns/prov#>
 PREFIX agento:         <http://www.w3id.org/agentic-ai/onto#>
 PREFIX oe-agtorch:     <https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/>
 PREFIX oe-agtorch-ind: <https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/agentic-orchestration-individuals/>
 
-SELECT ?preconditionLabel ?confirmedBy ?requiredInputLabel ?generatedBy ?producerSkillLabel
+SELECT DISTINCT ?skillLabel ?missingInputLabel
 WHERE {
   ?plan a oe-agtorch:SelectedOrchestrationPlan .
   ?plan oe-agtorch:addresses oe-agtorch-ind:jessicaRequest .
   ?plan oe-agtorch:hasStep ?step .
   ?step agento:hasAssociatedTask ?task .
   ?task oe-agtorch:performedBySkill oe-agtorch-ind:evidenceVerificationSkill .
-  {
-    oe-agtorch-ind:evidenceVerificationSkill oe-agtorch:hasPrecondition ?precondition .
-    ?precondition rdfs:label ?preconditionLabel .
-    OPTIONAL {
-      ?confirmedBy oe-agtorch:confirmsPrecondition ?precondition .
-      oe-agtorch-ind:jessicaTrace oe-agtorch:records ?confirmedBy .
-    }
-  }
-  UNION
-  {
-    ?task oe-agtorch:consumes ?input .
-    ?input a oe-agtorch:RequiredInput .
-    ?input rdfs:label ?requiredInputLabel .
-    OPTIONAL {
-      ?input prov:wasGeneratedBy ?generatedBy .
-      oe-agtorch-ind:jessicaTrace oe-agtorch:records ?generatedBy .
-    }
-    OPTIONAL {
-      ?plan oe-agtorch:hasStep ?producerStep .
-      ?producerStep agento:hasAssociatedTask ?producerTask .
-      ?producerTask oe-agtorch:produces ?input .
-      ?producerTask oe-agtorch:performedBySkill ?producerSkill .
-      ?producerSkill rdfs:label ?producerSkillLabel .
-    }
+  ?task oe-agtorch:consumes ?input .
+  ?input a oe-agtorch:RequiredInput .
+  ?input rdfs:label ?missingInputLabel .
+  ?plan oe-agtorch:hasStep ?producerStep .
+  ?producerStep agento:hasAssociatedTask ?producerTask .
+  ?producerTask oe-agtorch:produces ?input .
+  ?producerTask oe-agtorch:performedBySkill ?skill .
+  ?skill rdfs:label ?skillLabel .
+  MINUS {
+    ?input prov:wasGeneratedBy ?generation .
+    oe-agtorch-ind:jessicaTrace oe-agtorch:records ?generation .
   }
 }
 ```
 
 **Answer** (Snap SPARQL 6.0.0 with a reasoner started), one row:
 
-| precondition<wbr>Label | confirmed<wbr>By | required<wbr>Input<wbr>Label | generated<wbr>By | producer<wbr>Skill<wbr>Label |
-|---|---|---|---|---|
-|  |  | candidate supplements (Jessica) |  | personalized supplement recommendation skill |
+| skill<wbr>Label | missing<wbr>Input<wbr>Label |
+|---|---|
+| personalized supplement recommendation skill | candidate supplements (Jessica) |
 
-The evidence verification skill is not ready: the candidate supplements it requires have not been generated yet, and the personalized supplement recommendation skill must run first to produce them. The row comes from the required-input branch of the UNION, so the precondition columns are empty, and generatedBy is empty because no invocation in the trace has generated the candidates yet.
+The personalized supplement recommendation skill must run first: it performs getCandidateSupplements (step 1), which produces the candidate supplements the evidence verification skill requires, and no invocation in the trace has generated them yet. The search query does not appear because jessicaQueryInvocation already generated it.
