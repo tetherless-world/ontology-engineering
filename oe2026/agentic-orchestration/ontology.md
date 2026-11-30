@@ -10,56 +10,149 @@ before others can start. In our supplement-recommendation use case, a request ca
 or products within a budget. The ontology connects those requirements to capabilities and records how candidate
 plans meet them. The two overview figures follow a request from the user's requirements to the execution of a plan.
 
-**Figure 1a** shows how skills and tools provide capabilities that satisfy information requirements. The same request
+Every figure of model 5.0 is shown below, grouped by the part of the model it covers. The
+[PDF](files/conceptual_models/OE_12_TeamAgenticCapabilities_ConceptualModel.pdf) adds the axiom tables and the
+competency-question walkthrough for each figure, and the [PlantUML sources](files/conceptual_models/v5.0/src/) are
+available for every diagram.
+
+**Figures:** [1a](#fig-1a) · [1b](#fig-1b) · [2](#fig-2) · [3a](#fig-3a) · [3b](#fig-3b) · [3c](#fig-3c) ·
+[4](#fig-4) · [5a](#fig-5a) · [5b](#fig-5b) · [5c](#fig-5c) · [6a](#fig-6a) · [6b](#fig-6b) · [7a](#fig-7a) ·
+[7b](#fig-7b) · [8a](#fig-8a) · [8b](#fig-8b) · [9a](#fig-9a) · [9b](#fig-9b) · [9c](#fig-9c) · [9d](#fig-9d) ·
+[9e](#fig-9e)
+
+### Overview
+
+<a id="fig-1a"></a>**Figure 1a** shows how skills and tools provide capabilities that satisfy information requirements. The same request
 can therefore lead to different candidate plans, each subject to the user's constraints.
 
 ![Figure 1a. Requests, requirements, constraints and capabilities](files/conceptual_models/v3.0/fig1a_overview_requests.png)
 
-**Figure 1b** follows a candidate plan through evaluation and execution. Each workflow step has a task. The
+<a id="fig-1b"></a>**Figure 1b** follows a candidate plan through evaluation and execution. Each workflow step has a task. The
 invocation recorded when a step runs connects the plan to the information the agent used or produced.
 
 ![Figure 1b. Plans, steps, tasks, evaluation and invocations](files/conceptual_models/v3.0/fig1b_overview_plans.png)
 
-**Figure 2** traces a constraint to the request or saved preference that supplied it. Jessica's safety-screening
+### Requests and Constraints
+
+<a id="fig-2"></a>**Figure 2** traces a constraint to the request or saved preference that supplied it. Jessica's safety-screening
 requirement is a hard constraint. Ken's preference for fewer tool calls helps rank plans that already qualify.
 
 ![Figure 2. Requests, requirements and constraints](files/conceptual_models/v3.0/fig2_requests_constraints.png)
 
-**Figure 5a** shows how a plan orders its steps and assigns a task to each step. The step position lets the
+### Skills, Capabilities and Tools
+
+<a id="fig-3a"></a>**Figure 3a** shows what a skill package contains. A skill has capabilities, bundles skill resources
+(instructions, reference material, templates and executable resources such as scripts), uses tools and has preconditions.
+
+![Figure 3a. Skills and skill resources](files/conceptual_models/v3.0/fig3a_skills_resources.png)
+
+<a id="fig-3b"></a>**Figure 3b** divides capabilities into four kinds: information access, data processing, content generation and
+system interaction. Skills and tools have capabilities, tasks require them, and a capability satisfies information
+requirements and hard constraints. Keeping capability separate from skill lets the reasoner compare a capability that
+comes from a skill with the same one offered directly by a tool.
+
+![Figure 3b. Capabilities](files/conceptual_models/v3.0/fig3b_capabilities.png)
+
+<a id="fig-3c"></a>**Figure 3c** shows four defined classes that the reasoner fills in from the links of Figures 2 and 3b. A capability
+is justified when it satisfies a requirement or a hard constraint, and a skill with a constraint-satisfying capability
+is a constraint-satisfying skill. For Jessica (CQ 3), the reasoner infers that the safety-screening and
+evidence-verification skills are constraint-satisfying skills.
+
+![Figure 3c. Justified capabilities and constraint-satisfying skills](files/conceptual_models/v3.0/fig3c_justified_capabilities.png)
+
+<a id="fig-4"></a>**Figure 4** shows the servers that expose tools. PubMed, Supplement Advisor and OpenFDA are MCP servers, and
+iHerb-CLI's commands are external tools reached through a command line. A tool's interface is described by its
+parameters, their types and its output type, so the harness can check a plan before running it.
+
+![Figure 4. Tools, servers and tool interfaces](files/conceptual_models/v3.0/fig4_tools_servers.png)
+
+### Plans and Task Dependencies
+
+<a id="fig-5a"></a>**Figure 5a** shows how a plan orders its steps and assigns a task to each step. The step position lets the
 third query for Ken's request return his selected plan in execution order.
 
 ![Figure 5a. Plan structure: plans, workflow steps and tasks](files/conceptual_models/v5.0/fig5a_plan_structure.png)
 
-**Figure 6a** connects each candidate plan to its evaluation, criteria, score and rank. It explains how the
+<a id="fig-5b"></a>**Figure 5b** shows the dependency pattern on the left: a task consumes and produces information artifacts, and
+`dependsOn` is derived from them. On the right is Jessica's plan as the knowledge graph stores it, with only the
+consumes and produces links stated.
+
+![Figure 5b. Task dependencies: the pattern and Jessica's plan as stated](files/conceptual_models/v3.0/fig5b_task_dependencies.png)
+
+<a id="fig-5c"></a>**Figure 5c** shows the `dependsOn` links that the reasoner infers for Jessica's plan (orange dashed arrows).
+Screening interactions, verifying evidence and getting supplement products depend only on the candidate supplements and
+not on each other, so they can run in parallel (CQ 2).
+
+![Figure 5c. Task dependencies the reasoner infers for Jessica's plan](files/conceptual_models/v3.0/fig5c_inferred_dependencies.png)
+
+### Plan Evaluation and Selection
+
+<a id="fig-6a"></a>**Figure 6a** connects each candidate plan to its evaluation, criteria, score and rank. It explains how the
 reasoner can identify the selected plan and how the demonstration compares it with the alternatives.
 
 ![Figure 6a. Candidate plan evaluation and selection](files/conceptual_models/v3.0/fig6a_plan_selection.png)
 
-<iframe title="Assignment 12 conceptual model, version 5.0" src="files/conceptual_models/OE_12_TeamAgenticCapabilities_ConceptualModel.pdf" style="width: 100%;height: 700px;border: none;"></iframe>
+<a id="fig-6b"></a>**Figure 6b** lists the metrics a plan evaluation records: tool call count, evidence coverage, tool cost, token
+cost and latency, each with a value and a unit. Ken's plans are compared on tool calls and token cost (CQ 1), and
+Olivia's on evidence coverage and tool calls (CQ 6 and CQ 7).
 
-Model 5.0 adds documentation to the diagrams introduced in earlier releases. Each figure is available below,
-along with the [PlantUML sources](files/conceptual_models/v5.0/src/).
-[1a](files/conceptual_models/v3.0/fig1a_overview_requests.png) ·
-[1b](files/conceptual_models/v3.0/fig1b_overview_plans.png) ·
-[2](files/conceptual_models/v3.0/fig2_requests_constraints.png) ·
-[3a](files/conceptual_models/v3.0/fig3a_skills_resources.png) ·
-[3b](files/conceptual_models/v3.0/fig3b_capabilities.png) ·
-[3c](files/conceptual_models/v3.0/fig3c_justified_capabilities.png) ·
-[4](files/conceptual_models/v3.0/fig4_tools_servers.png) ·
-[5a](files/conceptual_models/v5.0/fig5a_plan_structure.png) ·
-[5b](files/conceptual_models/v3.0/fig5b_task_dependencies.png) ·
-[5c](files/conceptual_models/v3.0/fig5c_inferred_dependencies.png) ·
-[6a](files/conceptual_models/v3.0/fig6a_plan_selection.png) ·
-[6b](files/conceptual_models/v3.0/fig6b_plan_metrics.png) ·
-[7a](files/conceptual_models/v4.0/fig7a_invocations.png) ·
-[7b](files/conceptual_models/v3.0/fig7b_artifact_provenance.png) ·
-[8a](files/conceptual_models/v3.0/fig8a_artifact_kinds.png) ·
-[8b](files/conceptual_models/v3.0/fig8b_artifact_roles.png) ·
-[9a](files/conceptual_models/v4.0/fig9a_request_shortcuts.png) ·
-[9b](files/conceptual_models/v4.0/fig9b_skill_tool_shortcuts.png) ·
-[9c](files/conceptual_models/v4.0/fig9c_step_shortcuts.png) ·
-[9d](files/conceptual_models/v4.0/fig9d_plan_shortcuts.png) ·
-[9e](files/conceptual_models/v4.0/fig9e_plan_artifacts.png)
+![Figure 6b. Plan metrics](files/conceptual_models/v3.0/fig6b_plan_metrics.png)
+
+### Execution and Provenance
+
+<a id="fig-7a"></a>**Figure 7a** shows the run-time side of a plan. An invocation corresponds to one workflow step and is associated
+with the agent that ran it. A tool invocation is part of the skill invocation that made the call; the three OpenFDA calls
+in Jessica's plan, for example, are part of one screen-interactions invocation.
+
+![Figure 7a. Invocations](files/conceptual_models/v4.0/fig7a_invocations.png)
+
+<a id="fig-7b"></a>**Figure 7b** records where information artifacts come from. An invocation uses artifacts and generates new ones,
+the answer is derived from the artifacts it summarizes, and an execution trace records the invocations.
+
+![Figure 7b. Provenance of information artifacts](files/conceptual_models/v3.0/fig7b_artifact_provenance.png)
+
+### Information Artifacts
+
+<a id="fig-8a"></a>**Figure 8a** shows the kinds of artifacts passed between steps: search queries, article abstracts, candidate
+supplements, product lists, evidence and safety assessments, and the final answer.
+
+![Figure 8a. Kinds of information artifacts](files/conceptual_models/v3.0/fig8a_artifact_kinds.png)
+
+<a id="fig-8b"></a>**Figure 8b** shows the roles an artifact plays in a plan: input, output, required input, optional input and
+intermediate artifact. They are defined classes, so the reasoner assigns each role from the consumes, produces and fills
+links. CQ 9 uses the required inputs to check whether a skill is ready to run.
+
+![Figure 8b. Roles of information artifacts](files/conceptual_models/v3.0/fig8b_artifact_roles.png)
+
+### Inferred Shortcuts
+
+The shortcut properties in Figures 9a to 9e are defined by property chains over stated links, so the reasoner infers
+them and they cannot disagree with the data. They let the competency-question queries skip long paths.
+
+<a id="fig-9a"></a>**Figure 9a** links a request directly to the preference settings of the person who made it and to its hard and
+soft constraints.
+
+![Figure 9a. Shortcuts from a request to its preference settings and constraints](files/conceptual_models/v4.0/fig9a_request_shortcuts.png)
+
+<a id="fig-9b"></a>**Figure 9b** links a skill or tool directly to the information requirements and hard constraints that its
+capabilities satisfy. CQ 1 step 1 uses all four shortcuts for Ken's request.
+
+![Figure 9b. Shortcuts from skills and tools to requirements and hard constraints](files/conceptual_models/v4.0/fig9b_skill_tool_shortcuts.png)
+
+<a id="fig-9c"></a>**Figure 9c** links a workflow step to the capability its task requires and to the requirements and hard
+constraints that capability satisfies.
+
+![Figure 9c. Shortcuts from workflow steps](files/conceptual_models/v4.0/fig9c_step_shortcuts.png)
+
+<a id="fig-9d"></a>**Figure 9d** says a plan satisfies a requirement or hard constraint when one of its steps does. CQ 1 step 2 uses
+it to keep the candidate plans that cover Ken's whole request.
+
+![Figure 9d. Shortcuts from plans to requirements and hard constraints](files/conceptual_models/v4.0/fig9d_plan_shortcuts.png)
+
+<a id="fig-9e"></a>**Figure 9e** links a plan to every artifact one of its tasks consumes or produces, so CQ 1 step 2 can keep only
+the plans that produce every artifact they consume.
+
+![Figure 9e. Shortcuts from plans to the artifacts their tasks consume and produce](files/conceptual_models/v4.0/fig9e_plan_artifacts.png)
 
 ### Previous Versions
 
