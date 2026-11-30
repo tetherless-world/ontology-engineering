@@ -195,32 +195,52 @@ ORDER BY ?time
 
 *Actor: healthcare administrator or nurse, ahead of an infection-control review.*
 
-### CQ 2.1 – Which ICU rooms met the CDC ventilation standard in the test on 9 October 2026?
+### CQ 2.1 – Which ICU rooms met the CDC ventilation standard in the 14:30 test on 9 October 2026?
 
 ```sparql
-SELECT ?room WHERE {
+SELECT DISTINCT ?room ?time ?standard ?policy ?status
+WHERE {
   ?assessment a v:SatisfiedComplianceAssessment ;
-              v:hasContext ?context .
-  ?context v:forRoom ?room .
-  ?room a v:ICU .
+              v:hasContext ?context ;
+              v:hasPolicyAssessment ?policyAssessment .
+  ?context v:forRoom ?roomResource ;
+           v:usesFramework ?standardResource ;
+           v:usesMeasurement ?measurement .
+  ?measurement v:isEvaluatedAt ?policyAssessment ;
+               prov:generatedAtTime ?time .
+  ?policyAssessment v:evaluatedPolicy ?policyResource ;
+                    a ?status .
+  ?roomResource rdfs:label ?room .
+  ?standardResource rdfs:label ?standard .
+  ?policyResource rdfs:label ?policy .
+  FILTER (?status = v:SatisfiedPolicyAssessment)
+  FILTER (CONTAINS(STR(?time), "2026-10-09T14:30:00"))
+  FILTER (CONTAINS(STR(?room), "ICU"))
+  FILTER (CONTAINS(STR(?standard), "CDC"))
 }
-ORDER BY ?room
 ```
 
-**Reasoning.** SWRL rules S1 and S5 mark each policy assessment of ICU-02 and ICU-03 satisfied. With the closure axiom each assessment carries, the definition `hasPolicyAssessment only SatisfiedPolicyAssessment` then classifies the room's assessment as satisfied. No date filter is needed because the ICU rooms were tested once.
+**Output fields.** Room, time, compliance standard, compliance policy and policy status.
 
-**Result (2 rows).** ICU-01 is absent: its outdoor-air policy failed, so its assessment is partially satisfied. CQ 2.2 shows why.
+**Reasoning.** Pellet uses the SWRL rules and OWL definitions to infer compliance statuses. The query filters the 14:30 test, ICU rooms and CDC framework, and returns satisfied policy assessments. Run it in the **Snap SPARQL Query** tab with Pellet started; the standard SPARQL tab may return no results because these statuses are inferred.
 
-| room |
-|---|
-| test:ICU_02 |
-| test:ICU_03 |
+**Result (4 rows).** ICU-02 and ICU-03 each have two satisfied CDC policy assessments at 14:30. ICU-01 is excluded because its outdoor-air policy assessment is unsatisfied. CQ 2.2 shows the evidence.
 
-### CQ 2.2 – For room ICU-01, which compliance policies were not satisfied, and which measurements show it?
+| room | time | standard | policy | status |
+|---|---|---|---|---|
+| ICU-02 | 14:30 | CDC | min outdoor air changes per hour | Satisfied |
+| ICU-02 | 14:30 | CDC | relative humidity range | Satisfied |
+| ICU-03 | 14:30 | CDC | relative humidity range | Satisfied |
+| ICU-03 | 14:30 | CDC | min outdoor air changes per hour | Satisfied |
+
+### CQ 2.2 – For room ICU-01, which compliance policies were not satisfied in that test, and which measurements show it?
 
 ```sparql
-SELECT ?policy ?measurement ?value ?unit ?lower ?upper ?time WHERE {
-  test:A_ICU_01 v:hasPolicyAssessment ?pa .
+SELECT ?room ?policy ?measurement ?value ?unit ?lower ?upper ?time WHERE {
+  test:A_ICU_01 v:hasContext ?context ;
+                v:hasPolicyAssessment ?pa .
+  ?context v:forRoom ?roomResource .
+  ?roomResource rdfs:label ?room .
   ?pa a v:UnsatisfiedPolicyAssessment ;
       v:evaluatedPolicy ?policy .
   ?measurement v:isEvaluatedAt ?pa ;
@@ -233,13 +253,15 @@ SELECT ?policy ?measurement ?value ?unit ?lower ?upper ?time WHERE {
 }
 ```
 
-**Reasoning.** Rule S2 marks the outdoor-air policy assessment unsatisfied because 1.4 is below 2.0 and both are in air changes per hour. Everything else in the row is asserted evidence. The two `OPTIONAL` blocks return whichever bounds the policy has, so the same query works for min-, max- and range-bounded policies.
+**Output fields.** Room, policy, policy status, evidence measurement, actual value, lower/upper bound, measurement unit and measurement time.
 
-**Result (1 row).** The satisfied humidity policy is not returned, because the question asks only for policies that were not satisfied.
+**Reasoning.** Rule S2 marks the outdoor-air policy assessment unsatisfied because 1.4 is below 2.0 and both are in air changes per hour. The measurement, value, unit, time and policy bounds are asserted evidence. The two `OPTIONAL` blocks return whichever bounds the policy has, so the same query works for minimum-, maximum- and range-bounded policies. Run it in the **Snap SPARQL Query** tab with Pellet started.
 
-| policy | measurement | value | unit | lower | upper | time |
-|---|---|---|---|---|---|---|
-| test:P_ACH_min | test:M_0412 | 1.4 | v:airChangesPerHour | 2.0 | | 2026-10-09T14:25:00 |
+**Result (1 row).** The minimum outdoor-air-changes policy is unsatisfied: M-0412 records 1.4 air changes per hour against a minimum of 2.0. The satisfied humidity policy is excluded.
+
+| room | policy | status | measurement | value | unit | lower | upper | time |
+|---|---|---|---|---|---|---|---|---|
+| ICU-01 (room 4E-12) | test:P_ACH_min | Unsatisfied | test:M_0412 | 1.4 | v:airChangesPerHour | 2.0 | | 2026-10-09T14:25:00 |
 
 ### CQ 2.3 – How did the compliance of the operating room OR-01 change across the three tests?
 
