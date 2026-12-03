@@ -71,7 +71,7 @@ execution, constraint violations, prerequisite readiness, and explanations of wh
 ![Conceptual model, Figure 1b: plans, steps, tasks, evaluation and invocations](files/conceptual_models/v3.0/fig1b_overview_plans.png)
 
 Each box represents an ontology class and each arrow a property. The [conceptual model page](ontology.html#conceptual-model)
-explains both overview figures and the detailed diagrams. The [Assignment 12 model (PDF)](files/conceptual_models/OE_12_TeamAgenticCapabilities_ConceptualModel.pdf)
+explains both overview figures and the detailed diagrams. The [Assignment 13 model (PDF)](files/conceptual_models/OE_13_TeamAgenticCapabilities_ConceptualModel.pdf)
 contains the complete version 5.0 documentation.
 
 ## List of Resources
@@ -83,7 +83,7 @@ contains the complete version 5.0 documentation.
   </tr>
   <tr>
     <td>1. Ontology</td>
-    <td>Assignment 12, version 4.2. Download the <a href="OE_12_TeamAgenticCapabilities.rdf">main ontology</a> and its <a href="OE_12_TeamAgenticCapabilities_Individuals.rdf">individuals</a> in RDF/XML. The <a href="ontology.html#ontology">ontology page</a> includes opening instructions and earlier releases.</td>
+    <td>Assignment 13, version 4.3. Download the <a href="TeamAgenticCapabilities.rdf">main ontology</a> and its <a href="TeamAgenticCapabilities_Individuals.rdf">individuals</a> in RDF/XML. The <a href="ontology.html#ontology">ontology page</a> includes opening instructions and earlier releases.</td>
   </tr>
   <tr>
     <td>2. Use Case</td>
@@ -95,7 +95,7 @@ contains the complete version 5.0 documentation.
   </tr>
   <tr>
     <td>4. Competency Question Queries</td>
-    <td><a href="demo.html">SPARQL queries and answers</a> for all nine competency questions, and the <a href="OE_12_TeamAgenticCapabilities_Queries.txt">Assignment 12 query file</a> to run in Protégé</td>
+    <td><a href="demo.html">SPARQL queries and answers</a> for all nine competency questions, and the <a href="OE_13_TeamAgenticCapabilities_Queries.txt">Assignment 13 query file</a> to run in Protégé</td>
   </tr>
   <tr>
     <td>5. Presentations</td>

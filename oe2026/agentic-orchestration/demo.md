@@ -16,19 +16,19 @@ title: queries
 
 ## Queries
 
-The [Assignment 12 SPARQL file](OE_12_TeamAgenticCapabilities_Queries.txt) contains the 11 queries for the nine
+The [Assignment 13 SPARQL file](OE_13_TeamAgenticCapabilities_Queries.txt) contains the 11 queries for the nine
 competency questions in Section VII of the [use case](usecase.html). CQ 1 has three steps. Its last query lists the
 steps of Ken's selected plan in execution order, with the task, skill, tool and constraint or requirement for each.
 
-In Protégé, open the [Assignment 12 individuals](OE_12_TeamAgenticCapabilities_Individuals.rdf). They import
-the [main ontology, version 4.2](OE_12_TeamAgenticCapabilities.rdf). Keep both files with the
+In Protégé, open the [Assignment 13 individuals](TeamAgenticCapabilities_Individuals.rdf). They import
+the [main ontology, version 4.3](TeamAgenticCapabilities.rdf). Keep both files with the
 [XML catalog](catalog-v001.xml) and the project's `imports/` folder as described in the
 [opening instructions](ontology.html#ontology). Copy each query starting at its first `PREFIX` line.
 
 For queries marked **OWL 2 DL**, start Pellet or HermiT and use Snap SPARQL. Queries marked **none** also run in
 Protégé's SPARQL Query tab. The team obtained the expected answers to all 11 queries with both reasoners for
-Assignment 12. Step results are ordered by `hasStepPosition`, plan comparisons by rank. The other queries return
-sets whose row order can vary.
+Assignment 12; the CQ 9 query was revised for Assignment 13. Step results are ordered by `hasStepPosition`, plan
+comparisons by rank. The other queries return sets whose row order can vary.
 
 ### The three competency questions that scope the ontology
 

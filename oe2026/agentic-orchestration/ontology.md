@@ -2,8 +2,10 @@
 
 ## Conceptual Model
 
-**Assignment 12 pairs conceptual model 5.0 with ontology 4.2.**
-[Download the documented conceptual model (PDF)](files/conceptual_models/OE_12_TeamAgenticCapabilities_ConceptualModel.pdf).
+**Assignment 13 pairs conceptual model 5.0 with ontology 4.3.**
+[Download the documented conceptual model (PDF)](files/conceptual_models/OE_13_TeamAgenticCapabilities_ConceptualModel.pdf). A
+<a href="files/conceptual_models/OE_13_TeamAgenticCapabilities_RedlinedConceptualModel.docx" download>redlined copy (Word download)</a>
+shows the changes since Assignment 12, which are to dates and file references only.
 
 An agent choosing among skills and tools needs to explain what each one contributes and which steps must finish
 before others can start. In our supplement-recommendation use case, a request can call for evidence, safety screening
@@ -11,7 +13,7 @@ or products within a budget. The ontology connects those requirements to capabil
 plans meet them. The two overview figures follow a request from the user's requirements to the execution of a plan.
 
 Every figure of model 5.0 is shown below, grouped by the part of the model it covers. The
-[PDF](files/conceptual_models/OE_12_TeamAgenticCapabilities_ConceptualModel.pdf) adds the axiom tables and the
+[PDF](files/conceptual_models/OE_13_TeamAgenticCapabilities_ConceptualModel.pdf) adds the axiom tables and the
 competency-question walkthrough for each figure, and the [PlantUML sources](files/conceptual_models/v5.0/src/) are
 available for every diagram.
 
@@ -156,6 +158,7 @@ the plans that produce every artifact they consume.
 
 ### Previous Versions
 
+- [Version 5.0 as released for Assignment 12](files/conceptual_models/OE_12_TeamAgenticCapabilities_ConceptualModel.pdf)
 - Version 4.1 (Assignment 11) includes the [clean PDF](files/conceptual_models/OE_11_TeamAgenticCapabilities_ConceptMap_Clean.pdf)
   and [redlined PDF](files/conceptual_models/OE_11_TeamAgenticCapabilities_RedlinedConceptMap.pdf).
 - Version 4.0 (Assignment 10): [clean](files/conceptual_models/OE_10_TeamAgenticCapabilities_ConceptMap_Clean.pdf) and
@@ -174,31 +177,34 @@ the plans that produce every artifact they consume.
 
 ## Ontology
 
-**Assignment 12, version 4.2 (November 20, 2026).** The main OWL ontology defines 64 classes, 49 object
+**Assignment 13, version 4.3 (December 5, 2026).** The main OWL ontology defines 64 classes, 49 object
 properties and 9 datatype properties belonging to the team. The accompanying ontology contains 171 individuals.
-This release adds term-list annotations, clarifies property domains and ranges, and removes the FIBO import. Ken's
-plan query now lists his steps without repeating the plan label in every row.
+This release changes only annotations: the version information in both headers, and the notes on `confirmsPrecondition`
+and `RequiredInput` that describe competency question 9. The query for that question now returns the skills that must
+run to satisfy the missing prerequisites of the evidence verification skill.
 
 | Assignment | Version | Main ontology | Individuals | SPARQL queries |
 |---|---|---|---|---|
-| 12 (current) | `v4.2` | [RDF/XML](OE_12_TeamAgenticCapabilities.rdf) | [RDF/XML](OE_12_TeamAgenticCapabilities_Individuals.rdf) | [Query file](OE_12_TeamAgenticCapabilities_Queries.txt) |
+| 13 (current) | `v4.3` | [RDF/XML](TeamAgenticCapabilities.rdf) | [RDF/XML](TeamAgenticCapabilities_Individuals.rdf) | [Query file](OE_13_TeamAgenticCapabilities_Queries.txt) |
+| 12 | `v4.2` | [Archived ontology](archived/OE_12_TeamAgenticCapabilities.txt) | [Archived individuals](archived/OE_12_TeamAgenticCapabilities_Individuals.txt) | [Query file](archived/OE_12_TeamAgenticCapabilities_Queries.txt) |
 | 11 | `v4.1` | [Archived ontology](archived/OE_11_TeamAgenticCapabilities.txt) | [Archived individuals](archived/OE_11_TeamAgenticCapabilities_Individuals.txt) | [Query file](archived/OE_11_TeamAgenticCapabilities_Queries.txt) |
 | 10 | `v4.0` | [Archived ontology](archived/OE_10_TeamAgenticCapabilities.txt) | [Archived individuals](archived/OE_10_TeamAgenticCapabilities_Individuals.txt) | [Query file](archived/OE_10_TeamAgenticCapabilities_Queries.txt) |
 
 **Version IRIs.** The current main ontology identifies itself as
-`https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/v4.2` and the individuals as
-`https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/agentic-orchestration-individuals/v4.2`.
-Both headers identify the corresponding `v4.1` and `v4.0` IRIs as prior versions. The table links to the files for
-each version. The [maintenance and evolution policy](gettinginvolved.html#maintenance-policy) describes how the team
+`https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/v4.3` and the individuals as
+`https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/agentic-orchestration-individuals/v4.3`.
+Both headers identify the corresponding `v4.2`, `v4.1` and `v4.0` IRIs as prior versions. The table links to the files
+for each version. The [maintenance and evolution policy](gettinginvolved.html#maintenance-policy) describes how the team
 versions and tests a release.
 
-**Opening the ontology in Protégé.** Keep the two Assignment 12 RDF files and the [XML catalog](catalog-v001.xml)
-together with the project's `imports/` folder. Open `OE_12_TeamAgenticCapabilities_Individuals.rdf`. The catalog
-resolves its import of the main ontology's `v4.2` IRI and supplies local copies of AgentO and P-Plan.
+**Opening the ontology in Protégé.** Keep the two Assignment 13 RDF files and the [XML catalog](catalog-v001.xml)
+together with the project's `imports/` folder. Open `TeamAgenticCapabilities_Individuals.rdf`. The catalog
+resolves its import of the main ontology's `v4.3` IRI and supplies local copies of AgentO and P-Plan.
 
 **Validation.** The team ran Pellet and HermiT against the Assignment 12 ontologies. Both reasoners found them
 consistent, all 11 queries returned their expected answers, the course hygiene check passed, and our 15 regression
-tests pass ([test log](files/ontology/OE_12_TeamAgenticCapabilities_TestLog.txt)). The
+tests pass ([test log](files/ontology/OE_12_TeamAgenticCapabilities_TestLog.txt)). Version 4.3 changes no logical axioms
+or individuals; the revised CQ 9 query is newer than that log. The
 [demonstration](demo.html) gives the queries and results for all nine competency questions in the [use case](usecase.html).
 
 **Earlier releases.** The test logs of earlier releases are available for
