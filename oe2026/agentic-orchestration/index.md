@@ -24,25 +24,25 @@ Team AgenticCapabilities:
     <td>Barbara Kotlan</td>
     <td><a href="mailto:kotlab@rpi.edu">kotlab@rpi.edu</a></td>
     <td><a href="https://github.com/barbarakotlan">barbarakotlan</a></td>
-    <td><!-- TODO: profile page URL --></td>
+    <td><a href="https://www.linkedin.com/in/barbara-kotlan">LinkedIn</a></td>
   </tr>
   <tr>
     <td>Jiaying (Michael) Wang</td>
     <td><a href="mailto:wangj63@rpi.edu">wangj63@rpi.edu</a></td>
     <td><a href="https://github.com/QuellaMC">QuellaMC</a></td>
-    <td><!-- TODO: profile page URL --></td>
+    <td><a href="https://www.linkedin.com/in/jiayingwang02">LinkedIn</a></td>
   </tr>
   <tr>
     <td>Jialin (Gary) Fang</td>
     <td><a href="mailto:fangj6@rpi.edu">fangj6@rpi.edu</a></td>
     <td><a href="https://github.com/1jifang">1jifang</a></td>
-    <td><!-- TODO: profile page URL --></td>
+    <td><a href="https://www.linkedin.com/in/jialin-fang-7a070032a">LinkedIn</a></td>
   </tr>
   <tr>
     <td>Elioenai Lincon Guedes Alves</td>
     <td><a href="mailto:guedee@rpi.edu">guedee@rpi.edu</a></td>
-    <td><!-- TODO: GitHub URL --></td>
-    <td><!-- TODO: profile page URL --></td>
+    <td><a href="https://github.com/L-oenai">L-oenai</a></td>
+    <td><a href="https://www.linkedin.com/in/elioenai-alves/">LinkedIn</a></td>
   </tr>
 </table>
 
