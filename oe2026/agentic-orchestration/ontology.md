@@ -1,3 +1,8 @@
+---
+layout: default
+title: concept map & ontology
+---
+
 [Concept Map](#conceptual-model) | [Ontology File](#ontology) | [Ontologies Reused](#ontologies-reused) | [Ontology Prefixes](#ontology-prefixes)
 
 ## Conceptual Model
@@ -57,8 +62,8 @@ comes from a skill with the same one offered directly by a tool.
 
 <a id="fig-3c"></a>**Figure 3c** shows four defined classes that the reasoner fills in from the links of Figures 2 and 3b. A capability
 is justified when it satisfies a requirement or a hard constraint, and a skill with a constraint-satisfying capability
-is a constraint-satisfying skill. For Jessica (CQ 3), the reasoner infers that the safety-screening and
-evidence-verification skills are constraint-satisfying skills.
+is a constraint-satisfying skill. For Jessica (CQ 3), the reasoner infers that the safety screening and
+evidence verification skills are constraint-satisfying skills.
 
 ![Figure 3c. Justified capabilities and constraint-satisfying skills](files/conceptual_models/v3.0/fig3c_justified_capabilities.png)
 

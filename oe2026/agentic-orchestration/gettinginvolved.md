@@ -16,9 +16,10 @@ Our aim is that anything that refers to our ontology keeps working, and that eve
   for example `.../agentic-orchestration/v4.1`), the version it replaces (`owl:priorVersion`), the date of the last
   change (`dct:modified`) and what changed (`skos:changeNote`). Each release updates all five.
 - **Earlier versions stay online.** Earlier versions of the main ontology, the individuals and the queries are kept in
-  the `archived` folder and linked from the [Concept Map & Ontology](ontology.html#ontology) page. The use case, term
-  list and presentations pages, and the conceptual model section of the ontology page, link every earlier version as
-  well. Recent versions of the use case, term list and conceptual model have a redlined copy that marks what changed.
+  the `archived` folder and linked from the [Concept Map & Ontology](ontology.html#ontology) page. The use case,
+  terminology list and presentations pages, and the conceptual model section of the ontology page, link every earlier version as
+  well. Recent versions of the use case, terminology list and conceptual model have a redlined copy that marks what
+  changed.
 - **Testing before release.** Before each release we check with Pellet and HermiT that the main ontology, and the main
   and individuals ontologies together, are consistent and have no unsatisfiable classes. We also run every query in the
   query file and compare its results with the expected answer, and we run the course hygiene check. The results go in a

@@ -71,8 +71,8 @@ each was chosen.
 
 ![Conceptual model, Figure 1b: plans, steps, tasks, evaluation and invocations](files/conceptual_models/v3.0/fig1b_overview_plans.png)
 
-Each box represents an ontology class and each arrow a property. The [conceptual model page](ontology.html#conceptual-model)
-explains both overview figures and the detailed diagrams. The [Assignment 13 model (PDF)](files/conceptual_models/OE_13_TeamAgenticCapabilities_ConceptualModel.pdf)
+Each box represents an ontology class and each arrow a property. The
+[conceptual model section](ontology.html#conceptual-model) explains both overview figures and the detailed diagrams. The [Assignment 13 model (PDF)](files/conceptual_models/OE_13_TeamAgenticCapabilities_ConceptualModel.pdf)
 contains the complete version 5.0 documentation.
 
 ## List of Resources
@@ -91,8 +91,8 @@ contains the complete version 5.0 documentation.
     <td><a href="usecase.html">Use case document</a>, with the competency questions in Section VII</td>
   </tr>
   <tr>
-    <td>3. Term List</td>
-    <td><a href="termlist.html">Curated terminology list</a></td>
+    <td>3. Terminology List</td>
+    <td><a href="termlist.html">Terminology list</a></td>
   </tr>
   <tr>
     <td>4. Competency Question Queries</td>

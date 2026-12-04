@@ -5,4 +5,4 @@ title: publications
 
 ## Publications
 
-None yet. The assignment reports are linked from the [home page](index.html).
+None yet. The project's documents and presentations are linked from the [About Project](index.html) page.

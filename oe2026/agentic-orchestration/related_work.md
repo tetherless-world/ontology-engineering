@@ -6,7 +6,8 @@ title: related work
 ## Related Work and References
 
 These are the references of our [use case](usecase.html) (Section IX). When a definition in the ontology comes from one
-of them, the ontology cites it with `dct:source`, and the [term list](termlist.html) gives the sources of every term.
+of them, the ontology cites it with `dct:source`, and the [terminology list](termlist.html) gives the sources of every
+term.
 
 ### Ontologies and knowledge graphs for agentic AI
 
@@ -14,7 +15,7 @@ Our classes for capabilities, tools, constraints and workflow steps specialize t
 0.2). Mulang' et al. describe agent tools in a knowledge graph so that an agent can find the right tool among many; we
 describe skills alongside tools, and the plans that combine them.
 
-- I. O. Mulang’, J. Thaller, T. Trivedi, L. Heling, and F. Sasaki, "Representing agentic tools in knowledge graphs for
+- I. O. Mulang', J. Thaller, T. Trivedi, L. Heling, and F. Sasaki, "Representing agentic tools in knowledge graphs for
   structure-aware tool discovery under tool overload," in Proc. 2nd Workshop on Knowledge Graphs and Agentic Systems
   Interplay (NORA 2026), co-located with IJCAI-ECAI 2026, Bremen, Germany, 2026. [Online]. Available:
   <https://openreview.net/forum?id=7MVoH9Y3mi>

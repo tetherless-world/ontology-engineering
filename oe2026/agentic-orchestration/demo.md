@@ -1,6 +1,6 @@
 ---
 layout: default
-title: queries
+title: demonstration & queries
 ---
 
 <style>
@@ -14,7 +14,7 @@ title: queries
   section table.dense th, section table.dense td { padding: 4px 5px; }
 </style>
 
-## Queries
+## Demonstration & Queries
 
 The [Assignment 13 SPARQL file](OE_13_TeamAgenticCapabilities_Queries.txt) contains the 11 queries for the nine
 competency questions in Section VII of the [use case](usecase.html). CQ 1 has three steps. Its last query lists the

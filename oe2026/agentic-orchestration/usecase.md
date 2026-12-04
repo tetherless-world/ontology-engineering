@@ -6,7 +6,7 @@ title: use case
 ## Use Case Document
 
 **Current version: 12 (Assignment 13, December 5, 2026).** This version rewords competency question 9, which now asks
-which skills must run to satisfy the missing prerequisites of the Evidence Verification skill, and updates its answer. A
+which skills must run to satisfy the missing prerequisites of the evidence verification skill, and updates its answer. A
 <a href="files/usecase/OE_13_TeamAgenticCapabilities_RedlinedUseCase.docx" download>redlined copy (Word download)</a>
 shows the revisions.
 

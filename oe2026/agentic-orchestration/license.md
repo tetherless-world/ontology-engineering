@@ -5,8 +5,8 @@ title: license
 
 ## License
 
-The ontologies, term lists, conceptual models and other resources of this project are released under the MIT License,
-which the header of each ontology file also states (`dct:license`). The copies of imported ontologies in `imports/` keep
+The ontologies, terminology lists, conceptual models and other resources of this project are released under the MIT
+License, which the header of each ontology file also states (`dct:license`). The copies of imported ontologies in `imports/` keep
 their own licenses (P-Plan 1.3: CC BY-NC-SA 2.0).
 
 <code>

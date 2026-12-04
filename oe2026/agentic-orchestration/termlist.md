@@ -1,11 +1,11 @@
 ---
 layout: default
-title: term list
+title: terminology list
 ---
 
 ## Terminology List
 
-**Current version: 12 (Assignment 13, December 5, 2026).** The term list is unchanged from version 10 (Assignment
+**Current version: 12 (Assignment 13, December 5, 2026).** The terminology list is unchanged from version 10 (Assignment
 11), and it matches the Assignment 13 ontology: every one of the team's 122 classes and properties has a row with the
 same IRI, label and definition; the individuals are not listed. Version 10 added the row for has step position
 (hasStepPosition), the position of a step in its plan's execution order, gave many rows fuller references, and
