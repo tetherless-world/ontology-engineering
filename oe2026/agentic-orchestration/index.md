@@ -3,7 +3,7 @@ layout: default
 title: About
 ---
 
-## Ontology-Guided Agentic Tool and Skill Orchestration
+## Agentic Capabilities Ontology
 
 Team AgenticCapabilities:
 
@@ -55,14 +55,15 @@ to invoke, in what order, under what dependencies, and against which user prefer
 choices. We present the Agentic Capabilities Ontology, an OWL 2 DL ontology that acts as a semantic layer between the
 user and the agent harness. It treats tools and skills as parallel providers of capabilities, describing each one's
 inputs, outputs, preconditions, dependencies and constraints, and recording tool invocations and skill invocations alike
-as provenance. The ontology reuses AgentO, P-Plan, PROV-O and OWL-S, and models requests and their information
-requirements, hard and soft user constraints, candidate orchestration plans composed of workflow steps, and plan
-evaluations scored on decision criteria such as tool call count, token cost and evidence coverage. Defined classes and
-property chains let a reasoner infer which tools and skills satisfy which requirements, how steps depend on one another
-through the information artifacts they consume and produce, and which plan is selected. We evaluate the ontology on a
-personalized supplement-recommendation use case with four skills and four external servers, answering nine competency
-questions with SPARQL over the inferred knowledge graph, covering plan selection, required tools and skills, parallel
-execution, constraint violations, prerequisite readiness, and explanations of why each was chosen.
+as provenance. The ontology reuses AgentO, P-Plan, PROV-O, OWL-S and the OMG Commons Ontology Library, and models
+requests and their information requirements, hard and soft user constraints, candidate orchestration plans composed of
+workflow steps, and plan evaluations scored on decision criteria such as tool call count, token cost and evidence
+coverage. Defined classes and property chains let a reasoner infer which tools and skills satisfy which requirements,
+how steps depend on one another through the information artifacts they consume and produce, and which plan is selected.
+We evaluate the ontology on a personalized supplement-recommendation use case with four skills and four external
+servers, answering nine competency questions with SPARQL over the inferred knowledge graph, covering plan selection,
+required tools and skills, parallel execution, constraint violations, prerequisite readiness, and explanations of why
+each was chosen.
 
 ## Overview Diagram
 

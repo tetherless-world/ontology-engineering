@@ -50,8 +50,8 @@ agents use tools and plan.
 
 We reuse OWL-S for the parameters and preconditions of tools, PROV-O for the provenance of invocations and information
 artifacts, and P-Plan for plans, steps and the activities that carry them out. The W3C note on n-ary relations and the
-OWL 2 quick reference guide are modeling references. The other ontologies we import (BEAM, the OMG Commons Ontology
-Library and FIBO) are listed on the [Concept Map & Ontology](ontology.html#ontologies-reused) page.
+OWL 2 quick reference guide are modeling references. The other ontologies we reuse (BEAM and the OMG Commons
+Ontology Library) are listed on the [Concept Map & Ontology](ontology.html#ontologies-reused) page.
 
 - D. Martin et al., "OWL-S: Semantic markup for web services," W3C Member Submission, Nov. 22, 2004. [Online].
   Available: <https://www.w3.org/submissions/OWL-S/>

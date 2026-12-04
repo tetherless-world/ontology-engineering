@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE rdf:RDF [
-	<!ENTITY AnnotationVocabulary "https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/">
 	<!ENTITY agento "http://www.w3id.org/agentic-ai/onto#">
 	<!ENTITY cmns-av "https://www.omg.org/spec/Commons/AnnotationVocabulary/">
 	<!ENTITY dc "http://purl.org/dc/elements/1.1/">
 	<!ENTITY dct "http://purl.org/dc/terms/">
-	<!ENTITY fibo-fnd-gao-obj "https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/">
 	<!ENTITY oe-agtorch "https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/">
 	<!ENTITY owl "http://www.w3.org/2002/07/owl#">
 	<!ENTITY pplan "http://purl.org/net/p-plan#">
@@ -18,12 +16,10 @@
 	<!ENTITY xsd "http://www.w3.org/2001/XMLSchema#">
 ]>
 <rdf:RDF xml:base="https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/"
-	xmlns:AnnotationVocabulary="https://spec.edmcouncil.org/fibo/ontology/FND/Utilities/AnnotationVocabulary/"
 	xmlns:agento="http://www.w3id.org/agentic-ai/onto#"
 	xmlns:cmns-av="https://www.omg.org/spec/Commons/AnnotationVocabulary/"
 	xmlns:dc="http://purl.org/dc/elements/1.1/"
 	xmlns:dct="http://purl.org/dc/terms/"
-	xmlns:fibo-fnd-gao-obj="https://spec.edmcouncil.org/fibo/ontology/FND/GoalsAndObjectives/Objectives/"
 	xmlns:oe-agtorch="https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/"
 	xmlns:owl="http://www.w3.org/2002/07/owl#"
 	xmlns:pplan="http://purl.org/net/p-plan#"
@@ -36,8 +32,8 @@
 	xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
 	
 	<owl:Ontology rdf:about="https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/">
-		<rdfs:label>Agentic Tools and Skills Orchestration Ontology</rdfs:label>
-		<dct:abstract xml:lang="en">Large language model (LLM) agents now extend themselves in two ways: through tools, exposed by external servers like Model Context Protocol (MCP) and command-line interfaces, and through skills, modular packages of instructions and resources the agent loads to perform specialized tasks. As both multiply, agents must decide which tools and which skills to invoke, in what order, under what dependencies, and against which user preferences, and they rarely explain those choices. We present the Agentic Capabilities Ontology, an OWL 2 DL ontology that acts as a semantic layer between the user and the agent harness. It treats tools and skills as parallel providers of capabilities, describing each one&apos;s inputs, outputs, preconditions, dependencies and constraints, and recording tool invocations and skill invocations alike as provenance. The ontology reuses AgentO, P-Plan, PROV-O and OWL-S, and models requests and their information requirements, hard and soft user constraints, candidate orchestration plans composed of workflow steps, and plan evaluations scored on decision criteria such as tool call count, token cost and evidence coverage. Defined classes and property chains let a reasoner infer which tools and skills satisfy which requirements, how steps depend on one another through the information artifacts they consume and produce, and which plan is selected. We evaluate the ontology on a personalized supplement-recommendation use case with four skills and four external servers, answering nine competency questions with SPARQL over the inferred knowledge graph, covering plan selection, required tools and skills, parallel execution, constraint violations, prerequisite readiness, and explanations of why each was chosen.</dct:abstract>
+		<rdfs:label>Agentic Capabilities Ontology</rdfs:label>
+		<dct:abstract xml:lang="en">Large language model (LLM) agents now extend themselves in two ways: through tools, exposed by external servers like Model Context Protocol (MCP) and command-line interfaces, and through skills, modular packages of instructions and resources the agent loads to perform specialized tasks. As both multiply, agents must decide which tools and which skills to invoke, in what order, under what dependencies, and against which user preferences, and they rarely explain those choices. We present the Agentic Capabilities Ontology, an OWL 2 DL ontology that acts as a semantic layer between the user and the agent harness. It treats tools and skills as parallel providers of capabilities, describing each one&apos;s inputs, outputs, preconditions, dependencies and constraints, and recording tool invocations and skill invocations alike as provenance. The ontology reuses AgentO, P-Plan, PROV-O, OWL-S and the OMG Commons Ontology Library, and models requests and their information requirements, hard and soft user constraints, candidate orchestration plans composed of workflow steps, and plan evaluations scored on decision criteria such as tool call count, token cost and evidence coverage. Defined classes and property chains let a reasoner infer which tools and skills satisfy which requirements, how steps depend on one another through the information artifacts they consume and produce, and which plan is selected. We evaluate the ontology on a personalized supplement-recommendation use case with four skills and four external servers, answering nine competency questions with SPARQL over the inferred knowledge graph, covering plan selection, required tools and skills, parallel execution, constraint violations, prerequisite readiness, and explanations of why each was chosen.</dct:abstract>
 		<dct:creator>Barbara Kotlan</dct:creator>
 		<dct:creator>Elioenai Lincon Guedes Alves</dct:creator>
 		<dct:creator>Gia Oriana Santos</dct:creator>
@@ -57,7 +53,7 @@
 		<owl:priorVersion rdf:resource="&oe-agtorch;v4.2"/>
 		<owl:versionIRI rdf:resource="&oe-agtorch;v4.3"/>
 		<owl:versionInfo>v.4.3</owl:versionInfo>
-		<skos:changeNote xml:lang="en">Version 4.3 (Assignment 13), December 5, 2026; changes from version 4.2. Only annotations changed: no class, property, logical axiom or import was added, removed or modified. Header: owl:versionIRI and owl:versionInfo carry version 4.3, and version 4.2 (Assignment 12) was added as an owl:priorVersion, marked as deprecated and linked to its archived file. Competency question 9 now asks which skills must run to satisfy the missing prerequisites of a skill, and its query no longer checks preconditions, so the scope note and usage note of confirms precondition no longer say that the question uses the property. The usage note of required input now refers to competency question 9 instead of CQ 8 and describes what the revised query returns. The file name no longer carries the assignment number (TeamAgenticCapabilities.rdf, previously OE_12_TeamAgenticCapabilities.rdf); the ontology IRI is unchanged.</skos:changeNote>
+		<skos:changeNote xml:lang="en">Version 4.3 (Assignment 13), December 5, 2026; changes from version 4.2. Only annotations changed: no class, property, logical axiom or import was added, removed or modified. Header: the title (rdfs:label) is now Agentic Capabilities Ontology, previously Agentic Tools and Skills Orchestration Ontology; owl:versionIRI and owl:versionInfo carry version 4.3, and version 4.2 (Assignment 12) was added as an owl:priorVersion, marked as deprecated and linked to its archived file; the abstract now also names the OMG Commons Ontology Library among the reused ontologies, and the unused FIBO namespace prefixes were removed. Competency question 9 now asks which skills must run to satisfy the missing prerequisites of a skill, and its query no longer checks preconditions, so the scope note and usage note of confirms precondition no longer say that the question uses the property. The usage note of required input now refers to competency question 9 instead of CQ 8 and describes what the revised query returns. The file name no longer carries the assignment number (TeamAgenticCapabilities.rdf, previously OE_12_TeamAgenticCapabilities.rdf); the ontology IRI is unchanged.</skos:changeNote>
 		<skos:note xml:lang="en">Maintenance and evolution policy: https://tetherless-world.github.io/ontology-engineering/branch/agentic-orchestration/oe2026/agentic-orchestration/gettinginvolved</skos:note>
 		<cmns-av:copyright>Copyright (c) 2026 Team AgenticCapabilities</cmns-av:copyright>
 	</owl:Ontology>

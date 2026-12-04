@@ -179,8 +179,9 @@ the plans that produce every artifact they consume.
 
 **Assignment 13, version 4.3 (December 5, 2026).** The main OWL ontology defines 64 classes, 49 object
 properties and 9 datatype properties belonging to the team. The accompanying ontology contains 171 individuals.
-This release changes only annotations: the version information in both headers, and the notes on `confirmsPrecondition`
-and `RequiredInput` that describe competency question 9. The query for that question now returns the skills that must
+This release changes only annotations: the title, now Agentic Capabilities Ontology, and version information in both
+headers, the name of the use case in the individuals' source citations, and the notes on `confirmsPrecondition` and
+`RequiredInput` that describe competency question 9. The query for that question now returns the skills that must
 run to satisfy the missing prerequisites of the evidence verification skill.
 
 | Assignment | Version | Main ontology | Individuals | SPARQL queries |
@@ -203,8 +204,8 @@ resolves its import of the main ontology's `v4.3` IRI and supplies local copies 
 
 **Validation.** The team ran Pellet and HermiT against the Assignment 12 ontologies. Both reasoners found them
 consistent, all 11 queries returned their expected answers, the course hygiene check passed, and our 15 regression
-tests pass ([test log](files/ontology/OE_12_TeamAgenticCapabilities_TestLog.txt)). Version 4.3 changes no logical axioms
-or individuals; the revised CQ 9 query is newer than that log. The
+tests pass ([test log](files/ontology/OE_12_TeamAgenticCapabilities_TestLog.txt)). Version 4.3 changes only
+annotations; the revised CQ 9 query is newer than that log. The
 [demonstration](demo.html) gives the queries and results for all nine competency questions in the [use case](usecase.html).
 
 **Earlier releases.** The test logs of earlier releases are available for
