@@ -3,16 +3,14 @@ layout: default
 title: Demo
 ---
 
-## Queries -- Assignment 12
-<!-- Change to the final ver -->
+## Queries -- Final Version
 
-The following SPARQL queries address the team's six competency questions (CQ1–CQ6). Results are **expected or team-reported results documented in the supplied OE12 query source**, not newly executed results in this Markdown conversion. This includes the two supplemental checks, Q2.5 and Q4.2.
+The following SPARQL queries address the six competency questions of the **Physical Affordance Ontology**. Each query presents an expected-result table followed by a separate **Live Demo** figure placeholder for a GIF. The tabular results and explanations are based on the supplied query source; they were not independently re-executed here.
 
-**Execution:** Load `OE_12_TeamAffordance_Individuals.rdf` with its import of `OE_12_TeamAffordance.rdf` (the files should be in the same folder). **STANDARD / Asserted RDF** queries use Protégé’s regular SPARQL Query tab. **SNAP / OWL/SWRL inference** queries require HermiT 1.4.x to be started in the Snap SPARQL Query view, or a graph containing the relevant inferred assertions. Schema terms use `af:`; test individuals use `ind:`.
-
-**OE12 notes:** Q2.5 computes an independent SPARQL-side cross-check rather than retrieving an inferred judgment. Q4.2 is a supplemental reasoner-dependent check, not independently re-executed in the source notes. CQ3 knife/scissors judgment, requirement-satisfaction, and scissors class assertions are cached in the Individuals file, so their presence in the standard tab is not proof of fresh reasoning.
+**Execution:** Load `TeamAffordance_Individuals.rdf` and its import `TeamAffordance.rdf` in Protégé 5.6.x. **STANDARD** queries use the standard SPARQL Query tab over asserted RDF; **SNAP** queries use the Snap SPARQL Query view after starting HermiT (OWL 2 DL and SWRL reasoning). The prefix `af:` identifies schema terms; `ind:` identifies test individuals.
 
 ### Earlier Queries
+- [Final Version queries](files/TeamAffordance_Queries.txt)
 - [Assignment 12 queries](files/OE_12_TeamAffordance_Queries.txt)
 - [Assignment 11 queries](files/OE_11_TeamAffordance_Queries.txt)
 - [Assignment 10 queries](files/OE_10_TeamAffordance_Queries.txt)
@@ -20,11 +18,11 @@ The following SPARQL queries address the team's six competency questions (CQ1–
 
 ### CQ1: Can a rigid plastic card cut a carrot, and why?
 
-The high-hardness carrot requires low edge thickness and high rigidity for CUT. The card has both represented feature levels.
+The target carrot has high hardness. The modeled CUT requirements are low edge thickness and high rigidity; the card has both required feature levels.
 
-#### Query 1.1: Retrieve the card’s inferred feasibility judgment
+#### Query 1.1: Retrieve the card–carrot inferred feasibility judgment
 
-*Reasoning: OWL 2 DL/SWRL inference (SNAP with HermiT; rules `InferSatisfiedRequirementFromMappedFeatures`, `ClassifyTwoCUTRequirementsSatisfied`, and `AssignFeasibleJudgment`).*
+*Reasoning: OWL 2 DL / SWRL inference (SNAP with HermiT).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -36,17 +34,26 @@ WHERE {
 }
 ```
 
-#### Result 1.1: Expected judgment (1 row)
+#### Result 1.1: Expected query output
 
 | Judgment |
-|---|
+| --- |
 | `ind:feasibleJudgment` |
 
-In the STANDARD tab without inferred triples, no row is expected: `hasJudgment` is inferred.
+1 expected row: `ind:feasibleJudgment`. In the standard asserted-only tab, this query returns no rows because `hasJudgment` is inferred.
 
-#### Query 1.2: Compare the card’s features with target-dependent CUT requirements
+Rules `InferSatisfiedRequirementFromMappedFeatures`, `ClassifyTwoCUTRequirementsSatisfied`, and `AssignFeasibleJudgment` support the inferred outcome.
 
-*Reasoning: Asserted RDF (STANDARD; no reasoner needed).*
+#### Live Demo 1.1
+
+<figure>
+  <img src="images/cq1.1.gif" alt="Animated SPARQL query 1.1 live demo" />
+  <figcaption>Live demo of Query 1.1.</figcaption>
+</figure>
+
+#### Query 1.2: Compare the card’s physical features with applicable CUT requirements
+
+*Reasoning: Asserted RDF (STANDARD; no reasoner).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -80,22 +87,31 @@ WHERE {
 ORDER BY ?requirement
 ```
 
-#### Result 1.2: Expected feature matches (2 rows)
+#### Result 1.2: Expected query output
 
 | Requirement | Required feature | Required level | Candidate level |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:low` |
 | `af:cutRigidityRequirement` | `af:rigidity` | `af:high` | `af:high` |
 
-Both rows concern `ind:cardCandidate`, `ind:carrotTarget`, and `af:cut` with target condition `af:hardness = af:high`. The query reports levels; it does not itself return a feasibility judgment.
+2 expected rows: both modeled requirements match the card’s represented feature levels.
 
-### CQ2: Which of a rigid plastic card, rolling pin, kitchen sponge, and metal spatula satisfy the CUT requirements for the same carrot?
+Edge thickness is `af:low` both required and present; rigidity is `af:high` both required and present. The target condition is `af:hardness = af:high`.
 
-For the high-hardness carrot, the modeled CUT requirements are low edge thickness and high rigidity. The metal spatula has an explicitly unspecified edge-thickness value.
+#### Live Demo 1.2
 
-#### Query 2.1: Retrieve inferred feasibility judgments for four candidates
+<figure>
+  <img src="images/cq1.2.gif" alt="Animated SPARQL query 1.2 live demo" />
+  <figcaption>Live demo of Query 1.2.</figcaption>
+</figure>
 
-*Reasoning: OWL 2 DL/SWRL inference (SNAP with HermiT).*
+### CQ2: Which of a rigid plastic card, rolling pin, kitchen sponge, and metal spatula can satisfy the CUT requirements for the same carrot?
+
+For the high-hardness carrot, CUT requires high rigidity and low edge thickness. The card qualifies; the rolling pin and sponge conflict with requirements; the spatula has insufficient information because its edge thickness is unspecified.
+
+#### Query 2.1: Retrieve inferred feasibility judgments for the four candidates
+
+*Reasoning: OWL 2 DL / SWRL inference (SNAP with HermiT).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -113,20 +129,29 @@ WHERE {
 ORDER BY ?candidate
 ```
 
-#### Result 2.1: Expected judgments (4 rows)
+#### Result 2.1: Expected query output
 
 | Candidate | Judgment |
-|---|---|
+| --- | --- |
 | `ind:cardCandidate` | `ind:feasibleJudgment` |
 | `ind:rollingPinCandidate` | `ind:infeasibleJudgment` |
 | `ind:spatulaCandidate` | `ind:insufficientInformationJudgment` |
 | `ind:spongeCandidate` | `ind:infeasibleJudgment` |
 
-Without inference, the STANDARD tab is expected to return no rows for this query.
+4 expected rows: card feasible; rolling pin infeasible; sponge infeasible; spatula insufficient information.
+
+Without reasoning, the standard tab returns no rows.
+
+#### Live Demo 2.1
+
+<figure>
+  <img src="images/cq2.1.gif" alt="Animated SPARQL query 2.1 live demo" />
+  <figcaption>Live demo of Query 2.1.</figcaption>
+</figure>
 
 #### Query 2.2: Identify satisfied, conflicting, and unresolved CUT requirements
 
-*Reasoning: OWL 2 DL/SWRL inference (SNAP with HermiT).*
+*Reasoning: OWL 2 DL / SWRL inference (SNAP with HermiT).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -147,10 +172,10 @@ WHERE {
 ORDER BY ?candidate
 ```
 
-#### Result 2.2: Expected requirement outcomes (8 rows)
+#### Result 2.2: Expected query output
 
 | Candidate | Satisfied | Conflicting | Unresolved |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ind:cardCandidate` | `af:cutEdgeThicknessRequirement` | — | — |
 | `ind:cardCandidate` | `af:cutRigidityRequirement` | — | — |
 | `ind:rollingPinCandidate` | `af:cutRigidityRequirement` | — | — |
@@ -160,11 +185,20 @@ ORDER BY ?candidate
 | `ind:spongeCandidate` | — | `af:cutEdgeThicknessRequirement` | — |
 | `ind:spongeCandidate` | — | `af:cutRigidityRequirement` | — |
 
-A dash indicates an unbound query variable. Row ordering within each candidate may vary. Without inference, no rows are expected in the STANDARD tab.
+8 expected rows spanning the four candidates and their requirement outcomes.
 
-#### Query 2.3: Retrieve required versus actual candidate feature levels
+The card satisfies both; the rolling pin conflicts on edge thickness; the sponge conflicts on both; the spatula satisfies rigidity but has an unresolved edge-thickness requirement. Without reasoning, the standard tab returns no rows.
 
-*Reasoning: Asserted RDF (STANDARD; `OPTIONAL` retains unspecified candidate values).*
+#### Live Demo 2.2
+
+<figure>
+  <img src="images/cq2.2.gif" alt="Animated SPARQL query 2.2 live demo" />
+  <figcaption>Live demo of Query 2.2.</figcaption>
+</figure>
+
+#### Query 2.3: Compare each candidate’s feature levels against required levels
+
+*Reasoning: Asserted RDF (STANDARD; no reasoner).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -195,10 +229,10 @@ WHERE {
 ORDER BY ?candidate ?feature
 ```
 
-#### Result 2.3: Expected feature-level comparisons (8 rows)
+#### Result 2.3: Expected query output
 
 | Candidate | Feature | Required level | Candidate level |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ind:cardCandidate` | `af:edgeThickness` | `af:low` | `af:low` |
 | `ind:cardCandidate` | `af:rigidity` | `af:high` | `af:high` |
 | `ind:rollingPinCandidate` | `af:edgeThickness` | `af:low` | `af:high` |
@@ -208,11 +242,20 @@ ORDER BY ?candidate ?feature
 | `ind:spongeCandidate` | `af:edgeThickness` | `af:low` | `af:high` |
 | `ind:spongeCandidate` | `af:rigidity` | `af:high` | `af:low` |
 
-The spatula’s missing candidate level is an unbound value, not proof of a conflicting level.
+8 expected rows, one per candidate and required feature.
 
-#### Query 2.4: Regression-check judgments for all carrot-cutting candidates
+The optional feature match preserves the spatula’s edge-thickness row even though its candidate level is unbound.
 
-*Reasoning: OWL 2 DL/SWRL inference (SNAP with HermiT).*
+#### Live Demo 2.3
+
+<figure>
+  <img src="images/cq2.3.gif" alt="Animated SPARQL query 2.3 live demo" />
+  <figcaption>Live demo of Query 2.3.</figcaption>
+</figure>
+
+#### Query 2.4: Validate judgments for all candidates assessed against the carrot
+
+*Reasoning: OWL 2 DL / SWRL inference (SNAP with HermiT).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -228,10 +271,10 @@ WHERE {
 ORDER BY ?judgment ?candidate
 ```
 
-#### Result 2.4: Expected judgments, including test candidates (9 rows)
+#### Result 2.4: Expected query output
 
 | Judgment | Candidate |
-|---|---|
+| --- | --- |
 | `ind:feasibleJudgment` | `ind:cardCandidate` |
 | `ind:feasibleJudgment` | `ind:knifeCandidate` |
 | `ind:feasibleJudgment` | `ind:scissorsCandidate` |
@@ -242,78 +285,24 @@ ORDER BY ?judgment ?candidate
 | `ind:insufficientInformationJudgment` | `ind:spatulaCandidate` |
 | `ind:insufficientInformationJudgment` | `ind:testCandidateC` |
 
-In the STANDARD tab, the two cached knife/scissors judgment rows can still appear; the other seven outcomes require reasoning in this query.
+9 expected rows covering the ordinary candidates and neutral-name test candidates.
 
-#### Query 2.5: Cross-check verdicts using asserted feature evidence (supplemental)
+Four candidates are feasible (card, knife, scissors, test candidate A), three infeasible (rolling pin, sponge, test candidate B), and two have insufficient information (spatula, test candidate C). In the asserted-only tab, the cached knife and scissors judgments yield two rows.
 
-*Reasoning: Asserted RDF with SPARQL `OPTIONAL`, `BIND`, aggregation, and conditions (STANDARD; no reasoner).*
+#### Live Demo 2.4
 
-```sparql
-PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
-PREFIX ind: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/individuals/>
+<figure>
+  <img src="images/cq2.4.gif" alt="Animated SPARQL query 2.4 live demo" />
+  <figcaption>Live demo of Query 2.4.</figcaption>
+</figure>
 
-SELECT ?candidate
-       (GROUP_CONCAT(?detail; separator=" | ") AS ?explanation)
-       (IF(SUM(?isConflict) > 0, "INFEASIBLE",
-           IF(SUM(?isUnmarked) > 0, "UNDETERMINED (UNMARKED)",
-              IF(SUM(?isUnresolved) > 0, "INSUFFICIENT INFORMATION", "FEASIBLE"))) AS ?verdict)
-WHERE {
-  VALUES ?candidate {
-    ind:cardCandidate ind:rollingPinCandidate ind:spongeCandidate ind:spatulaCandidate
-  }
-  ?assessment af:hasCandidate ?candidate ;
-              af:hasTarget ind:carrotTarget ;
-              af:hasAction ?action .
-  ind:carrotTarget af:hasFeatureValue ?targetValue .
-  ?targetValue af:hasFeatureType ?targetFeature ;
-               af:hasLevel ?targetLevel .
-  ?action af:hasRequirement ?requirement .
-  ?requirement af:concernsFeature ?feature .
-  ?mapping af:affectsRequirement ?requirement ;
-           af:usesTargetFeatureType ?targetFeature ;
-           af:usesTargetLevel ?targetLevel ;
-           af:specifiesRequiredLevel ?requiredLevel .
-  OPTIONAL {
-    ?candidate af:hasFeatureValue ?candidateValue .
-    ?candidateValue af:hasFeatureType ?feature ;
-                    af:hasLevel ?candidateLevel .
-  }
-  OPTIONAL {
-    ?candidate af:hasUnspecifiedFeatureType ?unspecifiedFeature .
-    FILTER (?unspecifiedFeature = ?feature)
-  }
-  BIND(IF(!BOUND(?candidateLevel) && BOUND(?unspecifiedFeature), 1, 0) AS ?isUnresolved)
-  BIND(IF(!BOUND(?candidateLevel) && !BOUND(?unspecifiedFeature), 1, 0) AS ?isUnmarked)
-  BIND(IF(BOUND(?candidateLevel) && ?candidateLevel != ?requiredLevel, 1, 0) AS ?isConflict)
-  BIND(CONCAT(STRAFTER(STR(?feature), "physical-properties/"), ": required ",
-              STRAFTER(STR(?requiredLevel), "physical-properties/"), ", has ",
-              IF(BOUND(?candidateLevel), STRAFTER(STR(?candidateLevel), "physical-properties/"), "NO VALUE"),
-              IF(?isUnresolved = 1, " (explicitly unresolved)",
-                 IF(?isUnmarked = 1, " (not represented)",
-                    IF(?isConflict = 1, " (conflict)", " (satisfied)")))) AS ?detail)
-}
-GROUP BY ?candidate
-ORDER BY ?candidate
-```
+### CQ3: Can a knife and a pair of scissors both meet the CUT requirements for the same carrot, and how does the ontology represent their different part structures?
 
-#### Result 2.5: Expected cross-check verdicts (4 rows)
+Both candidates satisfy the modeled requirements. The knife has one represented blade; the scissors have two explicitly distinct, interacting blades and are classified as `af:MultiPartObject` and `af:InteractingPartObject`. The main queries link assessment-level outcomes to matching blade-level evidence. The Individuals file also contains cached assertions for knife/scissors judgments, requirement satisfaction, and scissors structural types; a result from the standard tab alone does not demonstrate fresh inference.
 
-| Candidate | Computed verdict |
-|---|---|
-| `ind:cardCandidate` | FEASIBLE |
-| `ind:rollingPinCandidate` | INFEASIBLE |
-| `ind:spatulaCandidate` | INSUFFICIENT INFORMATION |
-| `ind:spongeCandidate` | INFEASIBLE |
+#### Query 3-A: Retrieve combined knife/scissors evidence using standard SPARQL
 
-The query also returns an `?explanation` string concatenating each feature check (feature order may vary). It distinguishes a feature explicitly marked with `hasUnspecifiedFeatureType` from an unrepresented, unmarked feature, for which it returns `UNDETERMINED (UNMARKED)`. This check computes a SPARQL verdict; it does not assert a SWRL-inferred `hasJudgment` relationship.
-
-### CQ3: Can a knife and scissors both meet the CUT requirements for the same carrot, and how does the ontology represent their different part structures?
-
-Both are feasible under the modeled CUT requirements. The knife has one represented blade; scissors have two explicitly different interacting blades. CQ3-A and CQ3-B return the same six evidence rows through different SPARQL views.
-
-#### Query 3.A: Combine cutting requirements, blade evidence, and part structures (regular SPARQL view)
-
-*Reasoning: Asserted RDF (STANDARD, using cached CQ3 conclusions in the Individuals file).*
+*Reasoning: Asserted RDF (STANDARD; relies on cached conclusions in Individuals RDF).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -360,22 +349,31 @@ WHERE {
 ORDER BY ?candidate ?part ?requirement
 ```
 
-#### Result 3.A: Expected blade/requirement evidence (6 distinct rows)
+#### Result 3-A: Expected query output
 
-| Candidate | Part | Requirement | Feature | Required level | Part level | Judgment | Interacting part | Multi-part type | Interacting type |
-|---|---|---|---|---|---|---|---|---|---|
-| `ind:knifeCandidate` | `ind:knifeBlade` | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:low` | `ind:feasibleJudgment` | — | — | — |
-| `ind:knifeCandidate` | `ind:knifeBlade` | `af:cutRigidityRequirement` | `af:rigidity` | `af:high` | `af:high` | `ind:feasibleJudgment` | — | — | — |
-| `ind:scissorsCandidate` | `ind:scissorsBlade1` | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:low` | `ind:feasibleJudgment` | `ind:scissorsBlade2` | `af:MultiPartObject` | `af:InteractingPartObject` |
-| `ind:scissorsCandidate` | `ind:scissorsBlade1` | `af:cutRigidityRequirement` | `af:rigidity` | `af:high` | `af:high` | `ind:feasibleJudgment` | `ind:scissorsBlade2` | `af:MultiPartObject` | `af:InteractingPartObject` |
-| `ind:scissorsCandidate` | `ind:scissorsBlade2` | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:low` | `ind:feasibleJudgment` | `ind:scissorsBlade1` | `af:MultiPartObject` | `af:InteractingPartObject` |
-| `ind:scissorsCandidate` | `ind:scissorsBlade2` | `af:cutRigidityRequirement` | `af:rigidity` | `af:high` | `af:high` | `ind:feasibleJudgment` | `ind:scissorsBlade1` | `af:MultiPartObject` | `af:InteractingPartObject` |
+| Candidate | Assessment | Judgment | Requirement | Part | Feature | Required level | Part level | Interacting part | Multi-part type | Interacting type |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ind:knifeCandidate` | `ind:knifeCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutEdgeThicknessRequirement` | `ind:knifeBlade` | `af:edgeThickness` | `af:low` | `af:low` | — | — | — |
+| `ind:knifeCandidate` | `ind:knifeCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutRigidityRequirement` | `ind:knifeBlade` | `af:rigidity` | `af:high` | `af:high` | — | — | — |
+| `ind:scissorsCandidate` | `ind:scissorsCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutEdgeThicknessRequirement` | `ind:scissorsBlade1` | `af:edgeThickness` | `af:low` | `af:low` | `ind:scissorsBlade2` | `af:MultiPartObject` | `af:InteractingPartObject` |
+| `ind:scissorsCandidate` | `ind:scissorsCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutRigidityRequirement` | `ind:scissorsBlade1` | `af:rigidity` | `af:high` | `af:high` | `ind:scissorsBlade2` | `af:MultiPartObject` | `af:InteractingPartObject` |
+| `ind:scissorsCandidate` | `ind:scissorsCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutEdgeThicknessRequirement` | `ind:scissorsBlade2` | `af:edgeThickness` | `af:low` | `af:low` | `ind:scissorsBlade1` | `af:MultiPartObject` | `af:InteractingPartObject` |
+| `ind:scissorsCandidate` | `ind:scissorsCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutRigidityRequirement` | `ind:scissorsBlade2` | `af:rigidity` | `af:high` | `af:high` | `ind:scissorsBlade1` | `af:MultiPartObject` | `af:InteractingPartObject` |
 
-The assessments are `ind:knifeCarrotCutAssessment` for the two knife rows and `ind:scissorsCarrotCutAssessment` for the four scissors rows. Structural columns for the knife are unbound. Cached conclusions allow these rows in the regular view without running a reasoner.
+6 expected distinct rows: two for the knife blade, two for each scissors blade.
 
-#### Query 3.B: Combine the same cutting and structural evidence using Snap SPARQL
+Each blade matches low edge thickness and high rigidity. Both assessments have `ind:feasibleJudgment`. The scissors rows include the interacting peer blade and both structural types; the knife’s optional structure columns remain unbound.
 
-*Reasoning: OWL 2 DL/SWRL inference (SNAP with HermiT).*
+#### Live Demo 3-A
+
+<figure>
+  <img src="images/cq3a.gif" alt="Animated SPARQL query 3-A live demo" />
+  <figcaption>Live demo of Query 3-A.</figcaption>
+</figure>
+
+#### Query 3-B: Retrieve combined knife/scissors evidence using Snap SPARQL
+
+*Reasoning: OWL 2 DL / SWRL inference (SNAP with HermiT).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -444,26 +442,31 @@ WHERE {
 ORDER BY ?candidate ?part ?requirement
 ```
 
-#### Result 3.B: Expected blade/requirement evidence (6 distinct rows)
+#### Result 3-B: Expected query output
 
-| Candidate | Part | Requirement | Feature | Required level | Part level | Judgment | Interacting part | Multi-part type | Interacting type |
-|---|---|---|---|---|---|---|---|---|---|
-| `ind:knifeCandidate` | `ind:knifeBlade` | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:low` | `ind:feasibleJudgment` | — | — | — |
-| `ind:knifeCandidate` | `ind:knifeBlade` | `af:cutRigidityRequirement` | `af:rigidity` | `af:high` | `af:high` | `ind:feasibleJudgment` | — | — | — |
-| `ind:scissorsCandidate` | `ind:scissorsBlade1` | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:low` | `ind:feasibleJudgment` | `ind:scissorsBlade2` | `af:MultiPartObject` | `af:InteractingPartObject` |
-| `ind:scissorsCandidate` | `ind:scissorsBlade1` | `af:cutRigidityRequirement` | `af:rigidity` | `af:high` | `af:high` | `ind:feasibleJudgment` | `ind:scissorsBlade2` | `af:MultiPartObject` | `af:InteractingPartObject` |
-| `ind:scissorsCandidate` | `ind:scissorsBlade2` | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:low` | `ind:feasibleJudgment` | `ind:scissorsBlade1` | `af:MultiPartObject` | `af:InteractingPartObject` |
-| `ind:scissorsCandidate` | `ind:scissorsBlade2` | `af:cutRigidityRequirement` | `af:rigidity` | `af:high` | `af:high` | `ind:feasibleJudgment` | `ind:scissorsBlade1` | `af:MultiPartObject` | `af:InteractingPartObject` |
+| Candidate | Assessment | Judgment | Requirement | Part | Feature | Required level | Part level | Interacting part | Multi-part type | Interacting type |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `ind:knifeCandidate` | `ind:knifeCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutEdgeThicknessRequirement` | `ind:knifeBlade` | `af:edgeThickness` | `af:low` | `af:low` | — | — | — |
+| `ind:knifeCandidate` | `ind:knifeCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutRigidityRequirement` | `ind:knifeBlade` | `af:rigidity` | `af:high` | `af:high` | — | — | — |
+| `ind:scissorsCandidate` | `ind:scissorsCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutEdgeThicknessRequirement` | `ind:scissorsBlade1` | `af:edgeThickness` | `af:low` | `af:low` | `ind:scissorsBlade2` | `af:MultiPartObject` | `af:InteractingPartObject` |
+| `ind:scissorsCandidate` | `ind:scissorsCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutRigidityRequirement` | `ind:scissorsBlade1` | `af:rigidity` | `af:high` | `af:high` | `ind:scissorsBlade2` | `af:MultiPartObject` | `af:InteractingPartObject` |
+| `ind:scissorsCandidate` | `ind:scissorsCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutEdgeThicknessRequirement` | `ind:scissorsBlade2` | `af:edgeThickness` | `af:low` | `af:low` | `ind:scissorsBlade1` | `af:MultiPartObject` | `af:InteractingPartObject` |
+| `ind:scissorsCandidate` | `ind:scissorsCarrotCutAssessment` | `ind:feasibleJudgment` | `af:cutRigidityRequirement` | `ind:scissorsBlade2` | `af:rigidity` | `af:high` | `af:high` | `ind:scissorsBlade1` | `af:MultiPartObject` | `af:InteractingPartObject` |
 
-This query produces the same bindings as CQ3-A. Its duplicated `UNION` branches inside `OPTIONAL` blocks work around a reported Snap SPARQL execution exception; `SELECT DISTINCT` eliminates duplicate intermediate matches. The extra branches do not provide additional evidence.
+6 expected distinct rows with the same bindings as Query 3-A.
 
-#### CQ3 diagnostic queries
+The source repeats filtered `OPTIONAL` patterns in identical `UNION` branches as a Snap compatibility workaround. Preserve `SELECT DISTINCT` when executing this query; the repeated intermediate bindings are not additional evidence.
 
-The following checks isolate structural assertions, class inferences, inverse properties, and requirement evidence. Counts for asserted RDF versus reasoning reflect the OE12 source.
+#### Live Demo 3-B
 
-#### Query 3.1: Retrieve represented parts of the knife, scissors, and structural test objects
+<figure>
+  <img src="images/cq3b.gif" alt="Animated SPARQL query 3-B live demo" />
+  <figcaption>Live demo of Query 3-B.</figcaption>
+</figure>
 
-*Reasoning: Asserted RDF (STANDARD).*
+#### Query 3.1: Retrieve represented object parts
+
+*Reasoning: Asserted RDF (STANDARD; no reasoner).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -480,10 +483,10 @@ WHERE {
 ORDER BY ?candidate ?part
 ```
 
-#### Result 3.1: Expected represented parts (7 rows)
+#### Result 3.1: Expected query output
 
 | Candidate | Part |
-|---|---|
+| --- | --- |
 | `ind:knifeCandidate` | `ind:knifeBlade` |
 | `ind:scissorsCandidate` | `ind:scissorsBlade1` |
 | `ind:scissorsCandidate` | `ind:scissorsBlade2` |
@@ -492,11 +495,20 @@ ORDER BY ?candidate ?part
 | `ind:testCandidate4` | `ind:testCandidate4Part1` |
 | `ind:testCandidate4` | `ind:testCandidate4Part2` |
 
-These counts are of represented parts, not exact OWL cardinalities.
+7 expected rows: one represented knife part and two each for scissors, test candidate 3, and test candidate 4.
 
-#### Query 3.2: Retrieve explicitly distinct pairs of parts
+These are represented part counts, not exact OWL cardinalities.
 
-*Reasoning: Asserted RDF (STANDARD; avoid a broad inferred `owl:differentFrom` query in SNAP).*
+#### Live Demo 3.1
+
+<figure>
+  <img src="images/cq3.1.gif" alt="Animated SPARQL query 3.1 live demo" />
+  <figcaption>Live demo of Query 3.1.</figcaption>
+</figure>
+
+#### Query 3.2: Retrieve explicitly distinct part pairs
+
+*Reasoning: Asserted RDF (STANDARD; no reasoner).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -511,19 +523,28 @@ WHERE {
 ORDER BY ?candidate
 ```
 
-#### Result 3.2: Expected distinct pairs (3 rows)
+#### Result 3.2: Expected query output
 
 | Candidate | Part 1 | Part 2 |
-|---|---|---|
+| --- | --- | --- |
 | `ind:scissorsCandidate` | `ind:scissorsBlade1` | `ind:scissorsBlade2` |
 | `ind:testCandidate3` | `ind:testCandidate3Part1` | `ind:testCandidate3Part2` |
 | `ind:testCandidate4` | `ind:testCandidate4Part1` | `ind:testCandidate4Part2` |
 
-The source notes that different IRIs alone do not imply OWL inequality. This query starts from explicit `owl:differentFrom` triples to avoid the earlier expensive pattern.
+3 expected rows: one pair each for scissors, test candidate 3, and test candidate 4.
 
-#### Query 3.3: Retrieve interactions among represented parts of the same object
+The query checks explicit `owl:differentFrom` assertions. It is intentionally run without HermiT, since the corresponding inferred query was reported as slow.
 
-*Reasoning: Asserted RDF (STANDARD); OWL inference adds symmetric interactions in SNAP.*
+#### Live Demo 3.2
+
+<figure>
+  <img src="images/cq3.2.gif" alt="Animated SPARQL query 3.2 live demo" />
+  <figcaption>Live demo of Query 3.2.</figcaption>
+</figure>
+
+#### Query 3.3: Retrieve interactions between represented parts
+
+*Reasoning: Asserted RDF or OWL entailment (STANDARD or SNAP with HermiT).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -540,20 +561,29 @@ WHERE {
 ORDER BY ?candidate ?part1 ?part2
 ```
 
-#### Result 3.3: Expected interactions (3 asserted / 4 with reasoning)
+#### Result 3.3: Expected query output
 
-| Candidate | Part 1 | Interacts with part 2 | Evidence |
-|---|---|---|---|
-| `ind:scissorsCandidate` | `ind:scissorsBlade1` | `ind:scissorsBlade2` | Asserted |
-| `ind:scissorsCandidate` | `ind:scissorsBlade2` | `ind:scissorsBlade1` | Asserted |
-| `ind:testCandidate4` | `ind:testCandidate4Part1` | `ind:testCandidate4Part2` | Asserted |
-| `ind:testCandidate4` | `ind:testCandidate4Part2` | `ind:testCandidate4Part1` | Inferred |
+| Candidate | Part 1 | Part 2 |
+| --- | --- | --- |
+| `ind:scissorsCandidate` | `ind:scissorsBlade1` | `ind:scissorsBlade2` |
+| `ind:scissorsCandidate` | `ind:scissorsBlade2` | `ind:scissorsBlade1` |
+| `ind:testCandidate4` | `ind:testCandidate4Part1` | `ind:testCandidate4Part2` |
+| `ind:testCandidate4` | `ind:testCandidate4Part2` | `ind:testCandidate4Part1` |
 
-The inferred fourth row follows from symmetry. No interaction row for `ind:testCandidate3` does not establish that its parts cannot interact.
+3 expected asserted rows; 4 with reasoning.
 
-#### Query 3.4: Retrieve multi-part and interacting-part structural classifications
+The additional inferred row reverses the interaction between the parts of test candidate 4. No interaction row for test candidate 3 does not prove noninteraction.
 
-*Reasoning: OWL 2 DL inference (SNAP with HermiT; two scissors rows are also cached assertions).*
+#### Live Demo 3.3
+
+<figure>
+  <img src="images/cq3.3.gif" alt="Animated SPARQL query 3.3 live demo" />
+  <figcaption>Live demo of Query 3.3.</figcaption>
+</figure>
+
+#### Query 3.4: Retrieve structural classifications of candidate objects
+
+*Reasoning: OWL DL entailment (SNAP with HermiT); cached assertions also visible in STANDARD.*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -569,21 +599,30 @@ WHERE {
 ORDER BY ?candidate ?structureClass
 ```
 
-#### Result 3.4: Expected structural classes (2 asserted / 5 with reasoning)
+#### Result 3.4: Expected query output
 
-| Candidate | Structural class | Evidence |
-|---|---|---|
-| `ind:scissorsCandidate` | `af:MultiPartObject` | Cached assertion |
-| `ind:scissorsCandidate` | `af:InteractingPartObject` | Cached assertion |
-| `ind:testCandidate3` | `af:MultiPartObject` | Inferred |
-| `ind:testCandidate4` | `af:MultiPartObject` | Inferred |
-| `ind:testCandidate4` | `af:InteractingPartObject` | Inferred |
+| Candidate | Structure class |
+| --- | --- |
+| `ind:scissorsCandidate` | `af:MultiPartObject` |
+| `ind:scissorsCandidate` | `af:InteractingPartObject` |
+| `ind:testCandidate3` | `af:MultiPartObject` |
+| `ind:testCandidate4` | `af:MultiPartObject` |
+| `ind:testCandidate4` | `af:InteractingPartObject` |
 
-No structural class row for the knife does not establish nonmembership under the open-world assumption.
+2 expected asserted rows; 5 with reasoning.
 
-#### Query 3.5: Retrieve inferred inverse part relationships
+Scissors have two cached structural classifications. Inference adds `MultiPartObject` for test candidate 3 and both structural types for test candidate 4. The absence of a knife result does not establish nonmembership.
 
-*Reasoning: OWL 2 DL inference (SNAP with HermiT).*
+#### Live Demo 3.4
+
+<figure>
+  <img src="images/cq3.4.gif" alt="Animated SPARQL query 3.4 live demo" />
+  <figcaption>Live demo of Query 3.4.</figcaption>
+</figure>
+
+#### Query 3.5: Retrieve inverse part-of relationships
+
+*Reasoning: OWL DL entailment (SNAP with HermiT).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -599,10 +638,10 @@ WHERE {
 ORDER BY ?candidate ?part
 ```
 
-#### Result 3.5: Expected inverse links (0 asserted / 7 with reasoning)
+#### Result 3.5: Expected query output
 
-| Whole object | Part with inferred `isPartOf` |
-|---|---|
+| Candidate | Part (inferred `isPartOf`) |
+| --- | --- |
 | `ind:knifeCandidate` | `ind:knifeBlade` |
 | `ind:scissorsCandidate` | `ind:scissorsBlade1` |
 | `ind:scissorsCandidate` | `ind:scissorsBlade2` |
@@ -611,11 +650,20 @@ ORDER BY ?candidate ?part
 | `ind:testCandidate4` | `ind:testCandidate4Part1` |
 | `ind:testCandidate4` | `ind:testCandidate4Part2` |
 
-Each returned row confirms the represented `hasPart` link and inferred inverse `isPartOf`.
+7 expected inferred rows; no asserted-only rows.
 
-#### Query 3.6: Retrieve satisfied CUT requirements and judgments for knife and scissors
+Each represented `af:hasPart` link produces its corresponding `af:isPartOf` inverse.
 
-*Reasoning: OWL 2 DL/SWRL inference (SNAP); four corresponding assertions are cached for STANDARD.*
+#### Live Demo 3.5
+
+<figure>
+  <img src="images/cq3.5.gif" alt="Animated SPARQL query 3.5 live demo" />
+  <figcaption>Live demo of Query 3.5.</figcaption>
+</figure>
+
+#### Query 3.6: Retrieve knife/scissors satisfied requirements and judgments
+
+*Reasoning: OWL DL / SWRL inference (SNAP with HermiT); cached assertions visible in STANDARD.*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -635,20 +683,29 @@ WHERE {
 ORDER BY ?candidate ?requirement
 ```
 
-#### Result 3.6: Expected requirement satisfaction and judgments (4 rows)
+#### Result 3.6: Expected query output
 
 | Candidate | Assessment | Satisfied requirement | Judgment |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ind:knifeCandidate` | `ind:knifeCarrotCutAssessment` | `af:cutEdgeThicknessRequirement` | `ind:feasibleJudgment` |
 | `ind:knifeCandidate` | `ind:knifeCarrotCutAssessment` | `af:cutRigidityRequirement` | `ind:feasibleJudgment` |
 | `ind:scissorsCandidate` | `ind:scissorsCarrotCutAssessment` | `af:cutEdgeThicknessRequirement` | `ind:feasibleJudgment` |
 | `ind:scissorsCandidate` | `ind:scissorsCarrotCutAssessment` | `af:cutRigidityRequirement` | `ind:feasibleJudgment` |
 
-The source reports the same four rows on the asserted graph because the judgments and satisfaction links were cached for CQ3.
+4 expected rows in either view of the supplied RDF.
 
-#### Query 3.7: Match part-level blade feature values against required CUT levels
+Knife and scissors each satisfy the edge-thickness and rigidity requirements, with `ind:feasibleJudgment`. The Individuals file stores these conclusions as cached assertions.
 
-*Reasoning: Asserted RDF (STANDARD).*
+#### Live Demo 3.6
+
+<figure>
+  <img src="images/cq3.6.gif" alt="Animated SPARQL query 3.6 live demo" />
+  <figcaption>Live demo of Query 3.6.</figcaption>
+</figure>
+
+#### Query 3.7: Compare blade feature levels against target-dependent CUT mappings
+
+*Reasoning: Asserted RDF (STANDARD; no reasoner).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -680,10 +737,10 @@ WHERE {
 ORDER BY ?candidate ?part ?requirement
 ```
 
-#### Result 3.7: Expected part-level matches (6 rows)
+#### Result 3.7: Expected query output
 
 | Candidate | Part | Requirement | Feature | Required level | Part level |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | `ind:knifeCandidate` | `ind:knifeBlade` | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:low` |
 | `ind:knifeCandidate` | `ind:knifeBlade` | `af:cutRigidityRequirement` | `af:rigidity` | `af:high` | `af:high` |
 | `ind:scissorsCandidate` | `ind:scissorsBlade1` | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:low` |
@@ -691,15 +748,24 @@ ORDER BY ?candidate ?part ?requirement
 | `ind:scissorsCandidate` | `ind:scissorsBlade2` | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:low` |
 | `ind:scissorsCandidate` | `ind:scissorsBlade2` | `af:cutRigidityRequirement` | `af:rigidity` | `af:high` | `af:high` |
 
-Six matches show blade-level feature evidence, not a complete proof trace for an inferred assessment judgment. OWL open-world semantics prevent inferring exact part counts from represented rows alone.
+6 expected rows: two feature matches for the knife blade and two for each scissors blade.
 
-### CQ4: Why is the rigid plastic card returned as qualifying while the kitchen sponge is excluded?
+This supplies part-level matching evidence, not a feasibility inference by itself.
 
-The card satisfies both CUT requirements (low edge thickness, high rigidity); the sponge has both feature levels recorded, but each conflicts with the required level.
+#### Live Demo 3.7
 
-#### Query 4.1: Compare the inferred judgments and deciding requirement levels
+<figure>
+  <img src="images/cq3.7.gif" alt="Animated SPARQL query 3.7 live demo" />
+  <figcaption>Live demo of Query 3.7.</figcaption>
+</figure>
 
-*Reasoning: OWL 2 DL/SWRL inference (SNAP with HermiT).*
+### CQ4: Why is the rigid plastic card returned as a qualifying candidate for cutting the carrot while the kitchen sponge is excluded?
+
+The card satisfies both modeled requirements (rigidity high, edge thickness low); the sponge has known but conflicting values (rigidity low, edge thickness high).
+
+#### Query 4.1: Compare inferred judgments and feature-level evidence for card versus sponge
+
+*Reasoning: OWL 2 DL / SWRL inference (SNAP with HermiT).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -726,50 +792,33 @@ WHERE {
 ORDER BY ?candidate ?feature
 ```
 
-#### Result 4.1: Expected card-versus-sponge comparisons (4 rows)
+#### Result 4.1: Expected query output
 
 | Candidate | Judgment | Satisfied | Conflicting | Feature | Required level | Candidate level |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `ind:cardCandidate` | `ind:feasibleJudgment` | `af:cutEdgeThicknessRequirement` | — | `af:edgeThickness` | `af:low` | `af:low` |
 | `ind:cardCandidate` | `ind:feasibleJudgment` | `af:cutRigidityRequirement` | — | `af:rigidity` | `af:high` | `af:high` |
 | `ind:spongeCandidate` | `ind:infeasibleJudgment` | — | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:high` |
 | `ind:spongeCandidate` | `ind:infeasibleJudgment` | — | `af:cutRigidityRequirement` | `af:rigidity` | `af:high` | `af:low` |
 
-All card rows are satisfied and all sponge rows conflict. Without inferred triples, this query returns no rows in STANDARD.
+4 expected rows: two satisfied requirements for the card and two conflicting requirements for the sponge.
 
-#### Query 4.2: Identify the requirements satisfied by the card but conflicted by the sponge (supplemental)
+The card is feasible; the sponge is infeasible rather than unresolved. The asserted-only tab returns no rows.
 
-*Reasoning: OWL 2 DL/SWRL inference (SNAP with HermiT).*
+#### Live Demo 4.1
 
-```sparql
-PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
-PREFIX ind: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/individuals/>
+<figure>
+  <img src="images/cq4.gif" alt="Animated SPARQL query 4.1 live demo" />
+  <figcaption>Live demo of Query 4.1.</figcaption>
+</figure>
 
-SELECT ?decidingRequirement ?feature
-WHERE {
-  ind:cardCarrotCutAssessment af:satisfiesRequirement ?decidingRequirement .
-  ind:spongeCarrotCutAssessment af:conflictsWithRequirement ?decidingRequirement .
-  ?decidingRequirement af:concernsFeature ?feature .
-}
-ORDER BY ?decidingRequirement
-```
+### CQ5: If a candidate’s rigidity is known but its edge thickness is not represented, can the system decide whether it can cut the carrot, and what information is missing?
 
-#### Result 4.2: Expected deciding requirements (2 rows)
+The rigidity requirement is satisfied, but the missing edge thickness prevents a definitive feasible/infeasible classification. The spatula and neutral-name test candidate C demonstrate this insufficient-information case.
 
-| Deciding requirement | Feature |
-|---|---|
-| `af:cutEdgeThicknessRequirement` | `af:edgeThickness` |
-| `af:cutRigidityRequirement` | `af:rigidity` |
+#### Query 5.1: Identify assessments with unresolved requirements and missing features
 
-This supplemental query depends on inferred requirement outcomes. The source records the expected rows but states it was not independently re-executed for OE12.
-
-### CQ5: If a candidate’s rigidity is known but its edge thickness is not represented, can the system decide feasibility and identify the missing information?
-
-A high-rigidity object with explicitly unspecified edge thickness cannot receive a final feasible/infeasible decision within the modeled requirements. The spatula and test candidate C exemplify this case.
-
-#### Query 5.1: Identify insufficient-information candidates and their unresolved requirement
-
-*Reasoning: OWL 2 DL/SWRL inference (SNAP with HermiT).*
+*Reasoning: OWL 2 DL / SWRL inference (SNAP with HermiT).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -787,22 +836,31 @@ WHERE {
 ORDER BY ?candidate
 ```
 
-#### Result 5.1: Expected unresolved assessments (2 rows)
+#### Result 5.1: Expected query output
 
 | Candidate | Judgment | Satisfied | Unresolved | Missing feature |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `ind:spatulaCandidate` | `ind:insufficientInformationJudgment` | `af:cutRigidityRequirement` | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` |
 | `ind:testCandidateC` | `ind:insufficientInformationJudgment` | `af:cutRigidityRequirement` | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` |
 
-Without inference, no rows are expected in STANDARD because `hasJudgment` and `hasUnresolvedRequirement` are inferred.
+2 expected rows: the spatula and test candidate C.
+
+Both have `ind:insufficientInformationJudgment`, satisfy the rigidity requirement, and have an unresolved edge-thickness requirement. The asserted-only tab returns no rows.
+
+#### Live Demo 5.1
+
+<figure>
+  <img src="images/cq5.gif" alt="Animated SPARQL query 5.1 live demo" />
+  <figcaption>Live demo of Query 5.1.</figcaption>
+</figure>
 
 ### CQ6: What feature levels must a candidate have to cut a target with high hardness?
 
-The asserted CUT requirement mappings specify low edge thickness and high rigidity for a target whose hardness level is high. This question can be answered without assessing any particular candidate.
+The asserted target-dependent requirement mappings specify low edge thickness and high rigidity, independently of any particular candidate.
 
-#### Query 6.1: Retrieve target-dependent feature requirements and their mappings
+#### Query 6.1: Retrieve features and levels required by CUT for a high-hardness target
 
-*Reasoning: Asserted RDF (STANDARD; same two rows with SNAP).*
+*Reasoning: Asserted RDF (STANDARD; no reasoner).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -819,18 +877,27 @@ WHERE {
 ORDER BY ?requirement
 ```
 
-#### Result 6.1: Expected requirement mappings (2 rows)
+#### Result 6.1: Expected query output
 
 | Requirement | Feature | Required level | Mapping |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `af:cutEdgeThicknessRequirement` | `af:edgeThickness` | `af:low` | `af:cutEdgeThicknessMapping` |
 | `af:cutRigidityRequirement` | `af:rigidity` | `af:high` | `af:cutRigidityMapping` |
 
-Only reusable individuals in the main ontology are involved in this query: `af:cut`, mappings, requirements, features, and levels.
+2 expected rows: low edge thickness and high rigidity, with their respective requirement mappings.
 
-#### Query 6.2: Retrieve mappings inferred to be `HighHardnessRigidityMapping`
+SNAP with HermiT returns the same two rows.
 
-*Reasoning: OWL 2 DL equivalent-class inference (SNAP with HermiT).*
+#### Live Demo 6.1
+
+<figure>
+  <img src="images/cq6.1.gif" alt="Animated SPARQL query 6.1 live demo" />
+  <figcaption>Live demo of Query 6.1.</figcaption>
+</figure>
+
+#### Query 6.2: Retrieve the inferred high-hardness rigidity mapping classification
+
+*Reasoning: OWL DL inference (SNAP with HermiT).*
 
 ```sparql
 PREFIX af: <https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/>
@@ -842,82 +909,20 @@ WHERE {
 ORDER BY ?mapping
 ```
 
-#### Result 6.2: Expected inferred mapping classification (1 row)
+#### Result 6.2: Expected query output
 
 | Mapping |
-|---|
+| --- |
 | `af:cutRigidityMapping` |
 
-The `HighHardnessRigidityMapping` class membership is inferred rather than asserted; the STANDARD tab without inference returns no rows.
+1 expected row: `af:cutRigidityMapping`.
 
+The class membership in `af:HighHardnessRigidityMapping` follows from an equivalent-class axiom and is not asserted; the standard tab returns no rows.
 
+#### Live Demo 6.2
 
+<figure>
+  <img src="images/cq6.2.gif" alt="Animated SPARQL query 6.2 live demo" />
+  <figcaption>Live demo of Query 6.2.</figcaption>
+</figure>
 
-<!-- ## Value Retrieval Query for Visualization 
-
-### Star Plot Code
-
-We present a query below that is used to retrieve the central value, and upper and lower bounds for continuous characteristics of a study arm. The characteristics are those that overlap with the patient features that we gather for diabetic patients in NHANES, i.e. age, body mass index, systolic blood pressure, diastolic blood pressure, Hemoglobin A1C. This query is triggered in the faceted browser to generate the visualization.
-This query can flexibly retrieve values for both mean +/- standard deviation, median and interquartile range representations with being agnostic of the expression of the characteristic. Also, if we were to constrain the query for values of other parameters, we would just included them in the filter clause. Hence, this query is a generalized faceted browser query.
-
-To run the code, please follow the steps as below:
-
-1. `cd study-cohort-ontology`
-1. `python3 -m venv env`
-1. `source env/bin/activate`
-1. `pip install -r ../requirements.txt`
-1. `python3 starplot.py`
-
-The star plot code can be browsed at: [https://raw.githubusercontent.com/tetherless-world/study-cohort-ontology/master/Code/starplot.py](https://raw.githubusercontent.com/tetherless-world/study-cohort-ontology/master/Code/starplot.py)
-
-```sparql
-PREFIX sco: <small><https://idea.tw.rpi.edu/projects/heals/studycohort/></small>
-PREFIX resource: <http://semanticscience.org/resource/>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX sio: <http://semanticscience.org/resource/>
-PREFIX dct: <http://purl.org/dc/terms/>
-PREFIX chear: <http://hadatac.org/ont/chear#>
-PREFIX obo: <http://purl.obolibrary.org/obo/>
-PREFIX stato: <http://purl.obolibrary.org/obo/STATO_>
-PREFIX ncit: <http://purl.obolibrary.org/obo/NCIT_>
-
-SELECT DISTINCT ?studyTitle ?propType ?lowerBound ?propVal ?upperBound
-WHERE {
-  ?study a ncit:C71104 .
-  ?study dct:title ?studyTitle .
-  ?study sio:hasParticipant ?studyArm .
-  ?studyArm sio:hasAttribute | sio:hasProperty ?prop .
-  {
-    ?prop a ?propType .
-    ?prop sio:hasAttribute ?attr .
-    ?attr a sio:Mean .
-    ?attr sio:hasValue ?propVal .
-    ?prop sio:hasAttribute ?attr2 .
-    ?attr2 a sio:StandardDeviation .
-    ?attr2 sio:hasValue ?propVal2 .
-    BIND((?propVal2  + ?propVal) AS ?upperBound) .
-    BIND((?propVal  - ?propVal2) AS ?lowerBound) .
-  }
-  UNION
-  {
-    ?prop a ?propType .
-    ?prop sio:hasAttribute ?attr .
-    ?attr a sio:Median .
-    ?attr sio:hasValue ?propVal .
-    ?prop sio:hasAttribute ?attr2 .
-    ?attr2 a stato:0000164 .
-    ?prop sio:hasAttribute sio:MaximalValue .
-    ?attr2 sio:hasValue ?upperBound .
-    ?prop sio:hasAttribute sio:MinimalValue .
-    ?attr2 sio:hasValue ?lowerBound .
-  }
-  FILTER  (
-    ?propType IN (
-      sio:Age,
-      ncit:C64796,
-      sco:SystolicBloodPressure,
-      sco:DiastolicBloodPressure
-    )
-  ) .
-}
-``` -->

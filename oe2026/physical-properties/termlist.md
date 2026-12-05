@@ -4,13 +4,13 @@ title: Term List
 ---
 
 ## Current Clean Terminology List
-<!-- Change to the final ver -->
 
-<iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQGglAf-eQEioDZpBxFv7PHJI8d2tZPqHGNeI47K7m8qP8eFG5M2cMlIB1s5TV3nQ/pubhtml?widget=true&amp;headers=false" style="width: 100%;height: 700px;border: none;"></iframe>
+<iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRWt7ne1h9iSktPkHAKjBfc2VpXmblnspxxUiuwlHA6iusaocAMF0bhV-MsMSgDKw/pubhtml?gid=1695915686&amp;single=true&amp;widget=true&amp;headers=false" style="width: 100%;height: 700px;border: none;"></iframe>
 
-This is the latest available **clean** term list located in the team's Assignment 12 Google Drive folder.
+This is the latest available **clean** term list.
 
 ## Previous Versions
+- [Final Version curated term list](files/TeamAffordance_CuratedTermList.xlsx)
 - [Assignment 12 curated term list](files/OE_12_TeamAffordance_CuratedTermList.xlsx)
 - [Assignment 11 curated term list](files/OE_11_TeamAffordance_TermList.xlsx)
 - [Assignment 10 curated term list](files/OE_10_TeamAffordance_CuratedTermList.xlsx)

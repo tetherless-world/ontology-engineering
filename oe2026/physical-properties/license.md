@@ -3,11 +3,6 @@ layout: default
 title: license
 ---
 
----
-layout: default
-title: license
----
-
 ## License
 
 This page describes the licenses and access conditions for resources associated with the **Team Affordance** project, *Reasoning About Action Feasibility from Physical Properties*. **Not all resources are covered by the same license.** The project license does not override the rights or restrictions of external datasets, vocabularies, ontologies, or internal research annotations.
