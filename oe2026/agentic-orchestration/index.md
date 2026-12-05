@@ -5,7 +5,37 @@ title: About
 
 ## Agentic Capabilities Ontology
 
-Team AgenticCapabilities:
+A project of Team AgenticCapabilities in
+[Ontology Engineering, Fall 2026](https://tw.rpi.edu/classes/ontology-engineering-fall-2026) at Rensselaer Polytechnic
+Institute.
+
+[Introduction](#introduction) | [Team](#team) | [Abstract](#abstract) | [Overview Diagram](#overview-diagram) |
+[Demonstration](#demonstration) | [Resources](#list-of-resources) | [Reuse, Feedback and Contributing](#reuse-feedback-and-contributing)
+
+## Introduction
+
+AI agents built on large language models (LLMs) get work done by calling tools, such as an MCP server or a command-line
+program, and by loading skills, packaged instructions for a specialized task. Reliable execution now depends on orchestration: determining which capabilities are relevant, which must precede others, and which of several valid plans best satisfies user-specific constraints such as cost, number of tool calls, or execution of required capabilities. Agents
+make these choices today by reading tool names and descriptions. Nothing guarantees that a needed call is not missed,
+that a step does not run before the information it needs exists, or that the user's constraints are respected, and the
+agent can rarely explain afterwards why it did what it did.
+
+Our goal is to build an ontology that sits between the user and the agent and makes those decisions explicit. It describes
+every tool and skill by what it consumes, produces, needs first and satisfies, and it describes the user's request as
+information requirements and hard and soft constraints. A reasoner can then infer which tools and skills a request
+needs, which steps depend on others and which can run in parallel, and which candidate orchestration plan should be
+selected. Every invocation is recorded as provenance and linked to the requirement or constraint it serves, so that
+"why this tool, and why in this order?" has an answer. We test the ontology on a personalized
+supplement-recommendation use case with four skills and four external servers.
+
+We anticipate three kinds of impact. Agent developers get plans that follow from stated facts rather than from an LLM's
+guess, so they can be checked, reproduced and explained to users. The rules live in the ontology and not in the
+queries or application code, so the same model can serve any domain: only the individuals that describe the tools,
+skills and requests change. And because the ontology reuses AgentO, P-Plan, PROV-O and OWL-S, its plans and execution
+traces are written in vocabularies that other systems already understand, which is a step toward ontologies acting as
+guardrails for agents.
+
+## Team
 
 <table>
   <tr>
@@ -75,6 +105,23 @@ Each box represents an ontology class and each arrow a property. The
 [conceptual model section](ontology.html#conceptual-model) explains both overview figures and the detailed diagrams. The [Assignment 13 model (PDF)](files/conceptual_models/OE_13_TeamAgenticCapabilities_ConceptualModel.pdf)
 contains the complete version 5.0 documentation.
 
+## Demonstration
+
+The [demonstration page](demo.html) runs the ontology on the use case. It follows four users through three scenarios:
+
+- **Ken and Jessica** make different requests with different constraints, and the ontology builds a plan for each.
+  For Ken, the reasoner finds the skills, tools and MCP servers his request needs, filters and ranks the candidate
+  plans, and lists the steps of the selected plan in execution order (CQ 1).
+- **Dante** asks why each capability in his plan ran, and why in that order (CQ 4 and CQ 5).
+- **Olivia** sets two soft constraints that trade off against each other. The demonstration shows why plan B was
+  selected over plan A and which constraints each plan violates (CQ 6 and CQ 7).
+
+The page answers all nine competency questions of the use case. Each one comes with its SPARQL query, an explanation
+of the reasoning it relies on, and the results it returns. To run the queries yourself, download the
+[query file](OE_13_TeamAgenticCapabilities_Queries.txt) and follow the instructions at the top of the page.
+
+**[Go to the demonstration →](demo.html)**
+
 ## List of Resources
 
 <table>
@@ -103,12 +150,35 @@ contains the complete version 5.0 documentation.
     <td><a href="presentations.html">Project presentations during class</a></td>
   </tr>
   <tr>
-    <td>6. Maintenance</td>
+    <td>6. Publications</td>
+    <td><a href="publications.html">Draft paper</a> (Assignment 13) and the Assignment 6 ontology development report</td>
+  </tr>
+  <tr>
+    <td>7. Maintenance</td>
     <td><a href="gettinginvolved.html#maintenance-policy">Maintenance and evolution policy</a> for version identifiers, testing and archived releases</td>
   </tr>
 </table>
 
+## Reuse, Feedback and Contributing
+
+**Reuse it.** The ontology is released under the [MIT License](license.html). Download the
+[main ontology](TeamAgenticCapabilities.rdf) and import it by its IRI,
+`https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/`, which stays the same across versions. To apply
+it to your own agent, keep the classes and properties and describe your own tools, skills and requests as individuals,
+using our [individuals file](TeamAgenticCapabilities_Individuals.rdf) as a template.
+
+**Give feedback.** Tell us what is missing, what is wrong, or how the ontology works with your agents. You can email
+any member of the team listed [above](#team).
+
+**Contribute.** The [Getting Involved](gettinginvolved.html) page lists directions we would like help with:
+personalized user constraints, an NLP parser that turns a request into requirements and constraints, and explanations
+built on the Explanation Ontology. It also explains how the team maintains and versions the ontology. All of our files
+are in the
+[agentic-orchestration branch](https://github.com/tetherless-world/ontology-engineering/tree/agentic-orchestration/oe2026/agentic-orchestration)
+of the course repository.
+
 ## Acknowledgements
 
-This project is part of Ontology Engineering (Fall 2026) at Rensselaer Polytechnic Institute. We thank the instructors
-and the teaching assistant for their feedback on each version of our artifacts.
+This project is part of [Ontology Engineering, Fall 2026](https://tw.rpi.edu/classes/ontology-engineering-fall-2026) at
+Rensselaer Polytechnic Institute. We thank the instructors and the teaching assistant for their feedback on each
+version of our artifacts.
