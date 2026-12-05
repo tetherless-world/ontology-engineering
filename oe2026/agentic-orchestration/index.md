@@ -174,8 +174,8 @@ any member of the team listed [above](#team).
 personalized user constraints, an NLP parser that turns a request into requirements and constraints, and explanations
 built on the Explanation Ontology. It also explains how the team maintains and versions the ontology. All of our files
 are in the
-[agentic-orchestration branch](https://github.com/tetherless-world/ontology-engineering/tree/agentic-orchestration/oe2026/agentic-orchestration)
-of the course repository.
+[`oe2026/agentic-orchestration` folder](https://github.com/tetherless-world/ontology-engineering/tree/master/oe2026/agentic-orchestration)
+of the master branch of the course repository.
 
 ## Acknowledgements
 

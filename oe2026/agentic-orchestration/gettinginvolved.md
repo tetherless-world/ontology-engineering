@@ -40,8 +40,8 @@ Our use case lists three directions for future work:
   explain why one orchestration plan was selected over the other candidate plans.
 
 All of the project's files are in the
-[agentic-orchestration branch](https://github.com/tetherless-world/ontology-engineering/tree/agentic-orchestration/oe2026/agentic-orchestration)
-of the course repository on GitHub. If you are interested in contributing, or have other ideas or suggestions, please
+[`oe2026/agentic-orchestration` folder](https://github.com/tetherless-world/ontology-engineering/tree/master/oe2026/agentic-orchestration)
+of the master branch of the course repository on GitHub. If you are interested in contributing, or have other ideas or suggestions, please
 contact us:
 
 - Gia Oriana Santos, <santog@rpi.edu>
