@@ -23,8 +23,11 @@ Future maintainers should be able to identify the appropriate versions of the on
 
 *Maintenance principles adapted from the [FIBO Ontology Guide](https://github.com/edmcouncil/fibo/blob/master/ONTOLOGY_GUIDE.md).*
 
+### Github Page For the Project
+[Project's Github Main Page](https://github.com/tetherless-world/ontology-engineering/tree/physical-properties/oe2026/physical-properties)
+
 ### Contact Information
-- [Hyejin Park](mailto:parkh12@rpi.edu)
-- [Xiye Fan](mailto:fanx4@rpi.edu)
-- [Liangliang Zhang](mailto:Zhangl41@rpi.edu)
-- [Alex Clark](mailto:clarka14@rpi.edu)
+- [Hyejin Park](mailto:parkh12@rpi.edu) [Github](https://github.com/HBD-NGC1316)
+- [Xiye Fan](mailto:fanx4@rpi.edu) [Github](https://github.com/TakanashiShiya)
+- [Liangliang Zhang](mailto:Zhangl41@rpi.edu) [Github](https://github.com/liangliang6v6)
+- [Alex Clark](mailto:clarka14@rpi.edu) [Github](https://github.com/alx-jam-clrk)

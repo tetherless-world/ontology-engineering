@@ -18,6 +18,8 @@ The project supports three questions: evaluating one candidate and target, compa
 - Liangliang Zhang — Department of Computer Science — [Zhangl41@rpi.edu](mailto:Zhangl41@rpi.edu), [Personal Website](https://liangliang6v6.github.io/)
 - Alex Clark — Department of Electrical, Computer & Systems Engineering — [clarka14@rpi.edu](mailto:clarka14@rpi.edu), [Github Mainpage](https://github.com/alx-jam-clrk), [Linkedin Personal Page](https://www.linkedin.com/in/alx-jam-clrk)
 
+## Course Main Page Link
+[Ontology Engineering - Fall 2026](https://tw.rpi.edu/classes/ontology-engineering-fall-2026)
 
 ## Project Resources
 
