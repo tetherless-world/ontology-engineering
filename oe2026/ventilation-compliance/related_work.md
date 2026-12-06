@@ -72,7 +72,7 @@ The assessment module (assessment context, policy assessment, compliance assessm
 
 ### Project resources
 
-- Ontology: [ventilation-compliance.rdf](ventilation-compliance.rdf); test individuals: [individuals.rdf](individuals.rdf)
+- Ontology: [ventilation-compliance.rdf](ventilation-compliance.rdf); test individuals: [individuals.rdf](ventilation-compliance-individuals.rdf)
 - Curated terminology list with the full numbered reference sheet: [Terminology List](termlist)
 - Use case document (version 10): [Use Case](usecase)
 - Competency questions and SPARQL: [Demonstration and Queries](demo)
