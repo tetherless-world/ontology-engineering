@@ -192,14 +192,11 @@ run to satisfy the missing prerequisites of the evidence verification skill.
 | Assignment | Version | Main ontology | Individuals | SPARQL queries |
 |---|---|---|---|---|
 | 13 (current) | `v4.3` | [RDF/XML](TeamAgenticCapabilities.rdf) | [RDF/XML](TeamAgenticCapabilities_Individuals.rdf) | [Query file](OE_13_TeamAgenticCapabilities_Queries.txt) |
-| 12 | `v4.2` | [Archived ontology](archived/OE_12_TeamAgenticCapabilities.txt) | [Archived individuals](archived/OE_12_TeamAgenticCapabilities_Individuals.txt) | [Query file](archived/OE_12_TeamAgenticCapabilities_Queries.txt) |
-| 11 | `v4.1` | [Archived ontology](archived/OE_11_TeamAgenticCapabilities.txt) | [Archived individuals](archived/OE_11_TeamAgenticCapabilities_Individuals.txt) | [Query file](archived/OE_11_TeamAgenticCapabilities_Queries.txt) |
-| 10 | `v4.0` | [Archived ontology](archived/OE_10_TeamAgenticCapabilities.txt) | [Archived individuals](archived/OE_10_TeamAgenticCapabilities_Individuals.txt) | [Query file](archived/OE_10_TeamAgenticCapabilities_Queries.txt) |
 
 **Version IRIs.** The current main ontology identifies itself as
 `https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/v4.3` and the individuals as
 `https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/agentic-orchestration-individuals/v4.3`.
-Both headers identify the corresponding `v4.2`, `v4.1` and `v4.0` IRIs as prior versions. The table links to the files
+Both headers identify the corresponding `v4.2`, `v4.1` and `v4.0` IRIs as prior versions. The tables link to the files
 for each version. The [maintenance and evolution policy](gettinginvolved.html#maintenance-policy) describes how the team
 versions and tests a release.
 
@@ -213,7 +210,15 @@ tests pass ([test log](files/ontology/OE_12_TeamAgenticCapabilities_TestLog.txt)
 annotations; the revised CQ 9 query is newer than that log. The
 [demonstration](demo.html) gives the queries and results for all nine competency questions in the [use case](usecase.html).
 
-**Earlier releases.** The test logs of earlier releases are available for
+### Prior Versions
+
+| Assignment | Version | Main ontology | Individuals | SPARQL queries |
+|---|---|---|---|---|
+| 12 | `v4.2` | [Archived ontology](archived/OE_12_TeamAgenticCapabilities.txt) | [Archived individuals](archived/OE_12_TeamAgenticCapabilities_Individuals.txt) | [Query file](archived/OE_12_TeamAgenticCapabilities_Queries.txt) |
+| 11 | `v4.1` | [Archived ontology](archived/OE_11_TeamAgenticCapabilities.txt) | [Archived individuals](archived/OE_11_TeamAgenticCapabilities_Individuals.txt) | [Query file](archived/OE_11_TeamAgenticCapabilities_Queries.txt) |
+| 10 | `v4.0` | [Archived ontology](archived/OE_10_TeamAgenticCapabilities.txt) | [Archived individuals](archived/OE_10_TeamAgenticCapabilities_Individuals.txt) | [Query file](archived/OE_10_TeamAgenticCapabilities_Queries.txt) |
+
+The test logs of earlier releases are available for
 [Assignment 11](files/ontology/OE_11_TeamAgenticCapabilities_TestLog.txt) and
 [Assignment 10](files/ontology/OE_10_TeamAgenticCapabilities_TestLog.txt).
 

@@ -12,7 +12,7 @@ title: publications
 **The Agentic Capabilities Ontology: A Semantic Layer for Orchestrating the Tools and Skills of LLM Agents**
 
 Gia Oriana Santos, Barbara Kotlan, Jialin Fang, Elioenai Lincon Guedes Alves, Jiaying Wang<br>
-*Ontology Engineering 2026, Team Agentic Capabilities* · Draft, Assignment 13, December 2026 · 15 pages
+*RPI Technical Report, Ontology Engineering 2026* · Team Agentic Capabilities · Draft, Assignment 13, December 2026 · 15 pages
 
 <a href="files/papers/OE_13_TeamAgenticCapabilities_DraftPaper.pdf"><strong>Open the PDF</strong></a> ·
 <a href="files/papers/OE_13_TeamAgenticCapabilities_DraftPaper.pdf" download>Download</a>
@@ -96,11 +96,13 @@ explanations for each choice. The ontology contributes the following inference c
 ### How to Cite
 
 ```bibtex
-@unpublished{santos2026agenticcapabilities,
-  title  = {The Agentic Capabilities Ontology: A Semantic Layer for Orchestrating the Tools and Skills of LLM Agents},
-  author = {Santos, Gia Oriana and Kotlan, Barbara and Fang, Jialin and Guedes Alves, Elioenai Lincon and Wang, Jiaying},
-  note   = {Draft paper, Ontology Engineering 2026, Rensselaer Polytechnic Institute},
-  year   = {2026}
+@techreport{santos2026agenticcapabilities,
+  title       = {The Agentic Capabilities Ontology: A Semantic Layer for Orchestrating the Tools and Skills of LLM Agents},
+  author      = {Santos, Gia Oriana and Kotlan, Barbara and Fang, Jialin and Guedes Alves, Elioenai Lincon and Wang, Jiaying},
+  institution = {Rensselaer Polytechnic Institute},
+  type        = {RPI Technical Report},
+  note        = {Ontology Engineering 2026, draft paper},
+  year        = {2026}
 }
 ```
 
