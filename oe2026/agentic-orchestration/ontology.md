@@ -204,10 +204,9 @@ versions and tests a release.
 together with the project's `imports/` folder. Open `TeamAgenticCapabilities_Individuals.rdf`. The catalog
 resolves its import of the main ontology's `v4.3` IRI and supplies local copies of AgentO and P-Plan.
 
-**Validation.** The team ran Pellet and HermiT against the Assignment 12 ontologies. Both reasoners found them
-consistent, all 11 queries returned their expected answers, the course hygiene check passed, and our 15 regression
-tests pass ([test log](files/ontology/OE_12_TeamAgenticCapabilities_TestLog.txt)). Version 4.3 changes only
-annotations; the revised CQ 9 query is newer than that log. The
+**Validation.** The team ran Pellet and HermiT against the Assignment 13 ontologies (version 4.3). Both reasoners found
+them consistent, all 11 queries, including the revised CQ 9 query, returned their expected answers, the course hygiene
+check passed, and our 15 regression tests pass ([test log](files/ontology/OE_13_TeamAgenticCapabilities_TestLog.txt)). The
 [demonstration](demo.html) gives the queries and results for all nine competency questions in the [use case](usecase.html).
 
 ### Prior Versions
@@ -219,6 +218,7 @@ annotations; the revised CQ 9 query is newer than that log. The
 | 10 | `v4.0` | [Archived ontology](archived/OE_10_TeamAgenticCapabilities.txt) | [Archived individuals](archived/OE_10_TeamAgenticCapabilities_Individuals.txt) | [Query file](archived/OE_10_TeamAgenticCapabilities_Queries.txt) |
 
 The test logs of earlier releases are available for
+[Assignment 12](files/ontology/OE_12_TeamAgenticCapabilities_TestLog.txt),
 [Assignment 11](files/ontology/OE_11_TeamAgenticCapabilities_TestLog.txt) and
 [Assignment 10](files/ontology/OE_10_TeamAgenticCapabilities_TestLog.txt).
 
