@@ -151,6 +151,9 @@ The two unknown cases differ in where the evidence went missing. In PE-01 the ro
 **Output fields.** Serving building service system, connected building service component.
 
 ```sparql
+PREFIX v: <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/>
+PREFIX test: <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/test-individuals/>
+
 SELECT ?system ?component WHERE {
   ?system v:servesRoom test:ICU_01 ;
           v:hasServiceComponent ?component .
@@ -175,6 +178,11 @@ ORDER BY ?component
 ### CQ 1.2 – Which sensor readings have been recorded in room 4E-12, and which sensors produced them?
 
 ```sparql
+PREFIX v: <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/>
+PREFIX test: <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/test-individuals/>
+PREFIX qu: <https://www.omg.org/spec/Commons/QuantitiesAndUnits/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
 SELECT DISTINCT ?sensor ?measurement ?value ?unit ?time
 WHERE {
   ?measurement v:recordedIn test:ICU_01 ;
