@@ -30,9 +30,11 @@ Protégé's SPARQL Query tab. For Assignment 13 the team obtained the expected a
 revised CQ 9 query, with both reasoners ([test log](files/ontology/OE_13_TeamAgenticCapabilities_TestLog.txt)). Step results are ordered by `hasStepPosition`, plan
 comparisons by rank. The other queries return sets whose row order can vary.
 
-### The three competency questions that scope the ontology
+### Competency questions
 
-#### CQ 1, step 1: which skills, tools and MCP servers does Ken's request need?
+The questions are in CQ order. CQ 1, CQ 3 and CQ 5, marked **core**, are the three competency questions that scope the ontology.
+
+#### CQ 1 (core), step 1: which skills, tools and MCP servers does Ken's request need?
 
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with HermiT or Pellet started. oe-agtorch:hasHardConstraint (request -> person -> preference setting -> hard constraint, or request -> hard constraint) replaces the UNION over prov:wasAttributedTo / prov:wasDerivedFrom, and skillSatisfiesRequirement, skillSatisfiesHardConstraint, toolSatisfiesRequirement and toolSatisfiesHardConstraint replace the path through the capability.
 
@@ -87,7 +89,7 @@ WHERE {
 
 No MCP server exposes the iHerb product search tool (iHerb-CLI), so its server column is empty.
 
-#### CQ 1, step 2: filtering and ranking the candidate plans
+#### CQ 1 (core), step 2: filtering and ranking the candidate plans
 
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with HermiT or Pellet started. Candidate filtering (dependency and constraint-based reasoning): the plan is kept only if it satisfies every information requirement and hard constraint of the request (planSatisfiesRequirement, planSatisfiesHardConstraint and hasHardConstraint are inferred from property chains), violates no hard constraint, and produces every information artifact it consumes (planConsumes, planProduces). The "every" checks are nested MINUS because OWL's open-world assumption cannot infer that something is missing. Multi-criteria evaluation: the tool call count and token cost measured for Ken's two soft constraints, and the score and rank of each plan evaluation. Selection: ?status is the inferred class. SelectedOrchestrationPlan is defined as a candidate whose evaluation has rank 1; a request has at most one selected plan and every candidate is selected or rejected, so because kenPlan2 is declared owl:differentFrom kenPlan1, the reasoner also concludes that kenPlan2 is a RejectedOrchestrationPlan.
 
@@ -137,7 +139,7 @@ ORDER BY ?rank
 | kenPlan1 | SelectedOrchestrationPlan | 4 | 0.02 | 2.00 | 1 |
 | kenPlan2 | RejectedOrchestrationPlan | 9 | 0.05 | 0.00 | 2 |
 
-#### CQ 1, step 3: listing the steps of the selected plan
+#### CQ 1 (core), step 3: listing the steps of the selected plan
 
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. Selection: no plan is asserted to be selected. SelectedOrchestrationPlan is a defined class: a candidate orchestration plan whose plan evaluation has rank 1. The reasoner classifies Ken plan 1 into it (step 2 shows why), so without a reasoner this query returns no rows. Step order: each step's position (hasStepPosition) gives its place in the plan's execution order, and the rows are sorted by it instead of by the step label. Semantic lookup: for each step, the skill that performs its task, and the tools of that skill that provide the capability the task requires, with the MCP servers that expose them. Requirements and constraints met: requirementLabel and hardConstraintLabel name the information requirement and hard constraint of the request that the step satisfies, through stepSatisfiesRequirement and stepSatisfiesHardConstraint (property chains through the capability the step's task requires) and hasHardConstraint (request -> person -> preference setting -> hard constraint). Steps that only prepare or rank data satisfy neither, so both columns are empty for them. Other empty columns: the agent does steps 1, 3, 5, 8 and 10 itself, so no skill performs their tasks and the skill, tool and server columns are empty; the task of step 9 (select supplement product) requires no capability, so its skill uses no tool there; and no MCP server exposes the iHerb product search tool of step 4.
 
@@ -202,117 +204,6 @@ ORDER BY ?position
 | 9 | Ken plan 1, step 9 | select supplement product (Ken) | product selection skill |  |  |  |  |
 | 10 | Ken plan 1, step 10 | produce recommendation (Ken) |  |  |  |  |  |
 {: .dense}
-
-#### CQ 3. What skills are required to satisfy Jessica's request for supplement recommendations, given she explicitly mentions her diagnosis and prescribed medication?
-
-**Reasoning: none.** Run in the SPARQL Query tab; Snap SPARQL gives the same rows. A skill is kept when one of its capabilities satisfies an information requirement that Jessica's request expresses, or a hard constraint derived from a preference setting of the person the request is attributed to.
-
-```sparql
-PREFIX rdfs:           <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX skos:           <http://www.w3.org/2004/02/skos/core#>
-PREFIX prov:           <http://www.w3.org/ns/prov#>
-PREFIX agento:         <http://www.w3id.org/agentic-ai/onto#>
-PREFIX oe-agtorch:     <https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/>
-PREFIX oe-agtorch-ind: <https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/agentic-orchestration-individuals/>
-
-SELECT ?skillLabel ?capabilityLabel ?requirementLabel ?hardConstraintLabel
-WHERE {
-  ?skill a oe-agtorch:Skill .
-  ?skill rdfs:label ?skillLabel .
-  ?skill oe-agtorch:hasCapability ?capability .
-  ?capability rdfs:label ?capabilityLabel .
-  OPTIONAL {
-    oe-agtorch-ind:jessicaRequest oe-agtorch:expresses ?requirement .
-    ?capability oe-agtorch:satisfiesRequirement ?requirement .
-    ?requirement rdfs:label ?requirementLabel .
-  }
-  OPTIONAL {
-    oe-agtorch-ind:jessicaRequest prov:wasAttributedTo ?person .
-    ?settings a oe-agtorch:PreferenceSetting .
-    ?settings prov:wasAttributedTo ?person .
-    ?constraint a oe-agtorch:HardConstraint .
-    ?constraint prov:wasDerivedFrom ?settings .
-    ?constraint rdfs:label ?hardConstraintLabel .
-    ?capability oe-agtorch:satisfiesConstraint ?constraint .
-  }
-  FILTER (BOUND(?requirementLabel) || BOUND(?hardConstraintLabel))
-}
-```
-
-**Answer:** the four skills of the use case answer (4 rows, in any order). Each skill is kept for either an information requirement or a hard constraint, so the other of those two columns is empty in its row:
-
-| skill<wbr>Label | capability<wbr>Label | requirement<wbr>Label | hard<wbr>Constraint<wbr>Label |
-|---|---|---|---|
-| personalized supplement recommendation skill | supplement recommendation capability | supplement recommendations (Jessica) |  |
-| product selection skill | product search capability | purchasable supplement products (Jessica) |  |
-| evidence verification skill | evidence verification capability | supporting scientific evidence (Jessica) | evidence verification (Jessica) |
-| supplement safety screening skill | interaction screening capability |  | safety screening against celecoxib (Jessica) |
-
-#### CQ 5. Why was each agent capability chosen to execute in a given orchestration plan? (Dante's plan from the CQ 4 example)
-
-**Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. Dante's plan is selected by inference, as in CQ 1. For each step, the capability its task requires is listed with the information requirement of Dante's request or the constraint from his preference settings that it satisfies, and with the skill and MCP server that provide it.
-
-```sparql
-PREFIX rdfs:           <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX skos:           <http://www.w3.org/2004/02/skos/core#>
-PREFIX prov:           <http://www.w3.org/ns/prov#>
-PREFIX agento:         <http://www.w3id.org/agentic-ai/onto#>
-PREFIX oe-agtorch:     <https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/>
-PREFIX oe-agtorch-ind: <https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/agentic-orchestration-individuals/>
-
-SELECT DISTINCT ?position ?stepLabel ?taskLabel ?skillLabel ?toolServer ?capabilityLabel ?requirementLabel ?constraintLabel
-WHERE {
-  ?plan a oe-agtorch:SelectedOrchestrationPlan .
-  ?plan oe-agtorch:addresses oe-agtorch-ind:danteRequest .
-  ?plan oe-agtorch:hasStep ?step .
-  ?step oe-agtorch:hasStepPosition ?position .
-  ?step rdfs:label ?stepLabel .
-  ?step agento:hasAssociatedTask ?task .
-  ?task rdfs:label ?taskLabel .
-  ?task agento:requiresCapability ?capability .
-  ?capability rdfs:label ?capabilityLabel .
-  OPTIONAL {
-    ?task oe-agtorch:performedBySkill ?skill .
-    ?skill rdfs:label ?skillLabel .
-  }
-  OPTIONAL {
-    ?task oe-agtorch:performedBySkill ?skill .
-    ?skill oe-agtorch:usesTool ?toolInd .
-    ?toolInd oe-agtorch:hasCapability ?capability .
-    ?server oe-agtorch:exposes ?toolInd .
-    ?server rdfs:label ?toolServer .
-  }
-  OPTIONAL {
-    oe-agtorch-ind:danteRequest oe-agtorch:expresses ?requirement .
-    ?capability oe-agtorch:satisfiesRequirement ?requirement .
-    ?requirement rdfs:label ?requirementLabel .
-  }
-  OPTIONAL {
-    oe-agtorch-ind:danteRequest prov:wasAttributedTo ?person .
-    ?settings a oe-agtorch:PreferenceSetting .
-    ?settings prov:wasAttributedTo ?person .
-    ?constraint prov:wasDerivedFrom ?settings .
-    ?capability oe-agtorch:satisfiesConstraint ?constraint .
-    ?constraint rdfs:label ?constraintLabel .
-  }
-  FILTER (BOUND(?requirementLabel) || BOUND(?constraintLabel))
-}
-ORDER BY ?position
-```
-
-**Answer:** every capability in Dante's plan is justified by one of his requirements or constraints, listed in step order (5 rows; steps with the same position run in parallel and may come in either order):
-
-| position | step<wbr>Label | task<wbr>Label | skill<wbr>Label | tool<wbr>Server | capability<wbr>Label | requirement<wbr>Label | constraint<wbr>Label |
-|---|---|---|---|---|---|---|---|
-| 1 | Dante's orchestration plan, step 1b | screen interactions (magnesium glycinate) | supplement safety screening skill | OpenFDA MCP server | interaction screening capability |  | safety screening (Dante) |
-| 1 | Dante's orchestration plan, step 1a | verify evidence (magnesium glycinate) | evidence verification skill | PubMed MCP server | evidence verification capability | evidence summary (Dante) |  |
-| 2 | Dante's orchestration plan, step 2b | screen interactions (magnesium citrate) | supplement safety screening skill | OpenFDA MCP server | interaction screening capability |  | safety screening (Dante) |
-| 2 | Dante's orchestration plan, step 2a | verify evidence (magnesium citrate) | evidence verification skill | PubMed MCP server | evidence verification capability | evidence summary (Dante) |  |
-| 3 | Dante's orchestration plan, step 3 | synthesize evidence (Dante) | evidence synthesis skill |  | evidence synthesis capability | comparison of magnesium glycinate and magnesium citrate (Dante) |  |
-
-Each capability is justified by a requirement or by a constraint, so the other of those columns is empty; the evidence synthesis skill uses no tool, so step 3 has no MCP server.
-
-### The other competency questions
 
 #### CQ 2. Which workflow steps of a given orchestration should be executed in parallel while satisfying both workflow dependencies and the user's execution preferences? (Jessica's plan, usage scenario 1)
 
@@ -379,6 +270,51 @@ ORDER BY ?position
 | 2 | Jessica's orchestration plan, step 4 | get supplement products (Jessica) | candidate supplements (Jessica) |  |  | Jessica's orchestration plan, step 5 |
 
 Step 4 satisfies none of Jessica's hard constraints, so its constraint and setting columns are empty.
+
+#### CQ 3 (core). What skills are required to satisfy Jessica's request for supplement recommendations, given she explicitly mentions her diagnosis and prescribed medication?
+
+**Reasoning: none.** Run in the SPARQL Query tab; Snap SPARQL gives the same rows. A skill is kept when one of its capabilities satisfies an information requirement that Jessica's request expresses, or a hard constraint derived from a preference setting of the person the request is attributed to.
+
+```sparql
+PREFIX rdfs:           <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:           <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:           <http://www.w3.org/ns/prov#>
+PREFIX agento:         <http://www.w3id.org/agentic-ai/onto#>
+PREFIX oe-agtorch:     <https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/>
+PREFIX oe-agtorch-ind: <https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/agentic-orchestration-individuals/>
+
+SELECT ?skillLabel ?capabilityLabel ?requirementLabel ?hardConstraintLabel
+WHERE {
+  ?skill a oe-agtorch:Skill .
+  ?skill rdfs:label ?skillLabel .
+  ?skill oe-agtorch:hasCapability ?capability .
+  ?capability rdfs:label ?capabilityLabel .
+  OPTIONAL {
+    oe-agtorch-ind:jessicaRequest oe-agtorch:expresses ?requirement .
+    ?capability oe-agtorch:satisfiesRequirement ?requirement .
+    ?requirement rdfs:label ?requirementLabel .
+  }
+  OPTIONAL {
+    oe-agtorch-ind:jessicaRequest prov:wasAttributedTo ?person .
+    ?settings a oe-agtorch:PreferenceSetting .
+    ?settings prov:wasAttributedTo ?person .
+    ?constraint a oe-agtorch:HardConstraint .
+    ?constraint prov:wasDerivedFrom ?settings .
+    ?constraint rdfs:label ?hardConstraintLabel .
+    ?capability oe-agtorch:satisfiesConstraint ?constraint .
+  }
+  FILTER (BOUND(?requirementLabel) || BOUND(?hardConstraintLabel))
+}
+```
+
+**Answer:** the four skills of the use case answer (4 rows, in any order). Each skill is kept for either an information requirement or a hard constraint, so the other of those two columns is empty in its row:
+
+| skill<wbr>Label | capability<wbr>Label | requirement<wbr>Label | hard<wbr>Constraint<wbr>Label |
+|---|---|---|---|
+| personalized supplement recommendation skill | supplement recommendation capability | supplement recommendations (Jessica) |  |
+| product selection skill | product search capability | purchasable supplement products (Jessica) |  |
+| evidence verification skill | evidence verification capability | supporting scientific evidence (Jessica) | evidence verification (Jessica) |
+| supplement safety screening skill | interaction screening capability |  | safety screening against celecoxib (Jessica) |
 
 #### CQ 4. Why were the agent capabilities for a given orchestration invoked in this order? (Dante's plan, usage scenario 2: "Compare magnesium glycinate and magnesium citrate for supporting sleep, and summarize the scientific evidence for each.")
 
@@ -453,6 +389,70 @@ ORDER BY ?position ?runsAfterPosition
 | 3 | Dante's orchestration plan, step 3 | synthesize evidence (Dante) |  |  |  | Dante's orchestration plan, step 1b | safety assessment of magnesium glycinate (Dante) |
 | 3 | Dante's orchestration plan, step 3 | synthesize evidence (Dante) |  |  |  | Dante's orchestration plan, step 2b | safety assessment of magnesium citrate (Dante) |
 | 3 | Dante's orchestration plan, step 3 | synthesize evidence (Dante) |  |  |  | Dante's orchestration plan, step 2a | evidence assessment of magnesium citrate (Dante) |
+
+#### CQ 5 (core). Why was each agent capability chosen to execute in a given orchestration plan? (Dante's plan from the CQ 4 example)
+
+**Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. Dante's plan is selected by inference, as in CQ 1. For each step, the capability its task requires is listed with the information requirement of Dante's request or the constraint from his preference settings that it satisfies, and with the skill and MCP server that provide it.
+
+```sparql
+PREFIX rdfs:           <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos:           <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov:           <http://www.w3.org/ns/prov#>
+PREFIX agento:         <http://www.w3id.org/agentic-ai/onto#>
+PREFIX oe-agtorch:     <https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/>
+PREFIX oe-agtorch-ind: <https://tw.rpi.edu/ontology-engineering/oe2026/agentic-orchestration/agentic-orchestration-individuals/>
+
+SELECT DISTINCT ?position ?stepLabel ?taskLabel ?skillLabel ?toolServer ?capabilityLabel ?requirementLabel ?constraintLabel
+WHERE {
+  ?plan a oe-agtorch:SelectedOrchestrationPlan .
+  ?plan oe-agtorch:addresses oe-agtorch-ind:danteRequest .
+  ?plan oe-agtorch:hasStep ?step .
+  ?step oe-agtorch:hasStepPosition ?position .
+  ?step rdfs:label ?stepLabel .
+  ?step agento:hasAssociatedTask ?task .
+  ?task rdfs:label ?taskLabel .
+  ?task agento:requiresCapability ?capability .
+  ?capability rdfs:label ?capabilityLabel .
+  OPTIONAL {
+    ?task oe-agtorch:performedBySkill ?skill .
+    ?skill rdfs:label ?skillLabel .
+  }
+  OPTIONAL {
+    ?task oe-agtorch:performedBySkill ?skill .
+    ?skill oe-agtorch:usesTool ?toolInd .
+    ?toolInd oe-agtorch:hasCapability ?capability .
+    ?server oe-agtorch:exposes ?toolInd .
+    ?server rdfs:label ?toolServer .
+  }
+  OPTIONAL {
+    oe-agtorch-ind:danteRequest oe-agtorch:expresses ?requirement .
+    ?capability oe-agtorch:satisfiesRequirement ?requirement .
+    ?requirement rdfs:label ?requirementLabel .
+  }
+  OPTIONAL {
+    oe-agtorch-ind:danteRequest prov:wasAttributedTo ?person .
+    ?settings a oe-agtorch:PreferenceSetting .
+    ?settings prov:wasAttributedTo ?person .
+    ?constraint prov:wasDerivedFrom ?settings .
+    ?capability oe-agtorch:satisfiesConstraint ?constraint .
+    ?constraint rdfs:label ?constraintLabel .
+  }
+  FILTER (BOUND(?requirementLabel) || BOUND(?constraintLabel))
+}
+ORDER BY ?position
+```
+
+**Answer:** every capability in Dante's plan is justified by one of his requirements or constraints, listed in step order (5 rows; steps with the same position run in parallel and may come in either order):
+
+| position | step<wbr>Label | task<wbr>Label | skill<wbr>Label | tool<wbr>Server | capability<wbr>Label | requirement<wbr>Label | constraint<wbr>Label |
+|---|---|---|---|---|---|---|---|
+| 1 | Dante's orchestration plan, step 1b | screen interactions (magnesium glycinate) | supplement safety screening skill | OpenFDA MCP server | interaction screening capability |  | safety screening (Dante) |
+| 1 | Dante's orchestration plan, step 1a | verify evidence (magnesium glycinate) | evidence verification skill | PubMed MCP server | evidence verification capability | evidence summary (Dante) |  |
+| 2 | Dante's orchestration plan, step 2b | screen interactions (magnesium citrate) | supplement safety screening skill | OpenFDA MCP server | interaction screening capability |  | safety screening (Dante) |
+| 2 | Dante's orchestration plan, step 2a | verify evidence (magnesium citrate) | evidence verification skill | PubMed MCP server | evidence verification capability | evidence summary (Dante) |  |
+| 3 | Dante's orchestration plan, step 3 | synthesize evidence (Dante) | evidence synthesis skill |  | evidence synthesis capability | comparison of magnesium glycinate and magnesium citrate (Dante) |  |
+
+Each capability is justified by a requirement or by a constraint, so the other of those columns is empty; the evidence synthesis skill uses no tool, so step 3 has no MCP server.
 
 #### CQ 6. Why was orchestration plan B selected over orchestration plan A? (Olivia's request, usage scenario 3)
 
@@ -589,7 +589,7 @@ The personalized supplement recommendation skill depends on no other skill; the 
 
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. The reasoner classifies Jessica's plan as the SelectedOrchestrationPlan (its PlanEvaluation has rank 1) and classifies the inputs as RequiredInput (an Input that fills a Parameter whose isRequired value is true). Without a reasoner the query returns no rows.
 
-**What the result means:** the query returns the skills that still have to run before the evidence verification skill can run, each with the missing prerequisite it would produce. An empty result means no prerequisite is missing, so no other skill has to run first.
+**What the result means:** the query returns the skills that still have to run before the evidence verification skill can run, each with the missing prerequisite it would produce. An empty result means CQ 9 found no missing required input with a producer skill in Jessica's selected plan. Skill preconditions are checked separately.
 
 **How it works:** the agent's current phase is the ExecutionTrace jessicaTrace, which records the invocations run so far.
 
