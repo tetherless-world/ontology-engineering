@@ -34,7 +34,30 @@ comparisons by rank. The other queries return sets whose row order can vary.
 
 The questions are in CQ order. CQ 1, CQ 3 and CQ 5, marked **core**, are the three competency questions that scope the ontology.
 
+Each question shows a different way the ontology's semantics help answer it. The table sums them up, and a
+**Value of semantics** note under each heading explains how.
+
+| CQ | Semantic feature it shows | What it adds over a plain database or keyword search |
+|---|---|---|
+| 1, step 1 | Property chains as inferred shortcuts | The query asks which skill satisfies a requirement; the reasoner works out the multi-hop path |
+| 1, step 2 | Defined classes, cardinality, owl:differentFrom | The reasoner selects one plan and concludes that the other is rejected |
+| 1, step 3 | Classification drives retrieval; traceability | The selected plan is found by its inferred class, and each step is tied to the need it meets |
+| 2 | Dependencies inferred from data flow; PROV | Parallel steps follow from what each task consumes and produces, with no hand-drawn dependency graph |
+| 3 | Typed requirements and constraints; PROV | Her diagnosis and medication become hard constraints that bring in the safety screening skill |
+| 4 | Explanation of execution order | Each position is justified by an inferred dependency or by a soft constraint and its decision criterion |
+| 5 | Justification of each capability | Every capability in the plan is traced to the requirement or constraint that called for it |
+| 6 | Classification of selected and rejected plans | The choice of plan B, and the trade-off behind it, are read from the knowledge graph |
+| 7 | Hard and soft constraints as distinct types | The answer is "no constraint was violated; plan A scored lower", not a false violation |
+| 8 | New knowledge from inference | The skill dependency graph is asserted nowhere; it is derived from task data flow |
+| 9 | Defined class RequiredInput; execution-trace provenance | Missing prerequisites are computed for the agent's current phase of the run |
+
 #### CQ 1 (core), step 1: which skills, tools and MCP servers does Ken's request need?
+
+> **Value of semantics: property chains as inferred shortcuts.** Ken's hard constraint is linked to his request only
+> through his preference settings (request -> person -> preference setting -> hard constraint), and a skill satisfies a
+> requirement only through its capability. The ontology defines these paths once, as property chains, so the query asks
+> the question directly ("which skill satisfies this requirement?") and the reasoner fills in the path. Every other query
+> can reuse these shortcuts, and they always agree with the asserted data.
 
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with HermiT or Pellet started. oe-agtorch:hasHardConstraint (request -> person -> preference setting -> hard constraint, or request -> hard constraint) replaces the UNION over prov:wasAttributedTo / prov:wasDerivedFrom, and skillSatisfiesRequirement, skillSatisfiesHardConstraint, toolSatisfiesRequirement and toolSatisfiesHardConstraint replace the path through the capability.
 
@@ -91,6 +114,13 @@ No MCP server exposes the iHerb product search tool (iHerb-CLI), so its server c
 
 #### CQ 1 (core), step 2: filtering and ranking the candidate plans
 
+> **Value of semantics: the reasoner makes the decision.** No plan is labeled selected or rejected in the data.
+> SelectedOrchestrationPlan is a defined class (a candidate whose evaluation has rank 1). Because a request has at most
+> one selected plan, every candidate is selected or rejected, and kenPlan2 is owl:differentFrom kenPlan1, the reasoner
+> also concludes that kenPlan2 is rejected. The filter uses inferred facts too: a plan satisfies a requirement when one of
+> its steps does. The query is also honest about OWL's open-world assumption: "satisfies every requirement" needs nested
+> MINUS, because OWL never infers that something is missing.
+
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with HermiT or Pellet started. Candidate filtering (dependency and constraint-based reasoning): the plan is kept only if it satisfies every information requirement and hard constraint of the request (planSatisfiesRequirement, planSatisfiesHardConstraint and hasHardConstraint are inferred from property chains), violates no hard constraint, and produces every information artifact it consumes (planConsumes, planProduces). The "every" checks are nested MINUS because OWL's open-world assumption cannot infer that something is missing. Multi-criteria evaluation: the tool call count and token cost measured for Ken's two soft constraints, and the score and rank of each plan evaluation. Selection: ?status is the inferred class. SelectedOrchestrationPlan is defined as a candidate whose evaluation has rank 1; a request has at most one selected plan and every candidate is selected or rejected, so because kenPlan2 is declared owl:differentFrom kenPlan1, the reasoner also concludes that kenPlan2 is a RejectedOrchestrationPlan.
 
 ```sparql
@@ -140,6 +170,11 @@ ORDER BY ?rank
 | kenPlan2 | RejectedOrchestrationPlan | 9 | 0.05 | 0.00 | 2 |
 
 #### CQ 1 (core), step 3: listing the steps of the selected plan
+
+> **Value of semantics: classification drives retrieval, and every step can be traced.** The query starts from
+> `?plan a oe-agtorch:SelectedOrchestrationPlan`, a class no individual is asserted to belong to, so the answer exists
+> only because of the reasoning in step 2. Each step is then tied to the skill, tool and MCP server that run it and to the
+> requirement or hard constraint of Ken's request it satisfies. The agent can say both what it will do and why.
 
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. Selection: no plan is asserted to be selected. SelectedOrchestrationPlan is a defined class: a candidate orchestration plan whose plan evaluation has rank 1. The reasoner classifies Ken plan 1 into it (step 2 shows why), so without a reasoner this query returns no rows. Step order: each step's position (hasStepPosition) gives its place in the plan's execution order, and the rows are sorted by it instead of by the step label. Semantic lookup: for each step, the skill that performs its task, and the tools of that skill that provide the capability the task requires, with the MCP servers that expose them. Requirements and constraints met: requirementLabel and hardConstraintLabel name the information requirement and hard constraint of the request that the step satisfies, through stepSatisfiesRequirement and stepSatisfiesHardConstraint (property chains through the capability the step's task requires) and hasHardConstraint (request -> person -> preference setting -> hard constraint). Steps that only prepare or rank data satisfy neither, so both columns are empty for them. Other empty columns: the agent does steps 1, 3, 5, 8 and 10 itself, so no skill performs their tasks and the skill, tool and server columns are empty; the task of step 9 (select supplement product) requires no capability, so its skill uses no tool there; and no MCP server exposes the iHerb product search tool of step 4.
 
@@ -207,6 +242,11 @@ ORDER BY ?position
 
 #### CQ 2. Which workflow steps of a given orchestration should be executed in parallel while satisfying both workflow dependencies and the user's execution preferences? (Jessica's plan, usage scenario 1)
 
+> **Value of semantics: dependencies inferred from data flow.** No one writes down which task depends on which. The
+> property chain dependsOn <- consumes o inverse(produces) derives the dependency from what each task consumes and
+> produces, so adding or changing a task updates the dependencies automatically. Through provenance
+> (prov:wasDerivedFrom), each parallel step is also traced back to the preference setting of Jessica's that requires it.
+
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. Without a reasoner the query returns no rows: no plan is asserted to be selected, and no dependsOn, hasHardConstraint or stepSatisfiesHardConstraint triple is asserted. The reasoner infers:
 
 - that Jessica's plan is the SelectedOrchestrationPlan of her request (its plan evaluation has rank 1);
@@ -273,6 +313,13 @@ Step 4 satisfies none of Jessica's hard constraints, so its constraint and setti
 
 #### CQ 3 (core). What skills are required to satisfy Jessica's request for supplement recommendations, given she explicitly mentions her diagnosis and prescribed medication?
 
+> **Value of semantics: a shared, typed vocabulary with provenance.** This query needs no reasoner. The value is in the
+> model itself: the ontology tells apart what Jessica asks for (InformationRequirement) and what must hold regardless
+> (HardConstraint), and PROV links her request to the person and preference settings the constraints come from. Her
+> celecoxib prescription therefore becomes a safety-screening hard constraint that brings in the supplement safety
+> screening skill, even though her request never names that skill. A keyword match on the request text has no way to
+> connect her medication to it.
+
 **Reasoning: none.** Run in the SPARQL Query tab; Snap SPARQL gives the same rows. A skill is kept when one of its capabilities satisfies an information requirement that Jessica's request expresses, or a hard constraint derived from a preference setting of the person the request is attributed to.
 
 ```sparql
@@ -317,6 +364,12 @@ WHERE {
 | supplement safety screening skill | interaction screening capability |  | safety screening against celecoxib (Jessica) |
 
 #### CQ 4. Why were the agent capabilities for a given orchestration invoked in this order? (Dante's plan, usage scenario 2: "Compare magnesium glycinate and magnesium citrate for supporting sleep, and summarize the scientific evidence for each.")
+
+> **Value of semantics: explaining the execution order.** Each row is a reason the agent can give for where a step sits.
+> The first kind of reason is independence: two tasks share an input, neither depends on the other, and Dante's inferred
+> soft constraint "minimize execution time" favors running them together. The second kind is an inferred dependency:
+> one task consumes an assessment that another produces. Both reasons come from the ontology, not from a log of what
+> happened, so the explanation holds for any plan built from the same tasks.
 
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. Without a reasoner the query returns no rows: Dante's plan is not asserted to be selected, and no dependsOn or hasSoftConstraint triple is asserted. The reasoner infers that Dante's plan is the SelectedOrchestrationPlan of his request (rank 1), the dependencies between its tasks (dependsOn <- consumes o inverse(produces)), and his soft constraint from his preference setting (hasSoftConstraint <- hasPreferenceSetting o inverse(prov:wasDerivedFrom) o isSoftConstraint). Each row gives one reason for where a step sits in the order:
 
@@ -392,6 +445,11 @@ ORDER BY ?position ?runsAfterPosition
 
 #### CQ 5 (core). Why was each agent capability chosen to execute in a given orchestration plan? (Dante's plan from the CQ 4 example)
 
+> **Value of semantics: every capability has a justification.** Each capability in the plan is linked to the
+> information requirement or the preference-derived constraint that called for it, and to the skill and MCP server that
+> provide it. A capability with no justification would not appear in the result. Together with CQ 4 this gives a full
+> account of the plan: what ran, why it was needed, and why it ran when it did.
+
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. Dante's plan is selected by inference, as in CQ 1. For each step, the capability its task requires is listed with the information requirement of Dante's request or the constraint from his preference settings that it satisfies, and with the skill and MCP server that provide it.
 
 ```sparql
@@ -456,6 +514,12 @@ Each capability is justified by a requirement or by a constraint, so the other o
 
 #### CQ 6. Why was orchestration plan B selected over orchestration plan A? (Olivia's request, usage scenario 3)
 
+> **Value of semantics: the decision and its trade-off in one graph.** The reasoner classifies plan B as selected and
+> plan A as rejected from the class definitions alone. The plan evaluations record the measurements, the decision
+> criteria and the scores behind those classes, so the same graph that holds the decision also explains it: plan B gives
+> up some evidence coverage (0.70 against 1.00) for far fewer tool calls (3 against 8). The scores are stored, not
+> inferred, because OWL cannot do arithmetic. The semantics organize the explanation; they do not compute the numbers.
+
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. Without a reasoner the query returns no rows, because neither plan is asserted to be selected or rejected. SelectedOrchestrationPlan is defined as a candidate plan whose plan evaluation has rank 1, so the reasoner classifies plan B as selected. It classifies plan A as rejected: every candidate plan is either selected or rejected, a request has at most one selected plan, and plan A is declared owl:differentFrom plan B. The other columns are what the two plan evaluations recorded. Plan B makes 3 external tool calls and plan A 8; plan A finds supporting studies for every candidate supplement (evidence coverage 1.00), plan B for 0.70 of them. Olivia's two soft constraints have the same priority (1), and the decision criteria that measure them, high evidence coverage and low tool usage, have the same weight (1.0). The score therefore adds the evidence coverage to the low-tool-usage score, normalized over the two plans (1.00 for 3 calls, 0.00 for 8): plan B scores 0.70 + 1.00 = 1.70 and plan A 1.00 + 0.00 = 1.00, so plan B ranks first. The scores are stored in the plan evaluations, because OWL cannot compute them.
 
 ```sparql
@@ -494,6 +558,12 @@ ORDER BY ?rank
 | plan A (Olivia) | rejected orchestration plan | 2 | 1.00 | 1.00 | 8 |
 
 #### CQ 7. Which constraints were violated by a candidate orchestration plan? (Olivia's plans A and B from the CQ 6 example)
+
+> **Value of semantics: hard and soft constraints mean different things.** Because HardConstraint and SoftConstraint are
+> distinct types, the query can answer accurately: a hard constraint can be violated, while a soft constraint is
+> measured by a decision criterion and only affects the score and rank. For Olivia the correct answer is that plan A
+> violated nothing and ranked lower on the few-tool-calls preference. A schema that treated every constraint the same way
+> would wrongly report a violation.
 
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. The constraints are linked to the request only by prov:wasDerivedFrom; the reasoner infers hasHardConstraint and hasSoftConstraint from the property chains. It also classifies each plan: the plan whose PlanEvaluation has rank 1 is a SelectedOrchestrationPlan, the other is a RejectedOrchestrationPlan, and ?planStatus shows that class's label. Part 1 (first UNION branch) returns the hard constraints of the request that a plan violates (violatesConstraint). Part 2 returns the soft constraints the plans were evaluated on: each SoftConstraint isMeasuredBy a DecisionCriterion that the plan's PlanEvaluation usesCriterion, with the constraint's priority, the plan's rank and combined score, and its ToolCallCount and EvidenceCoverage measurements. A soft constraint is never "violated"; a plan that does worse on it gets a lower score and rank.
 
@@ -552,6 +622,11 @@ Plan A violates no hard constraint. It ranks second because it falls short on th
 
 #### CQ 8. What skills depend on other skills?
 
+> **Value of semantics: new knowledge from inference.** The individuals file contains no dependsOn triples. The skill
+> dependency graph in the answer is derived: the reasoner infers task dependencies from data flow, and the query lifts
+> them to the skills that perform the tasks. When a skill or task is added, its dependencies follow from what it
+> consumes and produces, without anyone maintaining a separate dependency list.
+
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. Without a reasoner the query returns no rows, because no dependsOn triple is asserted in the individuals file. The reasoner infers task dependencies from the property chain dependsOn <- consumes o inverse(produces): a task depends on another task when it consumes an information artifact that the other task produces. The query lifts these inferred task dependencies to the skills that perform the tasks (performedBySkill): skill S depends on skill P when a task performed by S depends on a task performed by P. The FILTER drops the product selection skill's dependency on itself (selecting a product consumes the product list that the same skill retrieved).
 
 ```sparql
@@ -586,6 +661,13 @@ WHERE {
 The personalized supplement recommendation skill depends on no other skill; the dosage calculator skill does not appear, because no task it performs consumes an artifact another skill's task produces.
 
 #### CQ 9. Which skills must run to satisfy the missing prerequisites of the Evidence Verification skill at the agent's current phase in Jessica's orchestration?
+
+> **Value of semantics: plan and provenance together, at run time.** The defined class RequiredInput (an input that fills
+> a required parameter) lets the reasoner decide which inputs are prerequisites. The execution trace records, with
+> prov:wasGeneratedBy, which of them have already been produced. Combining the planned workflow with the provenance of
+> the run lets the agent find what is still missing at its current phase and which skill would produce it. The ontology
+> also keeps inputs (produced by skills) separate from preconditions (confirmed by checks), so the answer never names a
+> skill for something no skill can produce.
 
 **Reasoning: OWL 2 DL.** Run in Snap SPARQL with Pellet or HermiT started. The reasoner classifies Jessica's plan as the SelectedOrchestrationPlan (its PlanEvaluation has rank 1) and classifies the inputs as RequiredInput (an Input that fills a Parameter whose isRequired value is true). Without a reasoner the query returns no rows.
 
