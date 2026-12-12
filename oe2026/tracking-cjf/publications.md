@@ -11,6 +11,6 @@ Hernandez, Tiziana, Devin De Silva, Srihari Sridharan, and Matthew Lausev. "An O
 
 The paper introduces the Tracking CJF ontology for conversation moves, their evidence-bearing relationships, and their state histories. It evaluates the ontology with six competency questions over a 28-turn platform-selection discussion, and discusses the value of semantics, limitations, and the path to a multiparty conversational agent. This version is the OE Week 12 report outline; the draft and final papers will be added here when they are available.
 
-[Download the report outline (.pdf)](files/publications/OE_12_TeamCJF_ReportOutline_Clean.pdf)
+[Download the report outline (.pdf)](files/publications/OE_13_TeamCJF_FinalPaper.pdf)
 
-<iframe src="files/publications/OE_12_TeamCJF_ReportOutline_Clean.pdf" title="Tracking CJF report outline" style="width:100%;height:700px;border:none;"></iframe>
+<iframe src="files/publications/OE_13_TeamCJF_FinalPaper.pdf" title="Tracking CJF final report" style="width:100%;height:700px;border:none;"></iframe>
