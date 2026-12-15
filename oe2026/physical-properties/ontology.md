@@ -20,12 +20,12 @@ The ontology organizes its principal concepts into separate class hierarchies fo
 </figure>
 
 <figure>
-  <a href="images/OE_10_asserted_class.png"><img src="images/OE_10_asserted_class.png" alt="Geometric and mechanical PhysicalFeature class hierarchy" style="width:100%;height:auto;background:white;"></a>
+  <a href="images/OE_10_asserted_class.png"><img src="images/OE_10_asserted_class.png" alt="Geometric and mechanical PhysicalFeature class hierarchy" style="width:150%;height:auto;background:white;"></a>
   <figcaption><strong>Figure 2. Additional Asserted Class Hierarchies.</strong></figcaption>
 </figure>
 
 <figure>
-  <a href="images/OE_11_physical_feature_wSquare.png"><img src="images/OE_11_physical_feature_wSquare.png" alt="Material, surface, and structural PhysicalFeature class hierarchy" style="width:100%;height:auto;background:white;"></a>
+  <a href="images/OE_11_physical_feature_wSquare.png"><img src="images/OE_11_physical_feature_wSquare.png" alt="Material, surface, and structural PhysicalFeature class hierarchy" style="width:150%;height:auto;background:white;"></a>
   <figcaption><strong>Figure 3. Physical Feature Hierarchy.</strong></figcaption>
 </figure>
 <!-- <figure>
@@ -47,7 +47,7 @@ The ontology organizes its principal concepts into separate class hierarchies fo
 In addition to asserted class hierarchies, the ontology uses OWL equivalent-class axioms to define structural classification patterns. These definitions allow class membership to be inferred from explicitly represented relationships and restrictions. For example, InteractingPart is defined as an ObjectPart that interacts with at least one other ObjectPart. An individual satisfying these conditions can therefore be classified as InteractingPart through OWL reasoning, without requiring that classification to be manually asserted. Figure 5 illustrates selected patterns for classifying complete objects according to their represented parts and structural relationships. PartBearingObject, SinglePartObject, MultiPartObject, InteractingPartObject, and PairedInteractingObject characterize different part configurations, while DescribedObject identifies whole objects with represented physical features or parts. These classifications provide a formal basis for distinguishing structural configurations, including those relevant to comparing alternative candidates for CUT.
 
 <figure>
-  <a href="images/OE_13_physical_entity_judgement.png"><img src="images/OE_13_physical_entity_judgement.png" alt="Material, surface, and structural ActionRequirement class hierarchy" style="width:100%;height:auto;background:white;"></a>
+  <a href="images/OE_13_OWL_DL.png"><img src="images/OE_13_OWL_DL.png" alt="Material, surface, and structural ActionRequirement class hierarchy" style="width:100%;height:auto;background:white;"></a>
   <figcaption><strong>Figure 5. Selected OWL-Defined Classification Patterns.</strong></figcaption>
 </figure>
 
@@ -91,15 +91,31 @@ Versions are listed with the most recent team ontology first. The Assignment 9 f
 
 | Assignment 8 — supportive individuals ontology | [Download RDF](files/OE_8_TeamAffordance_Individuals_LiangliangZhang.rdf) |
 
-| Assignment 8 — full team merged | [Download RDF](files/OE_8_TeamAffordance_HP_XF_Alex_LZ_merged_full.rdf) |
+| Assignment 8 — early stage - full team merged | [Download RDF](files/OE_8_TeamAffordance_HP_XF_Alex_LZ_merged_full.rdf) |
 
 | Assignment 6 | [Download RDF](files/OE_6_TeamAffordance.rdf) |
 
 | Preliminary repository ontology | [Download RDF](physical-properties.rdf) |
 
-### Intermediate Assignment 8 Merges
+## Imported Ontologies and Namespace Prefixes
 
-These earlier working merges are retained as provenance links, in reverse order of modification. Use the repository release above for the current ontology.
+### Ontology Imports
 
-- [HP, XF, and Alex merged draft](https://drive.google.com/file/d/1MyImpmcCujejinNQmc5TM6NwvB6bEOdV/view)
-- [HP and XF merged draft](https://drive.google.com/file/d/1se9iysw335EH3p3V0wk25zhUi1kF2zDR/view)
+The project separates the ontology schema (TBox) from its individual assertions (ABox), supporting modularity, reusability, and long-term maintenance.
+
+| Ontology | File | Purpose |
+| --- | --- | --- |
+| Team Affordance Ontology (TBox) | `TeamAffordance.rdf` | Defines classes, properties, axioms, and reasoning rules for physical affordances and action feasibility. |
+| Team Affordance Individuals (ABox) | `TeamAffordance_Individuals.rdf` | Imports the core ontology and provides individuals and assertions for evaluating the competency questions. |
+
+### Namespace Prefixes
+
+| Prefix | Namespace IRI | Description |
+| --- | --- | --- |
+| `af:` | `https://tw.rpi.edu/ontology-engineering/oe2026/physical-properties/` | Team Affordance Ontology |
+| `rdf:` | `http://www.w3.org/1999/02/22-rdf-syntax-ns#` | Resource Description Framework |
+| `rdfs:` | `http://www.w3.org/2000/01/rdf-schema#` | RDF Schema |
+| `owl:` | `http://www.w3.org/2002/07/owl#` | Web Ontology Language |
+| `xsd:` | `http://www.w3.org/2001/XMLSchema#` | XML Schema Datatypes |
+| `swrl:` | `http://www.w3.org/2003/11/swrl#` | Semantic Web Rule Language |
+| `swrlb:` | `http://www.w3.org/2003/11/swrlb#` | SWRL Built-ins |
