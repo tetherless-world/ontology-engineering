@@ -3,7 +3,7 @@ layout: default
 title: concept map & ontology
 ---
 
-[Concept Map](#conceptual-model) | [Ontology File](#ontology) | [Ontologies Reused](#ontologies-reused) | [Ontology Prefixes](#ontology-prefixes)
+[Concept Map](#conceptual-model) | [Usage Scenarios](#usage-scenarios) | [Ontology File](#ontology) | [Ontologies Reused](#ontologies-reused) | [Ontology Prefixes](#ontology-prefixes)
 
 ## Conceptual Model
 
@@ -26,6 +26,67 @@ available for every diagram.
 [4](#fig-4) · [5a](#fig-5a) · [5b](#fig-5b) · [5c](#fig-5c) · [6a](#fig-6a) · [6b](#fig-6b) · [7a](#fig-7a) ·
 [7b](#fig-7b) · [8a](#fig-8a) · [8b](#fig-8b) · [9a](#fig-9a) · [9b](#fig-9b) · [9c](#fig-9c) · [9d](#fig-9d) ·
 [9e](#fig-9e)
+
+### Usage Scenarios
+
+The figures below use examples from the three usage scenarios of our [use case](usecase.html) (Section III). The
+scenarios have four fictional users who ask a supplement recommender agent for help. The agent has five core skills
+(personalized supplement recommendation, supplement safety screening, evidence verification, product selection and
+evidence synthesis) and calls tools on three MCP servers (PubMed, Supplement Advisor and OpenFDA) and one command-line
+tool (iHerb CLI).
+
+<table>
+  <tr>
+    <th>Scenario</th>
+    <th>User</th>
+    <th>What they ask for</th>
+    <th>What the ontology must do</th>
+    <th>Figures</th>
+  </tr>
+  <tr>
+    <td rowspan="2">1. Same skills, different plans</td>
+    <td><strong>Ken</strong></td>
+    <td>A college student training as a hybrid athlete on a budget. He wants affordable supplements with good reviews
+    that are backed by scientific evidence, and he prefers few tool calls and low token use, accepting a less thorough
+    analysis to keep the cost down.</td>
+    <td>Find the skills and tools his request needs, rank his candidate plans on tool calls and token cost, and return
+    the selected plan in execution order (CQ 1).</td>
+    <td><a href="#fig-2">2</a>, <a href="#fig-5a">5a</a>, <a href="#fig-6b">6b</a>, <a href="#fig-9b">9b</a>,
+    <a href="#fig-9d">9d</a></td>
+  </tr>
+  <tr>
+    <td><strong>Jessica</strong></td>
+    <td>Has osteoarthritis and takes a prescribed medication (celecoxib). She wants recommendations backed by
+    high-quality evidence, and she requires the agent to screen for interactions with her medication before
+    recommending anything.</td>
+    <td>Turn her medication into a hard constraint that brings in the safety screening skill (CQ 3), and work out
+    which of her plan's steps depend on each other and which can run in parallel (CQ 2).</td>
+    <td><a href="#fig-2">2</a>, <a href="#fig-3c">3c</a>, <a href="#fig-5b">5b</a>, <a href="#fig-5c">5c</a>,
+    <a href="#fig-7a">7a</a></td>
+  </tr>
+  <tr>
+    <td>2. Explaining a plan</td>
+    <td><strong>Dante</strong></td>
+    <td>Is comparing magnesium glycinate and magnesium citrate. He can see the plan the agent chose, but not what each
+    capability does, which servers provide its tools, what each step produces, or why the steps run in that
+    order.</td>
+    <td>Trace every step back to the requirement or constraint it serves, and explain the execution order
+    (CQ 4 and CQ 5).</td>
+    <td><a href="#fig-3b">3b</a>, <a href="#fig-5a">5a</a>, <a href="#fig-5b">5b</a>, <a href="#fig-6a">6a</a></td>
+  </tr>
+  <tr>
+    <td>3. Trading off preferences</td>
+    <td><strong>Olivia</strong></td>
+    <td>Wants the best heart-health supplement. She asks for strong scientific evidence and for as few external tool
+    calls as possible, with equal priority. More evidence needs more tool calls, so the two preferences trade off
+    against each other.</td>
+    <td>Compare candidate plans on evidence coverage and tool calls, select one, and show which of her soft
+    constraints each plan does worse on (CQ 6 and CQ 7).</td>
+    <td><a href="#fig-6a">6a</a>, <a href="#fig-6b">6b</a></td>
+  </tr>
+</table>
+
+The [demonstration](demo.html) runs the competency queries for each of these users.
 
 ### Overview
 
@@ -86,11 +147,14 @@ consumes and produces links stated.
 
 ![Figure 5b. Task dependencies: the pattern and Jessica's plan as stated](files/conceptual_models/v3.0/fig5b_task_dependencies.png)
 
-<a id="fig-5c"></a>**Figure 5c** shows the `dependsOn` links that the reasoner infers for Jessica's plan (orange dashed arrows).
-Screening interactions, verifying evidence and getting supplement products depend only on the candidate supplements and
-not on each other, so they can run in parallel (CQ 2).
+<a id="fig-5c"></a>**Figure 5c** shows the `dependsOn` links that the reasoner infers from Figure 5b for Jessica's plan. It is
+the only figure that uses color: each orange dashed arrow is a `dependsOn` link that is not stated in the knowledge
+graph but inferred by the reasoner, and an arrow from task A to task B means that A consumes an artifact B produces,
+so A must wait for B. The legend under the figure repeats this. Screening interactions, verifying evidence and getting
+supplement products depend only on the candidate supplements and not on each other, so they can run in parallel
+(CQ 2).
 
-![Figure 5c. Task dependencies the reasoner infers for Jessica's plan](files/conceptual_models/v3.0/fig5c_inferred_dependencies.png)
+![Figure 5c. Task dependencies the reasoner infers for Jessica's plan, with a legend for the orange dashed arrows](files/conceptual_models/v5.0/fig5c_inferred_dependencies.png)
 
 ### Plan Evaluation and Selection
 

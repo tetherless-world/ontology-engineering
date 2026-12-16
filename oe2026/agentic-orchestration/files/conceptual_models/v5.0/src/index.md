@@ -5,7 +5,8 @@ title: PlantUML sources 5.0
 
 ## PlantUML Sources, Conceptual Model Version 5.0
 
-Version 5.0 (Assignments 12 and 13), with the same diagrams as Version 4.1 (Assignment 11). Each figure's source is shown
+Version 5.0 (Assignments 12 and 13), with the same diagrams as Version 4.1 (Assignment 11), except that Figure 5c now has a legend for its
+orange dashed arrows (inferred `dependsOn` links). Each figure's source is shown
 below and can be downloaded and loaded into PlantUML; keep
 [style.iuml](style.iuml) in the same folder, since every figure includes it. Back to the
 [Concept Map & Ontology](../../../../ontology.html) page.
