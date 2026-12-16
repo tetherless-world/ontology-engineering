@@ -1,0 +1,477 @@
+========================================================================================
+OE 13 - Team HVCC - SPARQL Queries - all nine competency questions
+The queries on the project website's Demonstration and Queries page (demo.md), with how
+to run them, their expected answers over ontology.
+========================================================================================
+
+
+HOW TO RUN THE QUERIES
+
+1. Keep ventilation-compliance.rdf, ventilation-compliance-individuals.rdf,
+   catalog-v001.xml and the files/imports/ folder together and open
+
+       ventilation-compliance-individuals.rdf
+
+   in Protege. It declares owl:imports on the ontology, so both load; the catalog
+   resolves the imported ontologies offline.
+2. Start Pellet: Reasoner > Pellet > Start reasoner. HermiT will not work, because it
+   rejects the SWRL built-ins swrlb:lessThan and swrlb:greaterThanOrEqual that classify
+   the policy assessments.
+3. Run the queries in the Snap SPARQL Query tab, which evaluates against the reasoner.
+   In the built-in SPARQL Query tab every query except CQ 2.4 (after the SHACL step)
+   returns 0 rows, because the answers are inferred, not asserted. Snap SPARQL supports
+   only a subset of SPARQL (no property paths, VALUES, BIND, EXISTS, aggregates or
+   sub-queries); all nine queries stay within it.
+4. CQ 1.2, CQ 2.1 and CQ 2.2 read the imported property prov:generatedAtTime. If Snap
+   SPARQL reports a signature error for it, remove ?time from the SELECT line, the
+   triple that binds it and any FILTER on it (end the previous triple with a full
+   stop). With this test data the remaining rows are unchanged.
+5. CQ 2.4 also needs the closed-world SHACL step; see CQ 2.4.
+
+
+========================================================================================
+COMPETENCY QUESTION 1.1   (Use case 1)
+========================================================================================
+
+Question: Which building service systems serve room 4E-12, and through which connected
+          components?
+
+Output fields: serving building service system, connected building service component
+
+Run in: Snap SPARQL Query tab, with Pellet started.
+
+QUERY
+
+PREFIX v:    <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/>
+PREFIX test: <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/test-individuals/>
+
+SELECT ?system ?component WHERE {
+  ?system v:servesRoom test:ICU_01 ;
+          v:hasServiceComponent ?component .
+  ?component v:connectsTo test:ICU_01 .
+}
+ORDER BY ?component
+
+REASONING NEEDED
+
+v:servesRoom is asserted nowhere in the individuals file. The property chain
+hasServiceComponent o connectsTo -> servesRoom derives it, and the second and third
+triples return the components that support the conclusion.
+
+EXPECTED ANSWER (4 rows)
+
+    | system      | component    |
+    |-------------|--------------|
+    | test:HVAC_3 | test:AHU_3   |
+    | test:HVAC_3 | test:DF_412  |
+    | test:HVAC_3 | test:SD_3    |
+    | test:HVAC_3 | test:VAV_412 |
+
+
+
+========================================================================================
+COMPETENCY QUESTION 1.2   (Use case 1)
+========================================================================================
+
+Question: Which sensor readings have been recorded in room 4E-12, and which sensors
+          produced them?
+
+Output fields: sensor, measurement, value, unit, time
+
+Run in: Snap SPARQL Query tab, with Pellet started.
+
+QUERY
+
+PREFIX v:    <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/>
+PREFIX test: <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/test-individuals/>
+PREFIX qu:   <https://www.omg.org/spec/Commons/QuantitiesAndUnits/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT DISTINCT ?sensor ?measurement ?value ?unit ?time
+WHERE {
+  ?measurement v:recordedIn test:ICU_01 ;
+               qu:hasQuantityValue ?q ;
+               prov:generatedAtTime ?time .
+  ?q qu:hasNumericValue ?value ;
+     qu:hasMeasurementUnit ?unit .
+  ?sensor v:measures ?measurement .
+  FILTER (CONTAINS(STR(?time), "2026-10-09"))
+}
+ORDER BY ?time
+
+REASONING NEEDED
+
+Pellet infers v:recordedIn from its sub-property v:measuredIn, which is how sensor
+readings are linked to their room. The query keeps only readings from 9 October 2026
+that have a value and a sensor that produced them (v:measures).
+
+EXPECTED ANSWER (2 rows)
+
+    | sensor      | measurement  | value | unit                | time                |
+    |-------------|--------------|-------|---------------------|---------------------|
+    | test:AF_412 | test:M_0410b | 12.1  | v:cubicMetrePerHour | 2026-10-09T14:10:00 |
+    | test:AF_412 | test:M_0410a | 12.4  | v:cubicMetrePerHour | 2026-10-09T14:20:00 |
+
+NOTES ON THE ANSWER
+
+Five readings are recorded in ICU-01 and three are left out: M_0411 (supply airflow,
+14:25) has no value, M_0412 (1.4 ACH) was computed rather than produced by a sensor,
+and M_ICU_01_RH (45 %RH, 14:30) has no sensor linked to it in the data.
+
+
+
+========================================================================================
+COMPETENCY QUESTION 2.1   (Use case 2)
+========================================================================================
+
+Question: Which ICU rooms met the CDC ventilation standard in the 14:30 test on 9
+          October 2026?
+
+Output fields: room, time, compliance standard, compliance policy, policy status
+
+Run in: Snap SPARQL Query tab, with Pellet started.
+
+QUERY
+
+PREFIX v:    <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT DISTINCT ?room ?time ?standard ?policy ?status
+WHERE {
+  ?assessment a v:SatisfiedComplianceAssessment ;
+              v:hasContext ?context ;
+              v:hasPolicyAssessment ?policyAssessment .
+  ?context v:forRoom ?roomResource ;
+           v:usesFramework ?standardResource ;
+           v:usesMeasurement ?measurement .
+  ?measurement v:isEvaluatedAt ?policyAssessment ;
+               prov:generatedAtTime ?time .
+  ?policyAssessment v:evaluatedPolicy ?policyResource ;
+                    a ?status .
+  ?roomResource rdfs:label ?room .
+  ?standardResource rdfs:label ?standard .
+  ?policyResource rdfs:label ?policy .
+  FILTER (?status = v:SatisfiedPolicyAssessment)
+  FILTER (CONTAINS(STR(?time), "2026-10-09T14:30:00"))
+  FILTER (CONTAINS(STR(?room), "ICU"))
+  FILTER (CONTAINS(STR(?standard), "CDC"))
+}
+
+REASONING NEEDED
+
+1. Rule E1 links each reading to the policy assessment it is evidence for (same room,
+   time and kind of reading).
+2. Rules S1 and S5 mark the ICU-02 and ICU-03 policy assessments satisfied.
+3. The OWL definition of SatisfiedComplianceAssessment, with each assessment's closure
+   axiom on hasPolicyAssessment, classifies the room-level assessment.
+4. v:usesMeasurement is derived by the chain appliesToPolicyAssessment o
+   evaluatesMeasurement.
+The FILTERs select the 14:30 test, the ICU rooms and the CDC framework by their times
+and labels.
+
+EXPECTED ANSWER (4 rows)
+
+    | room   | time                | standard      | policy                           | status                      |
+    |--------|---------------------|---------------|----------------------------------|-----------------------------|
+    | ICU-02 | 2026-10-09T14:30:00 | CDC framework | min outdoor air changes per hour | v:SatisfiedPolicyAssessment |
+    | ICU-02 | 2026-10-09T14:30:00 | CDC framework | relative humidity range          | v:SatisfiedPolicyAssessment |
+    | ICU-03 | 2026-10-09T14:30:00 | CDC framework | min outdoor air changes per hour | v:SatisfiedPolicyAssessment |
+    | ICU-03 | 2026-10-09T14:30:00 | CDC framework | relative humidity range          | v:SatisfiedPolicyAssessment |
+
+
+
+========================================================================================
+COMPETENCY QUESTION 2.2   (Use case 2)
+========================================================================================
+
+Question: For room ICU-01, which compliance policies were not satisfied in that test,
+          and which measurements show it?
+
+Output fields: room, policy, evidence measurement, value, unit, lower bound, upper
+               bound, time
+
+Run in: Snap SPARQL Query tab, with Pellet started.
+
+QUERY
+
+PREFIX v:    <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/>
+PREFIX test: <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/test-individuals/>
+PREFIX qu:   <https://www.omg.org/spec/Commons/QuantitiesAndUnits/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?room ?policy ?measurement ?value ?unit ?lower ?upper ?time WHERE {
+  test:A_ICU_01 v:hasContext ?context ;
+                v:hasPolicyAssessment ?pa .
+  ?context v:forRoom ?roomResource .
+  ?roomResource rdfs:label ?room .
+  ?pa a v:UnsatisfiedPolicyAssessment ;
+      v:evaluatedPolicy ?policy .
+  ?measurement v:isEvaluatedAt ?pa ;
+               qu:hasQuantityValue ?q ;
+               prov:generatedAtTime ?time .
+  ?q qu:hasNumericValue ?value ;
+     qu:hasMeasurementUnit ?unit .
+  OPTIONAL { ?policy qu:hasLowerBound ?lb . ?lb qu:hasNumericValue ?lower . }
+  OPTIONAL { ?policy qu:hasUpperBound ?ub . ?ub qu:hasNumericValue ?upper . }
+}
+
+REASONING NEEDED
+
+Rule E1 selects M_0412 as the evidence, and rule S2 marks the outdoor-air policy
+assessment unsatisfied because 1.4 is below 2.0 in the same unit. The value, unit, time
+and bounds are asserted. The two OPTIONAL blocks return whichever bounds a policy has,
+so the query also works for maximum- and range-bounded policies.
+
+EXPECTED ANSWER (1 row)
+
+    | room                | policy         | measurement | value | unit                | lower | upper  | time                |
+    |---------------------|----------------|-------------|-------|---------------------|-------|--------|---------------------|
+    | ICU-01 (room 4E-12) | test:P_ACH_min | test:M_0412 | 1.4   | v:airChangesPerHour | 2.0   | (none) | 2026-10-09T14:30:00 |
+
+
+
+========================================================================================
+COMPETENCY QUESTION 2.3   (Use case 2)
+========================================================================================
+
+Question: How did the compliance of the operating room OR-01 change across the three
+          tests?
+
+Output fields: compliance assessment, outcome
+
+Run in: Snap SPARQL Query tab, with Pellet started.
+
+QUERY
+
+PREFIX v:    <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/>
+PREFIX test: <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/test-individuals/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?assessment ?outcome WHERE {
+  ?assessment v:hasContext ?context ;
+              a ?outcome .
+  ?context v:forRoom test:OR_01 .
+  ?outcome rdfs:subClassOf v:ComplianceAssessment .
+  FILTER(?outcome != v:ComplianceAssessment)
+}
+ORDER BY ?assessment
+
+REASONING NEEDED
+
+SWRL rules S1 to S7 classify each of OR-01's five policy assessments in each test, and
+the OWL definitions of the outcome classes, with each assessment's closure axiom,
+classify the room-level assessment. The rdfs:subClassOf triple keeps only the outcome
+classes; the FILTER removes ComplianceAssessment itself.
+
+EXPECTED ANSWER (3 rows)
+
+    | assessment        | outcome                                  |
+    |-------------------|------------------------------------------|
+    | test:A_OR_01_0800 | v:SatisfiedComplianceAssessment          |
+    | test:A_OR_01_1430 | v:PartiallySatisfiedComplianceAssessment |
+    | test:A_OR_01_2000 | v:SatisfiedComplianceAssessment          |
+
+
+
+========================================================================================
+COMPETENCY QUESTION 2.4   (Use case 2, alternate flow)
+========================================================================================
+
+Question: Which policy assessments could not be decided because no measurement was
+          available?
+
+Output fields: room, compliance assessment, policy
+
+Run in: Snap SPARQL Query tab, with Pellet started, on individuals that already carry
+        the result of SHACL rule U1 (see below).
+
+QUERY
+
+PREFIX v:    <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/>
+
+SELECT ?room ?assessment ?policy WHERE {
+  ?pa a v:UnknownPolicyAssessment ;
+      v:evaluatedPolicy ?policy .
+  ?assessment v:hasPolicyAssessment ?pa ;
+              v:hasContext ?context .
+  ?context v:forRoom ?room .
+}
+ORDER BY ?room
+
+REASONING NEEDED
+
+None in OWL: "no reading was logged" is a closed-world conclusion, so OWL cannot infer
+UnknownPolicyAssessment. SHACL rule U1 (unknown-policy-assessment.ttl, run with
+assess_unknown_policy.py) adds that type to every policy assessment that evaluates no
+measurement. The OWL definition of UnknownComplianceAssessment then makes the room's
+whole assessment unknown, whatever its other results.
+
+Order of steps: U1 looks for the evidence links (v:isEvaluatedAt) that rule E1 infers,
+and the individuals file does not assert them. U1 must therefore run on individuals
+that already contain those links, for example individuals exported from Protege after
+Pellet has inferred them. Run on the raw individuals file, assess_unknown_policy.py
+marks all 60 policy assessments unknown. Without the U1 step this query returns 0 rows,
+because the unknown type is not asserted in the individuals file.
+
+EXPECTED ANSWER (1 row)
+
+    | room       | assessment        | policy       |
+    |------------|-------------------|--------------|
+    | test:PE_01 | test:A_PE_01_0800 | test:P_PE_RH |
+
+
+
+========================================================================================
+COMPETENCY QUESTION 3.1   (Use case 3)
+========================================================================================
+
+Question: Which HVAC systems served the rooms that did not meet the standard?
+
+Output fields: serving system, room
+
+Run in: Snap SPARQL Query tab, with Pellet started.
+
+QUERY
+
+PREFIX v:    <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/>
+
+SELECT DISTINCT ?system ?room WHERE {
+  ?pa a v:UnsatisfiedPolicyAssessment .
+  ?assessment v:hasPolicyAssessment ?pa ;
+              v:hasContext ?context .
+  ?context v:forRoom ?room .
+  ?system v:servesRoom ?room .
+}
+ORDER BY ?system ?room
+
+REASONING NEEDED
+
+1. A room did not meet the standard when one of its policy assessments is
+   unsatisfied. SWRL rules S1 to S7 classify every policy assessment.
+2. v:servesRoom is asserted nowhere; the property chain hasServiceComponent o
+   connectsTo -> servesRoom infers 7 system-room pairs.
+3. Testing the policy assessment rather than the room-level class also catches an
+   assessment that mixes unsatisfied and unknown results.
+
+EXPECTED ANSWER (5 rows)
+
+    | system      | room        |
+    |-------------|-------------|
+    | test:HVAC_3 | test:ICU_01 |
+    | test:HVAC_5 | test:OR_01  |
+    | test:HVAC_6 | test:AII_01 |
+    | test:HVAC_6 | test:PE_01  |
+    | test:HVAC_6 | test:PR_01  |
+
+
+========================================================================================
+COMPETENCY QUESTION 3.2   (Use case 3)
+========================================================================================
+
+Question: Which components of which HVAC system may be causing a room to fall short of
+          its minimum outdoor air changes per hour?
+
+Output fields: room, associated building service component, associated system
+
+Run in: Snap SPARQL Query tab, with Pellet started.
+
+QUERY
+
+PREFIX v:    <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/>
+
+SELECT ?room ?component ?system WHERE {
+  ?pa a v:UnsatisfiedPolicyAssessment ;
+      v:evaluatedPolicy ?policy ;
+      v:wasAssociatedWithComponent ?component ;
+      v:wasAssociatedWithSystem ?system .
+  ?policy a v:MinimumAirChangesOfOutdoorAirPerHour .
+  ?assessment v:hasPolicyAssessment ?pa ;
+              v:hasContext ?context .
+  ?context v:forRoom ?room .
+}
+ORDER BY ?room ?component
+
+REASONING NEEDED
+
+Every column except the room is inferred, in five steps:
+1. SWRL rule S2 marks the outdoor-air policy assessment unsatisfied. The rule binds one
+   variable for both units, so a comparison across mismatched units cannot fire.
+2. prov:wasDerivedFrom is a sub-property of the transitive v:isTransitivelyDerivedFrom,
+   so the reasoner closes each derivation chain back to the raw readings.
+3. SWRL rule S9 associates every component that acts on any reading in that chain with
+   the policy assessment (v:wasAssociatedWithComponent).
+4. cmns-col:hasPart is transitive and v:hasServiceComponent is a sub-property of it, so
+   a nested part such as FL-3 inside AHU-3 is a part of HVAC-3.
+5. SWRL rule S10 lifts the association from the component to the system containing it
+   (v:wasAssociatedWithSystem), so the query names no system.
+
+EXPECTED ANSWER (22 rows)
+
+    | room        | component    | system      |
+    |-------------|--------------|-------------|
+    | test:AII_01 | test:DF_620  | test:HVAC_6 |
+    | test:AII_01 | test:FL_6    | test:HVAC_6 |
+    | test:AII_01 | test:OAD_6   | test:HVAC_6 |
+    | test:AII_01 | test:SD_6    | test:HVAC_6 |
+    | test:AII_01 | test:SF_6    | test:HVAC_6 |
+    | test:AII_01 | test:VAV_620 | test:HVAC_6 |
+    | test:ICU_01 | test:DF_412  | test:HVAC_3 |
+    | test:ICU_01 | test:FL_3    | test:HVAC_3 |
+    | test:ICU_01 | test:SD_3    | test:HVAC_3 |
+    | test:ICU_01 | test:VAV_412 | test:HVAC_3 |
+    | test:PE_01  | test:DF_630  | test:HVAC_6 |
+    | test:PE_01  | test:FL_6    | test:HVAC_6 |
+    | test:PE_01  | test:OAD_6   | test:HVAC_6 |
+    | test:PE_01  | test:SD_6    | test:HVAC_6 |
+    | test:PE_01  | test:SF_6    | test:HVAC_6 |
+    | test:PE_01  | test:VAV_630 | test:HVAC_6 |
+    | test:PR_01  | test:DF_640  | test:HVAC_6 |
+    | test:PR_01  | test:FL_6    | test:HVAC_6 |
+    | test:PR_01  | test:OAD_6   | test:HVAC_6 |
+    | test:PR_01  | test:SD_6    | test:HVAC_6 |
+    | test:PR_01  | test:SF_6    | test:HVAC_6 |
+    | test:PR_01  | test:VAV_640 | test:HVAC_6 |
+
+
+
+========================================================================================
+COMPETENCY QUESTION 3.3   (Use case 3)
+========================================================================================
+
+Question: In which rooms and tests is the outdoor-air damper OAD-6 associated with a
+          failed policy?
+
+Output fields: room, compliance assessment, policy
+
+Run in: Snap SPARQL Query tab, with Pellet started.
+
+QUERY
+
+PREFIX v:    <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/>
+PREFIX test: <https://tw.rpi.edu/ontology-engineering/oe2026/ventilation-compliance/test-individuals/>
+
+SELECT ?room ?assessment ?policy WHERE {
+  ?pa v:wasAssociatedWithComponent test:OAD_6 ;
+      a v:UnsatisfiedPolicyAssessment ;
+      v:evaluatedPolicy ?policy .
+  ?assessment v:hasPolicyAssessment ?pa ;
+              v:hasContext ?context .
+  ?context v:forRoom ?room .
+}
+ORDER BY ?room
+
+REASONING NEEDED
+
+The same inferences as CQ 3.2 (S2, the transitive derivation chain and S9), read from
+the component's side. OAD-6 connects to none of the rooms and is asserted only as a
+part of AHU-6.
+
+EXPECTED ANSWER (3 rows)
+
+    | room        | assessment         | policy          |
+    |-------------|--------------------|-----------------|
+    | test:AII_01 | test:A_AII_01_2000 | test:P_AII_OACH |
+    | test:PE_01  | test:A_PE_01_2000  | test:P_PE_OACH  |
+    | test:PR_01  | test:A_PR_01_2000  | test:P_PR_OACH  |
