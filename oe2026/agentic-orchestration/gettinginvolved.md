@@ -24,9 +24,10 @@ Our aim is that anything that refers to our ontology keeps working, and that eve
   and individuals ontologies together, are consistent and have no unsatisfiable classes. We also run every query in the
   query file and compare its results with the expected answer, and we run the course hygiene check. The results go in a
   test log linked from the ontology page.
-- **Making changes.** The whole team agrees on modeling changes, and instructor feedback on one version is addressed in
-  the next. Every change, including a class or property that is renamed or removed, is listed in the change note of the
-  release that makes it.
+- **Making changes.** The ontology is maintained by whichever team members are available. Any member can prepare a new version. A modeling change, such as a
+  class or property that is added, renamed or removed, is checked by at least one other available member before it is
+  released, and each release still passes the tests above. We take feedback from users and contributors sent to the contacts
+  below. Every change is listed in the change note of the release that makes it.
 
 ## Getting Involved
 
