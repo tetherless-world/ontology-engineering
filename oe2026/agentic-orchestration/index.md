@@ -14,19 +14,30 @@ Institute.
 
 ## Introduction
 
-AI agents built on large language models (LLMs) get work done by calling tools, such as an MCP server or a command-line
-program, and by loading skills, packaged instructions for a specialized task. Reliable execution now depends on orchestration: determining which capabilities are relevant, which must precede others, and which of several valid plans best satisfies user-specific constraints such as cost, number of tool calls, or execution of required capabilities. Agents
-make these choices today by reading tool names and descriptions. Nothing guarantees that a needed call is not missed,
-that a step does not run before the information it needs exists, or that the user's constraints are respected, and the
-agent can rarely explain afterwards why it did what it did.
+AI agents built on large language models (LLMs) complete tasks by invoking tools, such as those exposed by MCP
+(Model Context Protocol) servers and command-line programs, and skills, packaged instructions for a specialized task.
+Reliable execution now depends on orchestration: determining which capabilities are relevant, which must precede
+others, and which of several valid plans best satisfies user-specific constraints such as cost, number of tool calls,
+or execution of required capabilities. Current agent harnesses leave these decisions to the LLM, which selects
+capabilities from their names and natural-language descriptions. This offers no guarantees when capabilities are
+similar or interdependent, or when users express constraints on the orchestration. The results can be missed or
+redundant calls, invalid execution orders, wasted tokens, and trajectories that are hard to explain.
 
-Our goal is to build an ontology that sits between the user and the agent and makes those decisions explicit. It describes
-every tool and skill by what it consumes, produces, needs first and satisfies, and it describes the user's request as
-information requirements and hard and soft constraints. A reasoner can then infer which tools and skills a request
-needs, which steps depend on others and which can run in parallel, and which candidate orchestration plan should be
-selected. Every invocation is recorded as provenance and linked to the requirement or constraint it serves, so that
-"why this tool, and why in this order?" has an answer. We test the ontology on a personalized
-supplement-recommendation use case with four skills and four external servers.
+We envision a semantic layer inside the agent harness, between the user and the agent. It has four parts: the
+Agentic Capabilities Ontology; a knowledge graph of requests, constraints, skills, tools and plans that the ontology
+structures; a description logic reasoner; and SPARQL queries over the inferred graph. The ontology is the core of
+that layer and the part this project built. It treats tools and skills as parallel providers of capabilities and lets
+a reasoner infer:
+
+1. which capabilities satisfy a request's requirements and constraints, and which candidate orchestration plan is
+   selected or rejected;
+2. task dependencies from the information artifacts that tasks consume and produce, which determine which steps depend
+   on one another and which can run in parallel; and
+3. which capabilities and invocations are linked to each requirement or constraint, which explains why a plan or
+   capability was chosen.
+
+We test the ontology on a personalized supplement-recommendation use case with five core skills, three MCP servers
+and one CLI.
 
 We anticipate three kinds of impact. Agent developers get plans that follow from stated facts rather than from an LLM's
 guess, so they can be checked, reproduced and explained to users. The rules live in the ontology and not in the
@@ -78,22 +89,24 @@ guardrails for agents.
 
 ## Abstract
 
-Large language model (LLM) agents now extend themselves in two ways: through tools, exposed by external servers like
-Model Context Protocol (MCP) and command-line interfaces, and through skills, modular packages of instructions and
-resources the agent loads to perform specialized tasks. As both multiply, agents must decide which tools and which skills
-to invoke, in what order, under what dependencies, and against which user preferences, and they rarely explain those
-choices. We present the Agentic Capabilities Ontology, an OWL 2 DL ontology that acts as a semantic layer between the
-user and the agent harness. It treats tools and skills as parallel providers of capabilities, describing each one's
-inputs, outputs, preconditions, dependencies and constraints, and recording tool invocations and skill invocations alike
-as provenance. The ontology reuses AgentO, P-Plan, PROV-O, OWL-S and the OMG Commons Ontology Library, and models
-requests and their information requirements, hard and soft user constraints, candidate orchestration plans composed of
-workflow steps, and plan evaluations scored on decision criteria such as tool call count, token cost and evidence
-coverage. Defined classes and property chains let a reasoner infer which tools and skills satisfy which requirements,
-how steps depend on one another through the information artifacts they consume and produce, and which plan is selected.
-We evaluate the ontology on a personalized supplement-recommendation use case with four skills and four external
-servers, answering nine competency questions with SPARQL over the inferred knowledge graph, covering plan selection,
-required tools and skills, parallel execution, constraint violations, prerequisite readiness, and explanations of why
-each was chosen.
+Large language model (LLM) agents now extend themselves through tools and skills. As the number of tools and skills
+grows, the agent must choose which ones to use, how to order them, and which valid plan best matches the task and the
+user's execution preferences. Today, LLMs make these decisions implicitly from natural-language descriptions. As a
+result, they can miss needed calls, make unnecessary ones, violate dependencies, and leave a trail that is hard to
+explain or reproduce. We present the Agentic Capabilities Ontology, the core of a semantic layer that runs inside the
+agent harness, between the user and the agent. The ontology treats tools and skills as parallel providers of agentic
+capabilities. It describes each provider's inputs, outputs, preconditions, and dependencies, and it records tool
+invocations and skill invocations alike as provenance. It also describes the user constraints that drive
+constraint-based orchestration. The ontology reuses AgentO, P-Plan, PROV-O, and OWL-S. It models requests and their
+information requirements, user-specified constraints, candidate orchestration plans composed of workflow steps, and
+plan evaluations. These evaluations score each plan on decision criteria such as tool call count, token cost, and
+evidence coverage. We evaluate the ontology on a personalized supplement-recommendation use case with five core
+skills, three MCP servers, and one CLI. Nine competency questions, answered with SPARQL queries, cover plan selection,
+required tools and skills, parallel execution, constraint violations, prerequisite readiness, and explanations for
+each choice. The ontology contributes three inference capabilities. It infers (1) which skills and tools a request
+needs and which candidate orchestration plan is selected; (2) task dependencies from the information artifacts that
+tasks consume and produce, which determine which steps must run in sequence and which can run in parallel; and (3) a
+trace from every capability, plan, and execution order to the requirement or constraint that justifies it.
 
 ## Overview Diagram
 
@@ -200,7 +213,7 @@ of the reasoning it relies on, and the results it returns. To run the queries yo
   </tr>
   <tr>
     <td>6. Publications</td>
-    <td><a href="publications.html">Draft paper</a> (Assignment 13) and the Assignment 6 ontology development report</td>
+    <td><a href="publications.html">Final paper</a> (<a href="files/papers/OE_13_TeamAgenticCapabilities_FinalPaper.pdf">PDF</a>, <a href="files/papers/OE_13_TeamAgenticCapabilities_FinalPaper.docx" download>Word</a>), the earlier draft, and the Assignment 6 ontology development report</td>
   </tr>
   <tr>
     <td>7. Maintenance</td>
