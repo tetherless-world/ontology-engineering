@@ -41,7 +41,8 @@ Our use case lists three directions for future work:
 
 All of the project's files are in the
 [`oe2026/agentic-orchestration` folder](https://github.com/tetherless-world/ontology-engineering/tree/master/oe2026/agentic-orchestration)
-of the master branch of the course repository on GitHub. If you are interested in contributing, or have other ideas or suggestions, please
+of the master branch of the
+[course repository on GitHub](https://github.com/tetherless-world/ontology-engineering). If you are interested in contributing, or have other ideas or suggestions, please
 contact us:
 
 - Gia Oriana Santos, <santog@rpi.edu>

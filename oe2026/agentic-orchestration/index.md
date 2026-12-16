@@ -10,7 +10,7 @@ A project of Team AgenticCapabilities in
 Institute.
 
 [Introduction](#introduction) | [Team](#team) | [Abstract](#abstract) | [Overview Diagram](#overview-diagram) |
-[Demonstration](#demonstration) | [Resources](#list-of-resources) | [Reuse, Feedback and Contributing](#reuse-feedback-and-contributing)
+[Value of Semantics](#value-of-semantics) | [Demonstration](#demonstration) | [Resources](#list-of-resources) | [Reuse, Feedback and Contributing](#reuse-feedback-and-contributing)
 
 ## Introduction
 
@@ -97,6 +97,36 @@ each was chosen.
 
 ## Overview Diagram
 
+### System Overview
+
+The knowledge graph (KG) layer leverages the Agentic Capabilities Ontology. It sits inside the agent harness (for example Claude Code or
+Codex CLI), placed between the user's request and the agent. It decides which skills and tools the agent should run
+and in what order. The diagram shows where it fits.
+
+![System architecture: inside the harness, the NLP tool, the user preference settings and the capabilities feed the KG layer, which sends an orchestration plan to the agent; the agent executes the plan and returns a final answer to the user](images/System_Architecture.png)
+
+- **User request.** The user sends a request to the harness.
+- **NLP Tool.** The NLP tool turns the request into information requirements and passes them to the KG layer.
+  Building this parser is future work, so in the demonstration the requirements are written as individuals.
+- **User Preference Settings.** The user's saved preferences, such as minimizing tool calls, high evidence coverage
+  or safety screening, enter the KG layer as constraints.
+- **Capabilities.** The skills and tools available to the agent are described in the KG layer. Tools come from MCP
+  servers and from CLI and external tools; in our use case these are the PubMed, Supplement Advisor and OpenFDA MCP
+  servers and the iHerb CLI.
+- **KG Layer.** This is our ontology and its individuals. A reasoner (HermiT or Pellet) infers which skills and
+  tools the requirements need, how steps depend on each other, which steps can run in parallel and which candidate
+  plan best meets the constraints. SPARQL queries then read the result out as the orchestration plan.
+- **Orchestration plan.** The KG layer hands the selected plan, with its steps in execution order, to the agent.
+- **Agent.** The agent executes the plan with the tools and skills it names.
+- **Final Answer.** The agent's result is returned to the user as the response.
+
+For this project, we only developed the Agentic Capabilities Ontology. The [demonstration](demo.html) runs it in Protégé, with each scenario's
+request, preference settings and capabilities written as individuals in place of a live harness.
+
+### Ontology Overview
+
+The two figures below zoom into the KG layer and show the main classes of the ontology.
+
 ![Conceptual model, Figure 1a: requests, requirements, constraints and capabilities](files/conceptual_models/v3.0/fig1a_overview_requests.png)
 
 ![Conceptual model, Figure 1b: plans, steps, tasks, evaluation and invocations](files/conceptual_models/v3.0/fig1b_overview_plans.png)
@@ -104,6 +134,25 @@ each was chosen.
 Each box represents an ontology class and each arrow a property. The
 [conceptual model section](ontology.html#conceptual-model) explains both overview figures and the detailed diagrams. The [Assignment 13 model (PDF)](files/conceptual_models/OE_13_TeamAgenticCapabilities_ConceptualModel.pdf)
 contains the complete version 5.0 documentation.
+
+## Value of Semantics
+
+An agent that reads tool descriptions has to guess. Our ontology gives it facts it can reason over, and each
+competency question shows a different benefit:
+
+- **Decisions follow from definitions.** No plan is labeled "selected" in the data. The reasoner classifies the
+  rank-1 candidate as selected and concludes that the others are rejected (CQ 1, CQ 6).
+- **Knowledge nobody wrote down.** Task and skill dependencies, and the steps that can run in parallel, are inferred
+  from what each task consumes and produces. Adding a tool or skill updates them automatically (CQ 2, CQ 8).
+- **Meaning that changes the answer.** Requirements, hard constraints and soft constraints are distinct types. A
+  prescribed medication becomes a hard constraint that brings in safety screening (CQ 3), and a plan that only does
+  worse on a soft constraint is ranked lower rather than reported as a violation (CQ 7).
+- **Explanations backed by provenance.** Every step is traced to the requirement or constraint it serves and to the
+  user's preference settings, and the execution trace shows which prerequisites are still missing (CQ 4, CQ 5, CQ 9).
+
+The semantics have limits, which the queries handle: OWL cannot compute scores or conclude that something is missing,
+so scores are stored in the plan evaluations and "every requirement is met" checks are written in SPARQL. The
+[demonstration](demo.html#competency-questions) explains, for each question, which feature of the ontology it relies on.
 
 ## Demonstration
 
@@ -175,7 +224,8 @@ personalized user constraints, an NLP parser that turns a request into requireme
 built on the Explanation Ontology. It also explains how the team maintains and versions the ontology. All of our files
 are in the
 [`oe2026/agentic-orchestration` folder](https://github.com/tetherless-world/ontology-engineering/tree/master/oe2026/agentic-orchestration)
-of the master branch of the course repository.
+of the master branch of the
+[course repository on GitHub](https://github.com/tetherless-world/ontology-engineering).
 
 ## Acknowledgements
 
