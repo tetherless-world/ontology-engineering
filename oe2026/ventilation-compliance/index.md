@@ -23,8 +23,8 @@ Our system integrates a building model, time-varying sensor readings, and compli
 
 ### System Architecture 
 
-<a href="./files/images/architecture.svg" target="_blank">
-  <img src="./files/images/architecture.svg" style="width:100%; max-width:800px;">
+<a href="./files/images/architecture.png" target="_blank">
+  <img src="./files/images/architecture.png" style="width:100%; max-width:800px;">
 </a>
 
 The architecture combines a static knowledge graph with a temporal collection of nanopublications. Within the static knowledge graph, the building model and compliance policies occupy isolated named graphs. The building graph describes hospital zones, room properties, HVAC equipment, and ventilation connections. The policy graph represents the requirements applicable to those zones.
