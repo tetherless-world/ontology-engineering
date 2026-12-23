@@ -11,7 +11,6 @@ Smart building technologies enable stakeholders to monitor building conditions t
 
 This project investigates how ventilation systems in smart healthcare facilities support compliance with guidelines for airborne infection control, including those issued by the Centers for Disease Control and Prevention (CDC). It aims to systematically identify conditions that do not satisfy applicable requirements and surface the evidence behind those findings, helping hospital teams recognize and respond to potential compliance gaps.
 
-I’ve framed this as **assessing compliance and identifying supporting evidence**, rather than guaranteeing compliance. That keeps the description precise while making the project’s purpose clear.
 
 ## Project Overview Diagram 
 
@@ -64,6 +63,9 @@ The current proposal requires sufficient evidence for all applicable checks befo
 Each nanopublication carries an assertion, provenance, and publication information. Compliance assertions link to the sensor nanopublications and versioned policy/building inputs used. A zone compliance verdict does not by itself establish an HVAC fault or causal effect.
 
 ## Point of Contact 
+
+Contact us below for getting involved to reuse CareAir, suggest a term, report a problem or share building data.
+
 * Ahosan Habib : <habiba5@rpi.edu>
 * Nipun Deelaka : <pathin@rpi.edu>
 * Andy Cheng : <cheng11@rpi.edu>
@@ -92,7 +94,7 @@ The table lists the current version of each project artifact. Every entry links 
   </tr>
   <tr>
     <td>3. Competency Questions</td>
-    <td><a href="https://docs.google.com/document/d/1jUZ7I_VsS8xj_mnExqoEjuUeEZPUoAA6U0lJxgkLau4/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Competency questions</a></td>
+    <td><a href="https://docs.google.com/document/d/1cR4BPw-ehli3gU-1D55M7eOTKqvlD2y4RCp8RuXIMUc/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Competency questions</a></td>
   </tr>
   <tr>
     <td>3b. Demo and run instructions</td>
@@ -100,15 +102,15 @@ The table lists the current version of each project artifact. Every entry links 
   </tr>
   <tr>
     <td>4. Presentations:</td>
-    <td><a href="https://docs.google.com/presentation/d/1BhKsSRUMwoeoC1V4MKj-9SNpAQwNX3oEzHhuefthHwA/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Most recent project presentations during class</a> </td>
+    <td><a href="https://docs.google.com/presentation/d/1NHqeyq_j4ILW7wy3-p96tf-o8_kGkYPDxDadr3ulFEM/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Most recent project presentations during class</a> </td>
   </tr>
   <tr>
     <td>5. Conceptual Model:</td>
-    <td><a href="https://docs.google.com/presentation/d/1aFtkpuaNHJms7Hj7jzdfAcJIX_yqlv3c0d4m10Ueupc/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Conceptual model</a></td>
+    <td><a href="https://docs.google.com/presentation/d/1pPCBSBlQT7hHqlSjuVR39GdHyIN3Jbw12kPyDMBRoMk/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Conceptual model</a></td>
   </tr>
   <tr>
     <td>6. Use Case:</td>
-    <td><a href="https://docs.google.com/document/d/1TMW42LUt8OuQNuzrHae1K_prWP-kirj8MO8gHXA7ZUM/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Use case document</a></td>
+    <td><a href="https://docs.google.com/document/d/1gM-R7FPLtNB7lRtKGSj93AQmTI9kgbIwKzNjAuCF1Yc/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Use case document</a></td>
   </tr>
 </table>
 
