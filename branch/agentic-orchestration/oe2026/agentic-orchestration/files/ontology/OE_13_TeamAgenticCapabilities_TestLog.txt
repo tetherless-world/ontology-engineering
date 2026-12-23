@@ -1,0 +1,282 @@
+Assignment 13 | Ontology-Guided Agentic Capabilities Orchestration
+Reasoner, competency-question and regression test log
+
+Run date        2026-12-06 (New York, EST)
+Test start      2026-12-06 01:42:06 -0500
+Log completed   2026-12-06 01:49:04 -0500
+Branch          agentic-orchestration
+Tested commit   de1f2de672dd03636833624c41f058b1affea061
+Project folder  oe2026/agentic-orchestration/
+Version         v4.3 (main and individuals)
+
+Results
+-------
+Pellet and HermiT each returned the expected bindings for all 11 queries across 9 CQs.
+Each engine produced 52 answer rows in total. The revised CQ9 returned this single row.
+  personalized supplement recommendation skill | candidate supplements (Jessica)
+CQ7 returned all four expected rows with the correct plan ranks. Within each rank, Snap
+displayed the soft constraints in reverse of the published example on both runs and engines.
+Ten of eleven queries matched both the expected answer rows and the specified ordering.
+The main ontology and the ontology with individuals were consistent in both engines.
+Both engines passed all 15 regression cases. All 18 course hygiene checks returned zero findings.
+
+Environment and ontology loading
+--------------------------------
+OpenLogic Java 21.0.6, OWL API 4.5.29, Pellet 2.2.0 (course plug-in libraries),
+HermiT 1.4.3.456 and Snap SPARQL Query 6.0.0. Course hygiene used Apache Jena ARQ 5.4.0.
+A headless Java runner called the OWL API and Snap SPARQL parser and query engine directly.
+Each reasoner used its own instance. The submitted v4.3, AgentO and P-Plan IRIs used the
+mappings in catalog-v001.xml. The external documents were cached locally for this run.
+Every declared import resolved. Direct URL loading in the Protégé desktop UI was outside this run.
+
+Ontology        Closure   Own axioms   Logical   Own named individuals   OWL 2 DL profile
+main           9         2057         247       0                       0 own / 16 imported findings
+individuals    10        1174         561       171                     0 own / 16 imported findings
+The closure count includes the root. The individuals closure includes the main ontology.
+The 16 imported profile findings also appear in the main closure and are separate from consistency.
+
+Ontology        Reasoner   Consistent   Unsatisfiable named classes (excluding owl:Nothing)
+main           Pellet     true         0
+main           HermiT     true         0
+individuals    Pellet     true         0
+individuals    HermiT     true         0
+
+Published query results
+-----------------------
+Expected values and projected column names came from the A13 query file. The comparison
+checked every projected value, unbound cell and duplicate count. Only the two documented
+team namespaces are shortened to the local names used in the answer key. Literal text
+was compared as returned, including decimal precision. Order was checked separately,
+allowing ties where the query's sort keys are equal.
+
+Query     Expected   Pellet   HermiT   Structural control   Pellet / HermiT answer rows
+CQ 1.1    6          6        6        0                    match
+CQ 1.2    2          2        2        0                    match
+CQ 1.3    10         10       10       0                    match
+CQ 2      3          3        3        0                    match
+CQ 3      4          4        4        4                    match
+CQ 4      8          8        8        0                    match
+CQ 5      5          5        5        0                    match
+CQ 6      2          2        2        0                    match
+CQ 7      4          4        4        0                    match (order differs)
+CQ 8      7          7        7        0                    match
+CQ 9      1          1        1        0                    match
+
+CQ7 row order observed in both runs and with both reasoners
+  rank 1 | planB | strongEvidenceConstraint
+  rank 1 | planB | fewToolCallsConstraint
+  rank 2 | planA | strongEvidenceConstraint
+  rank 2 | planA | fewToolCallsConstraint
+The published ORDER BY is ?rank ?plan ?hardConstraint ?softConstraint. The hard-constraint
+column is unbound in all four rows. The example lists fewToolCallsConstraint before
+strongEvidenceConstraint for each plan. Plan B remains first and plan A second.
+
+The answer key specifies values for numeric columns. Some positive numbers for rank,
+position and toolCalls were serialized as xsd:integer by one engine and xsd:positiveInteger
+by the other. All displayed values matched. The structural reasoner reproduced only CQ3.
+
+Revised CQ9 | Jessica's missing input
+-------------------------------------
+The original A13 query was executed in every case below. The two controls used temporary
+assertions. A fresh reasoner was started after each change and all changes were reverted.
+
+State of Jessica's trace                                  Pellet     HermiT
+Submitted individuals file                                1 row      1 row
+Add candidates prov:wasGeneratedBy a13TestGeneration      1 row      1 row
+Also add jessicaTrace records a13TestGeneration            0 rows     0 rows
+In both one-row states the skill and input were identical to the row quoted above.
+Both temporary states stayed consistent. The unmodified structural control returned 0 rows.
+
+Regression cases
+----------------
+Each case ran on the submitted individuals ontology with temporary axioms, followed by
+a fresh reasoner and restoration of the original axioms. Both engines restored all 1,174
+own axioms. In N1–N10 the expected outcome is inconsistency. For P1–P3c it is a consistent
+ontology and the stated result for the class entailment probe.
+
+N1  Add kenPlan1 violatesConstraint kenEvidenceConstraint. The plan already ranks first.
+    Pellet  inconsistent    HermiT  inconsistent    PASS
+
+N2  Change kenPlan2Evaluation from rank 2 to rank 1. Ken would have two distinct selected plans.
+    Pellet  inconsistent    HermiT  inconsistent    PASS
+
+N3  Assert that kenFewToolCalls, a soft constraint, is also a HardConstraint.
+    Pellet  inconsistent    HermiT  inconsistent    PASS
+
+N4  Add kenPlan1Evaluation evaluates kenPlan2 alongside its existing evaluation of kenPlan1.
+    Pellet  inconsistent    HermiT  inconsistent    PASS
+
+N5  Assert a new UserConstraint is outside the union of HardConstraint and SoftConstraint.
+    Pellet  inconsistent    HermiT  inconsistent    PASS
+
+N6  Assert a new CandidateOrchestrationPlan is outside the union of selected and rejected plans.
+    Pellet  inconsistent    HermiT  inconsistent    PASS
+
+N7  Give k1s1 a second associated task and explicitly distinguish it from its original task.
+    Pellet  inconsistent    HermiT  inconsistent    PASS
+
+N8  Give kenPlan1Evaluation rank 2 while retaining its existing rank 1.
+    Pellet  inconsistent    HermiT  inconsistent    PASS
+
+N9  Assert a new SkillInvocation with at most zero invoked instances of Skill.
+    Pellet  inconsistent    HermiT  inconsistent    PASS
+
+N10  Assert a new Request with at most zero expressed InformationRequirement instances.
+    Pellet  inconsistent    HermiT  inconsistent    PASS
+
+P1  Use process:hasParameter from iherbSearchTool to a fresh untyped individual. Probe team:Parameter.
+    Pellet  entailed    HermiT  entailed    PASS
+
+P1c  Use the same property from a fresh source with no team:Tool assertion. Probe team:Parameter.
+    Pellet  not entailed    HermiT  not entailed    PASS
+
+P2  Make kenCandidates fill a team:Parameter with isRequired true. Probe RequiredInput.
+    Pellet  entailed    HermiT  entailed    PASS
+
+P3  Make kenCandidates fill a team:Parameter with isRequired false. Probe OptionalInput.
+    Pellet  entailed    HermiT  entailed    PASS
+
+P3c  Repeat the false-parameter case and probe RequiredInput.
+    Pellet  not entailed    HermiT  not entailed    PASS
+
+In the additional identity control, both reasoners inferred kenPlan2 to be a
+RejectedOrchestrationPlan with the submitted kenPlan1 owl:differentFrom kenPlan2 axiom.
+Removing only that axiom made the rejection cease to be entailed. Both states were consistent.
+
+Course hygiene
+--------------
+Apache Jena ARQ evaluated the branch's .hygiene/curated_tests_some_errors queries on
+the union of the two submitted RDF/XML graphs (3615 asserted triples). The namespace
+filter came from .hygiene/set_env.sh. This was a local run on the team's files.
+  circular_definitions                       0 findings
+  cycles_subClass                            0 findings
+  cycles_subProperty                         0 findings
+  labels_and_definitions                     0 findings
+  obsolete_restrictions_min                  0 findings
+  obsolete_restrictions_someValuesFrom       0 findings
+  ontology_circular_imports                  0 findings
+  ontology_metadata                          0 findings
+  owl_thing                                  0 findings
+  punning                                    0 findings
+  single_inverse                             0 findings
+  single_labels                              0 findings
+  subproperty_domain                         0 findings
+  subproperty_range                          0 findings
+  typed_objects                              0 findings
+  typed_properties                           0 findings
+  typed_subjects                             0 findings
+  unique_labels                              0 findings
+
+Observed bindings
+-----------------
+Columns follow the A13 SELECT clauses. Each set of rows below was observed with both engines.
+Rows are shown in Pellet's execution order. HermiT's order is listed by row number if it
+differs. [unbound] marks an empty binding. Repeated bindings would appear as separate rows.
+
+CQ 1.1 | requirementLabel | hardConstraintLabel | skillLabel | tool | toolServer
+   1. affordable products with good reviews (Ken) | [unbound] | product selection skill | iHerb product search tool | [unbound]
+   2. supporting scientific evidence (Ken) | [unbound] | evidence verification skill | PubMed article search tool | PubMed MCP server
+   3. supporting scientific evidence (Ken) | [unbound] | evidence verification skill | PubMed abstract download tool | PubMed MCP server
+   4. [unbound] | evidence verification (Ken) | evidence verification skill | PubMed article search tool | PubMed MCP server
+   5. [unbound] | evidence verification (Ken) | evidence verification skill | PubMed abstract download tool | PubMed MCP server
+   6. supplement recommendations for building muscle mass (Ken) | [unbound] | personalized supplement recommendation skill | Supplement Advisor recommendation tool | Supplement Advisor MCP server
+
+CQ 1.2 | plan | status | toolCalls | tokenCost | score | rank
+   1. kenPlan1 | SelectedOrchestrationPlan | 4 | 0.02 | 2.00 | 1
+   2. kenPlan2 | RejectedOrchestrationPlan | 9 | 0.05 | 0.00 | 2
+
+CQ 1.3 | position | stepLabel | taskLabel | skillLabel | tool | toolServer | requirementLabel | hardConstraintLabel
+   1. 1 | Ken plan 1, step 1 | get user profile (Ken) | [unbound] | [unbound] | [unbound] | [unbound] | [unbound]
+   2. 2 | Ken plan 1, step 2 | get candidate supplements (Ken) | personalized supplement recommendation skill | Supplement Advisor recommendation tool | Supplement Advisor MCP server | supplement recommendations for building muscle mass (Ken) | [unbound]
+   3. 3 | Ken plan 1, step 3 | remove redundant supplements (Ken) | [unbound] | [unbound] | [unbound] | [unbound] | [unbound]
+   4. 4 | Ken plan 1, step 4 | get supplement products sorted by price (Ken) | product selection skill | iHerb product search tool | [unbound] | affordable products with good reviews (Ken) | [unbound]
+   5. 5 | Ken plan 1, step 5 | rank supplement products by cost (Ken) | [unbound] | [unbound] | [unbound] | [unbound] | [unbound]
+   6. 6 | Ken plan 1, step 6 | search evidence articles (Ken) | evidence verification skill | PubMed article search tool | PubMed MCP server | supporting scientific evidence (Ken) | evidence verification (Ken)
+   7. 7 | Ken plan 1, step 7 | download abstracts and verify evidence (Ken) | evidence verification skill | PubMed abstract download tool | PubMed MCP server | supporting scientific evidence (Ken) | evidence verification (Ken)
+   8. 8 | Ken plan 1, step 8 | rank supplement products by evidence (Ken) | [unbound] | [unbound] | [unbound] | [unbound] | [unbound]
+   9. 9 | Ken plan 1, step 9 | select supplement product (Ken) | product selection skill | [unbound] | [unbound] | [unbound] | [unbound]
+  10. 10 | Ken plan 1, step 10 | produce recommendation (Ken) | [unbound] | [unbound] | [unbound] | [unbound] | [unbound]
+
+CQ 2 | position | stepLabel | taskLabel | sharedInputLabel | hardConstraintLabel | settingLabel | waitingStepLabel
+   1. 2 | Jessica's orchestration plan, step 2 | screen interactions (Jessica) | candidate supplements (Jessica) | safety screening against celecoxib (Jessica) | Jessica's safety screening setting | Jessica's orchestration plan, step 5
+   2. 2 | Jessica's orchestration plan, step 3 | verify evidence (Jessica) | candidate supplements (Jessica) | evidence verification (Jessica) | Jessica's evidence setting | Jessica's orchestration plan, step 5
+   3. 2 | Jessica's orchestration plan, step 4 | get supplement products (Jessica) | candidate supplements (Jessica) | [unbound] | [unbound] | Jessica's orchestration plan, step 5
+
+CQ 3 | skillLabel | capabilityLabel | requirementLabel | hardConstraintLabel
+   1. personalized supplement recommendation skill | supplement recommendation capability | supplement recommendations (Jessica) | [unbound]
+   2. product selection skill | product search capability | purchasable supplement products (Jessica) | [unbound]
+   3. evidence verification skill | evidence verification capability | supporting scientific evidence (Jessica) | evidence verification (Jessica)
+   4. supplement safety screening skill | interaction screening capability | [unbound] | safety screening against celecoxib (Jessica)
+
+CQ 4 | position | stepLabel | taskLabel | runsWithStepLabel | sharedInputLabel | softConstraintLabel | runsAfterStepLabel | inputLabel
+   1. 1 | Dante's orchestration plan, step 1a | verify evidence (magnesium glycinate) | Dante's orchestration plan, step 1b | magnesium glycinate (Dante) | minimize execution time (Dante) | [unbound] | [unbound]
+   2. 1 | Dante's orchestration plan, step 1b | screen interactions (magnesium glycinate) | Dante's orchestration plan, step 1a | magnesium glycinate (Dante) | minimize execution time (Dante) | [unbound] | [unbound]
+   3. 2 | Dante's orchestration plan, step 2a | verify evidence (magnesium citrate) | Dante's orchestration plan, step 2b | magnesium citrate (Dante) | minimize execution time (Dante) | [unbound] | [unbound]
+   4. 2 | Dante's orchestration plan, step 2b | screen interactions (magnesium citrate) | Dante's orchestration plan, step 2a | magnesium citrate (Dante) | minimize execution time (Dante) | [unbound] | [unbound]
+   5. 3 | Dante's orchestration plan, step 3 | synthesize evidence (Dante) | [unbound] | [unbound] | [unbound] | Dante's orchestration plan, step 1a | evidence assessment of magnesium glycinate (Dante)
+   6. 3 | Dante's orchestration plan, step 3 | synthesize evidence (Dante) | [unbound] | [unbound] | [unbound] | Dante's orchestration plan, step 1b | safety assessment of magnesium glycinate (Dante)
+   7. 3 | Dante's orchestration plan, step 3 | synthesize evidence (Dante) | [unbound] | [unbound] | [unbound] | Dante's orchestration plan, step 2b | safety assessment of magnesium citrate (Dante)
+   8. 3 | Dante's orchestration plan, step 3 | synthesize evidence (Dante) | [unbound] | [unbound] | [unbound] | Dante's orchestration plan, step 2a | evidence assessment of magnesium citrate (Dante)
+
+CQ 5 | position | stepLabel | taskLabel | skillLabel | toolServer | capabilityLabel | requirementLabel | constraintLabel
+   1. 1 | Dante's orchestration plan, step 1b | screen interactions (magnesium glycinate) | supplement safety screening skill | OpenFDA MCP server | interaction screening capability | [unbound] | safety screening (Dante)
+   2. 1 | Dante's orchestration plan, step 1a | verify evidence (magnesium glycinate) | evidence verification skill | PubMed MCP server | evidence verification capability | evidence summary (Dante) | [unbound]
+   3. 2 | Dante's orchestration plan, step 2b | screen interactions (magnesium citrate) | supplement safety screening skill | OpenFDA MCP server | interaction screening capability | [unbound] | safety screening (Dante)
+   4. 2 | Dante's orchestration plan, step 2a | verify evidence (magnesium citrate) | evidence verification skill | PubMed MCP server | evidence verification capability | evidence summary (Dante) | [unbound]
+   5. 3 | Dante's orchestration plan, step 3 | synthesize evidence (Dante) | evidence synthesis skill | [unbound] | evidence synthesis capability | comparison of magnesium glycinate and magnesium citrate (Dante) | [unbound]
+
+CQ 6 | planLabel | statusLabel | rank | score | evidenceCoverage | toolCalls
+   1. plan B (Olivia) | selected orchestration plan | 1 | 1.70 | 0.70 | 3
+   2. plan A (Olivia) | rejected orchestration plan | 2 | 1.00 | 1.00 | 8
+
+CQ 7 | plan | planStatus | hardConstraint | softConstraint | criterion | criterionPriority | rank | score | toolCalls | evidenceCoverage
+   1. planB | selected orchestration plan | [unbound] | strongEvidenceConstraint | evidenceCoverageCriterion | 1 | 1 | 1.70 | 3 | 0.70
+   2. planB | selected orchestration plan | [unbound] | fewToolCallsConstraint | toolUsageCriterion | 1 | 1 | 1.70 | 3 | 0.70
+   3. planA | rejected orchestration plan | [unbound] | strongEvidenceConstraint | evidenceCoverageCriterion | 1 | 2 | 1.00 | 8 | 1.00
+   4. planA | rejected orchestration plan | [unbound] | fewToolCallsConstraint | toolUsageCriterion | 1 | 2 | 1.00 | 8 | 1.00
+
+CQ 8 | skillLabel | dependsOnSkillLabel
+   1. product selection skill | personalized supplement recommendation skill
+   2. supplement safety screening skill | personalized supplement recommendation skill
+   3. evidence verification skill | personalized supplement recommendation skill
+   4. product selection skill | evidence verification skill
+   5. product selection skill | supplement safety screening skill
+   6. evidence synthesis skill | supplement safety screening skill
+   7. evidence synthesis skill | evidence verification skill
+
+CQ 9 | skillLabel | missingInputLabel
+   1. personalized supplement recommendation skill | candidate supplements (Jessica)
+
+Reproduction and input identity
+-------------------------------
+For a desktop rerun, open TeamAgenticCapabilities_Individuals.rdf in Protégé 5.6.9
+alongside the catalog and imports. Start Pellet, open Snap SPARQL Query 6.0.0 and run
+each published block from its first PREFIX through its final line. Repeat with HermiT.
+To repeat the additional CQ9 controls, use a disposable copy, apply the two assertions
+in the order shown above and restart the reasoner before each execution.
+
+Project snapshot
+https://github.com/tetherless-world/ontology-engineering/tree/de1f2de672dd03636833624c41f058b1affea061/oe2026/agentic-orchestration
+Files in the project snapshot (SHA-256)
+  feb1d42cc8edfb988bca26ecbf8caf01dc6af8ea8906e5e7bf148393433960f8  TeamAgenticCapabilities.rdf
+  12af11264c45f3cca6c26ee12996d74ce854bf5b00c02f012cd17ea001ec7901  TeamAgenticCapabilities_Individuals.rdf
+  667b14c2f2bc553d5b18d259e33206b285ab3aff03f28f6307d580129a60006a  OE_13_TeamAgenticCapabilities_Queries.txt
+  2d3c2844cfda0ba32579be49744279dc4a260d3cd846cd56ee558675db04f7d1  catalog-v001.xml
+  5da3d8d3eb5c56431f52073ccbb3812439c00678b2fb52748e334f695852bb40  imports/agento-v0.2.owl
+  adb2ce268e954c0d94571eb944fec80128af873a98951d20c9f29dd93f8617f4  imports/p-plan-1.3.ttl
+
+Cached external documents (SHA-256)
+  1fabf010e25111f79326e6c921dafd512b46884fc36129e882aa4c24d7813154  Process.owl
+  9cac8c158df29c6945dce599b488dbd2f3e0baed076e336093a351ed3c24d16b  Service.owl
+  d1ec0d39b79a090d5be5de5900313ccbecd0c02955914a43469cd469afd95907  Expression.owl
+  4f6fb3a9bdee794265479351e200545bbadacb4eff1f0869be505a9c88417ccb  ObjectList.owl
+  02a4d7409ee3e1f697a04e4980d8d208a847cc7fa5180ca0d187540abb66919f  prov-o.owl
+  dd8aacfc197418c4d429eb1a0221b92cf5d688da2d055a3e1e8c2dd568cd181d  AnnotationVocabulary.rdf
+OWL-S 1.2 Process, Service, generic/Expression and generic/ObjectList
+  https://github.com/taurenshaman/semantic-web/tree/cee9e421eed3f31a602f82375fb92fb109d638b7/data/daml/owl-s%201.2
+W3C PROV-O (2013-04-30)
+  https://www.w3.org/ns/prov-o.owl
+OMG Commons AnnotationVocabulary (version 20250801), course copy
+  https://github.com/tetherless-world/ontology-engineering/blob/de1f2de672dd03636833624c41f058b1affea061/oe2026/Commons/AnnotationVocabulary.rdf
+
+End of A13 test log.
